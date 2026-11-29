@@ -1,0 +1,24 @@
+=== Spanish (Español) ===
+TITLE: ¿Y si cada botón de «Paga en 4» te mostrara el precio real?
+DESCRIPTION:
+Cada botón de «Paga en 4» te muestra el precio real: el total, las horas de tu vida y lo que pasa si se retrasa un pago. Historia de ficción con datos reales (CFPB, LendingTree, Adobe, FRED). No es asesoramiento financiero.
+
+=== Portuguese, Brazil (Português) ===
+TITLE: E se todo botão de "Pague em 4" mostrasse o preço real?
+DESCRIPTION:
+Todo botão de "Pague em 4" mostra o preço real: o total, as horas da sua vida e o que acontece se uma parcela atrasar. História fictícia com dados reais (CFPB, LendingTree, Adobe, FRED). Não é recomendação financeira.
+
+=== German (Deutsch) ===
+TITLE: Was wäre, wenn jeder Ratenkauf-Knopf den echten Preis zeigt?
+DESCRIPTION:
+Jeder „In 4 Raten zahlen"-Knopf zeigt dir den echten Preis: die ganze Summe, Stunden deines Lebens und was passiert, wenn eine Rate ausfällt. Fiktive Geschichte mit echten Daten (CFPB, LendingTree, Adobe, FRED). Keine Finanzberatung.
+
+=== French (Français) ===
+TITLE: Et si chaque bouton « Payez en 4 fois » montrait le vrai prix ?
+DESCRIPTION:
+Chaque bouton « Payez en 4 fois » te montre le vrai prix : le total, les heures de ta vie et ce que ça devient si un paiement glisse. Histoire fictive, données réelles (CFPB, LendingTree, Adobe, FRED). Pas un conseil financier.
+
+=== Ukrainian (Українська) ===
+TITLE: Що, якби кожна кнопка «Оплата частинами» показувала справжню ціну?
+DESCRIPTION:
+Кожна кнопка «Оплата частинами» показує справжню ціну: усю суму, години твого життя і що буде, якщо один платіж зірветься. Вигадана історія з реальними даними (CFPB, LendingTree, Adobe, FRED). Не фінансова порада.

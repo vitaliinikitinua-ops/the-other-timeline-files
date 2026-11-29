@@ -1,0 +1,32 @@
+Every "Pay in 4" button now shows you the REAL price: the whole number, the hours of your life it costs, and what it turns into if one payment slips. At first it's amazing. Then your best friend Max splits a $1,200 Black Friday cart into 24 "tiny" payments...
+
+How would you use it? And what's the first thing you'd look at? 👇
+
+Chapters
+0:00 Black Friday, two minutes to midnight
+0:39 The power: you see the real price
+1:02 At first, it's amazing
+2:42 Then it gets bigger (Real Price Guy)
+3:49 But you can't turn it off
+4:08 Max and the six plans
+5:12 January: $1,200 becomes ~7 years
+5:46 Mom's three plans
+6:10 Everything has a price tag
+6:41 10,000 people, one giant button
+8:03 One year later
+8:58 The one rule + your question
+
+Method (example story, real data; numbers on screen and in the voice-over are rounded)
+- Karl's take-home pay is an EXAMPLE: $20 an hour. $120 = 6 hours, $400 = 20 hours, $1,200 = 60 hours.
+- Max's cart is an EXAMPLE: $2,000 full price, 40% off = $1,200 = 6 plans x $200 = 24 payments of $50.
+- Card: $1,200 at 21.19% APR (FRED TERMCBCCALLNS, Aug 2026, accounts assessed interest), minimum payment = 1% of balance + interest, at least $25: 87 months (~7 years), $1,072 interest, $2,272 total (shown as ~$2,270), more than the $2,000 full price.
+- Dad's truck: $499 x 72 months = $35,928 (~$36,000), example.
+- Facts: CFPB (Jan 2025) found 63% of BNPL borrowers had more than one loan at the same time ("about 6 in 10"). LendingTree survey: 41% of BNPL users paid late in the past year (2025); 47% in the 2026 update ("almost half"). Adobe: about $20 billion spent with BNPL in the 2025 holiday season.
+
+Sources
+- CFPB, "Consumer Use of Buy Now, Pay Later and Other Unsecured Debt" (Jan 2025)
+- LendingTree BNPL survey (2025) and 2026 update
+- Adobe Digital Insights, 2025 holiday season recap (Jan 2026)
+- FRED: TERMCBCCALLNS (Federal Reserve G.19)
+
+This is a fictional story for education, not financial advice. No product, app or provider recommendations.

@@ -1,7 +1,7 @@
 """Writes PACKAGE.md for Karl #02 with chapter times taken from build/ep_timing.json. python3 package.py"""
 import os, json
 HERE = os.path.dirname(os.path.abspath(__file__)); TM = json.load(open(os.path.join(HERE, "build", "ep_timing.json"))); L = TM["lines"]
-CH = [(0, "11:58 on Black Friday"), (16, "The power: you see the real price"), (22, "At first, it's amazing"), (49, "Then it gets bigger (Real Price Guy)"),
+CH = [(0, "Black Friday, two minutes to midnight"), (16, "The power: you see the real price"), (22, "At first, it's amazing"), (49, "Then it gets bigger (Real Price Guy)"),
       (69, "But you can't turn it off"), (75, "Max and the six plans"), (94, "January: $1,200 becomes ~7 years"), (104, "Mom's three plans"),
       (111, "Everything has a price tag"), (123, "10,000 people, one giant button"), (150, "One year later"), (168, "The one rule + your question")]
 def mmss(t): return f"{int(t // 60)}:{int(t % 60):02d}"

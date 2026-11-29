@@ -16,7 +16,7 @@ Every "Pay in 4" button now shows you the REAL price: the whole number, the hour
 How would you use it? And what's the first thing you'd look at? 👇
 
 Chapters
-0:00 11:58 on Black Friday
+0:00 Black Friday, two minutes to midnight
 0:39 The power: you see the real price
 1:02 At first, it's amazing
 2:42 Then it gets bigger (Real Price Guy)

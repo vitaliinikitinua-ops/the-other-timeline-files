@@ -1,0 +1,688 @@
+1
+00:00:00,400 --> 00:00:02,588
+Es ist elf Uhr achtundfünfzig in der Nacht vom Black Friday.
+
+2
+00:00:02,638 --> 00:00:05,024
+Du liegst im Bett und scrollst, wie immer.
+
+3
+00:00:05,074 --> 00:00:08,609
+Kabellose Kopfhörer. Fünfzig Prozent Rabatt. Noch zwei Minuten.
+
+4
+00:00:08,659 --> 00:00:12,112
+Und der freundliche kleine Knopf: „In vier Raten zahlen. Heute nur dreißig Dollar."
+
+5
+00:00:12,162 --> 00:00:14,511
+Dreißig Dollar. Das ist nichts. Das ist eine Pizza.
+
+6
+00:00:14,561 --> 00:00:16,192
+Dein Daumen bewegt sich schon.
+
+7
+00:00:16,242 --> 00:00:17,560
+Dann flackert der Knopf.
+
+8
+00:00:17,610 --> 00:00:20,425
+„Hundertzwanzig Dollar. Sechs Stunden deines Lebens."
+
+9
+00:00:20,475 --> 00:00:22,083
+Du blinzelst. Du lädst neu.
+
+10
+00:00:22,133 --> 00:00:23,636
+Der Knopf flackert wieder.
+
+11
+00:00:23,686 --> 00:00:25,235
+„Die hast du schon."
+
+12
+00:00:25,285 --> 00:00:26,464
+Du schaust auf deinen Schreibtisch.
+
+13
+00:00:26,514 --> 00:00:30,165
+Dieselben Kopfhörer. Vom Black Friday letztes Jahr. Immer noch im Karton.
+
+14
+00:00:30,215 --> 00:00:31,811
+Sie bezahlen sich immer noch ab.
+
+15
+00:00:31,861 --> 00:00:35,732
+Du legst das Handy weg. Elf Uhr neunundfünfzig. Das Angebot endet. Nichts passiert.
+
+16
+00:00:35,782 --> 00:00:39,487
+Zum ersten Mal fühlt sich „nichts passiert" wie Gewinnen an.
+
+17
+00:00:39,697 --> 00:00:41,479
+Die meisten Leute sehen „In vier Raten".
+
+18
+00:00:41,529 --> 00:00:43,032
+Du siehst den echten Preis.
+
+19
+00:00:43,082 --> 00:00:46,687
+Jedes Preisschild. Jedes „nur heute". Jedes „nur dreißig Dollar".
+
+20
+00:00:46,737 --> 00:00:53,511
+Dir zeigt es die ganze Zahl, die Stunden deines Lebens, die es kostet, und was daraus wird, wenn eine Rate ausfällt.
+
+21
+00:00:53,561 --> 00:00:59,499
+Du bist dreiundzwanzig. Erster richtiger Job. Erstes richtiges Gehalt. Etwa zwanzig Dollar pro Stunde, nach Steuern.
+
+22
+00:00:59,549 --> 00:01:02,617
+Und jetzt sagt dir jeder Knopf der Welt die Wahrheit.
+
+23
+00:01:02,667 --> 00:01:04,108
+Am Anfang ist es großartig.
+
+24
+00:01:04,158 --> 00:01:09,005
+Samstagmorgen, im Einkaufszentrum. Ein riesiges Schild: „Vierzig Prozent Rabatt. Nur heute!"
+
+25
+00:01:09,055 --> 00:01:13,774
+Darunter, nur für dich, in kleinen bernsteinfarbenen Buchstaben: „Auch nur heute, letzten Dienstag."
+
+26
+00:01:13,824 --> 00:01:16,430
+Du lachst laut. Ein Wachmann schaut dich an.
+
+27
+00:01:16,480 --> 00:01:19,621
+Dein bester Freund Max steht schon mit einem Gaming-Stuhl in der Schlange.
+
+28
+00:01:19,671 --> 00:01:21,371
+„Heute nur hundert, Bro."
+
+29
+00:01:21,421 --> 00:01:26,384
+Über seinem Knopf siehst du vierhundert Dollar. Zwanzig Stunden. Sein vierter Plan diesen Monat.
+
+30
+00:01:26,434 --> 00:01:28,761
+Du sagst nichts. Er ist glücklich. Es ist ein schöner Stuhl.
+
+31
+00:01:28,811 --> 00:01:33,763
+Zu Hause will Mama gerade einen Mixer kaufen. „Nur zweiundzwanzig fünfzig, viermal!"
+
+32
+00:01:33,813 --> 00:01:37,951
+Der echte Preis leuchtet über ihrem Handy: „Neunzig Dollar. Du hast einen Mixer."
+
+33
+00:01:38,001 --> 00:01:42,082
+Sie schaut auf den Mixer auf der Arbeitsplatte. Sie lacht so sehr, dass sie sich setzen muss.
+
+34
+00:01:42,132 --> 00:01:45,702
+Du hast Mama gerade neunzig Dollar gespart. Sie bezahlt dich mit Lasagne von gestern.
+
+35
+00:01:45,752 --> 00:01:50,529
+Deine kleine Schwester Mia will zwei Paar Sneaker. „In vier Raten, das ist quasi gratis."
+
+36
+00:01:50,579 --> 00:01:54,648
+Du sagst ihr, was du siehst. „Zweihundertvierzig Dollar. Dreißig Stunden Babysitten."
+
+37
+00:01:54,698 --> 00:01:59,661
+Sie kauft ein Paar. Sie hasst dich einen ganzen Tag lang. Dann schreibt sie die Zahl in ihr Heft.
+
+38
+00:01:59,711 --> 00:02:03,860
+Papa will einen neuen Pick-up. Der Verkäufer lächelt. „Nur vierhundertneunundneunzig im Monat."
+
+39
+00:02:03,910 --> 00:02:08,687
+Über dem Lächeln siehst du es. Zweiundsiebzig Raten. Etwa sechsunddreißigtausend Dollar.
+
+40
+00:02:08,737 --> 00:02:11,657
+Papa behält seinen alten Pick-up. Er nennt ihn „Sechsunddreißigtausend".
+
+41
+00:02:11,707 --> 00:02:15,477
+Oma Rose bezahlt alles bar, aus kleinen Umschlägen.
+
+42
+00:02:15,527 --> 00:02:20,374
+Über Omas Preisschildern ist der echte Preis genau gleich wie der Preis.
+
+43
+00:02:20,424 --> 00:02:22,682
+Sie ist die Einzige in der ganzen Stadt.
+
+44
+00:02:22,732 --> 00:02:26,116
+„Schau nicht so überrascht", sagt sie. „Ich bin alt, nicht neu."
+
+45
+00:02:26,166 --> 00:02:27,669
+Und bei der Arbeit gibt es Lena.
+
+46
+00:02:27,719 --> 00:02:31,846
+Lena sitzt zwei Tische weiter und repariert den Drucker, den sonst keiner reparieren kann.
+
+47
+00:02:31,896 --> 00:02:35,559
+Am Kaffeewagen kaufst du zwei Kaffee. Je sechs Dollar.
+
+48
+00:02:35,609 --> 00:02:38,726
+Der echte Preis für ihren sagt: „Sechs Dollar. Lohnt sich."
+
+49
+00:02:38,776 --> 00:02:42,186
+Es ist der romantischste Kassenzettel, den du je gesehen hast.
+
+50
+00:02:42,236 --> 00:02:43,483
+Dann wird es größer.
+
+51
+00:02:43,533 --> 00:02:46,859
+Max filmt dich im Einkaufszentrum, wie du echte Preise laut vorliest.
+
+52
+00:02:46,909 --> 00:02:51,431
+„Dieser Fernseher. Sechshundert Dollar, dreißig Stunden, achtzehn Monatsraten."
+
+53
+00:02:51,481 --> 00:02:54,563
+Max postet es. Bis Montag hat es zwei Millionen Aufrufe.
+
+54
+00:02:54,613 --> 00:02:56,627
+Die Leute nennen dich „den Echter-Preis-Typen".
+
+55
+00:02:56,677 --> 00:02:59,620
+Fremde halten dich auf der Straße an und halten dir ihr Handy hin.
+
+56
+00:02:59,670 --> 00:03:00,813
+„Was steht bei mir?"
+
+57
+00:03:00,863 --> 00:03:06,001
+Ein Filialleiter folgt dir durch die Gänge mit einem Schild: „Ab hier keine echten Preise."
+
+58
+00:03:06,051 --> 00:03:10,445
+Zwei Bezahl-Apps sperren deine Nummer. Eine schickt dir eine Torte. Auf der Torte steht „In vier Raten".
+
+59
+00:03:10,495 --> 00:03:16,445
+Das Fernsehen ruft an. Du liest echte Preise live vor. Eine goldene Uhr. Ein Sofa. Ein Brautkleid.
+
+60
+00:03:16,495 --> 00:03:20,203
+Die Moderatorin lacht. Dann schaut sie auf ihr eigenes Handy. Dann hört sie auf zu lachen.
+
+61
+00:03:20,253 --> 00:03:23,416
+Und je mehr Knöpfe du liest, desto mehr siehst du, wie groß das ist.
+
+62
+00:03:23,466 --> 00:03:28,708
+In der letzten Weihnachtssaison haben Amerikaner etwa zwanzig Milliarden Dollar mit Jetzt kaufen, später zahlen ausgegeben.
+
+63
+00:03:28,758 --> 00:03:31,422
+Zwanzig Milliarden. Immer vier bequeme Raten auf einmal.
+
+64
+00:03:31,472 --> 00:03:33,381
+Dann kommt ein goldener Umschlag.
+
+65
+00:03:33,431 --> 00:03:36,839
+Das größte Einkaufszentrum im Bundesstaat eröffnet seinen Weihnachts-Megasale.
+
+66
+00:03:36,889 --> 00:03:39,645
+Zehntausend Menschen. Mitternacht. Live im Fernsehen.
+
+67
+00:03:39,695 --> 00:03:43,195
+Und sie wollen, dass du den allerersten Ratenzahlungs-Knopf drückst. Auf der Bühne.
+
+68
+00:03:43,245 --> 00:03:45,491
+Sie zahlen dir fünftausend Dollar dafür.
+
+69
+00:03:45,541 --> 00:03:49,648
+Du sagst ja. Fünftausend sind viel echter Preis.
+
+70
+00:03:49,698 --> 00:03:50,899
+Aber du kannst es nicht abschalten.
+
+71
+00:03:50,949 --> 00:03:54,066
+Bei deinem ersten richtigen Date mit Lena leuchtet die Speisekarte.
+
+72
+00:03:54,116 --> 00:03:58,545
+Pasta: achtzehn Dollar, fast eine Stunde. Dessert: vierzig Minuten.
+
+73
+00:03:58,595 --> 00:04:01,805
+Du sagst es nicht laut. Musst du auch nicht. Du hörst auf zu bestellen.
+
+74
+00:04:01,855 --> 00:04:05,622
+„Alles okay?", fragt Lena. „Du liest die Karte wie einen Vertrag."
+
+75
+00:04:05,672 --> 00:04:08,139
+„Irgendwie ist sie das", sagst du. Sie lacht nicht.
+
+76
+00:04:08,189 --> 00:04:09,251
+Und dann ist da Max.
+
+77
+00:04:09,301 --> 00:04:12,580
+Max kauft nicht eine Sache. Max kauft alles.
+
+78
+00:04:12,630 --> 00:04:16,769
+Ein Warenkorb für zweitausend Dollar. Vierzig Prozent Rabatt. Zwölfhundert Dollar.
+
+79
+00:04:16,819 --> 00:04:20,842
+Aufgeteilt in sechs Pläne. Vierundzwanzig kleine Raten von fünfzig Dollar.
+
+80
+00:04:20,892 --> 00:04:24,554
+Jede sieht winzig aus. Niemand sieht die Summe. Außer dir.
+
+81
+00:04:24,604 --> 00:04:26,049
+Und Max ist nicht seltsam.
+
+82
+00:04:26,099 --> 00:04:33,825
+Die US-Verbraucherschutzbehörde für Finanzen fand heraus, dass etwa sechs von zehn Nutzern von Jetzt kaufen, später zahlen mehr als einen Kredit gleichzeitig hatten.
+
+83
+00:04:33,875 --> 00:04:36,400
+Das ist der Trick, und es liegt nicht daran, dass Max dumm ist.
+
+84
+00:04:36,450 --> 00:04:39,881
+Dein Gehirn spürt keine zwölfhundert Dollar. Es spürt fünfzig.
+
+85
+00:04:39,931 --> 00:04:43,083
+Teil einen Preis durch vier, und Bezahlen tut einfach weniger weh.
+
+86
+00:04:43,133 --> 00:04:44,775
+Das ist kein Fehler. Das ist das Produkt.
+
+87
+00:04:44,825 --> 00:04:49,672
+Läden zahlen diesen Apps bei jedem Verkauf eine Gebühr, weil Leute, die den Preis aufteilen, mehr kaufen.
+
+88
+00:04:49,722 --> 00:04:55,811
+Auf Max' Geburtstag sagt er vor allen: „Entspann dich. Sind doch nur fünfzig hier, fünfzig da."
+
+89
+00:04:55,861 --> 00:04:57,330
+Und du hörst dich sagen.
+
+90
+00:04:57,380 --> 00:05:00,752
+„Es sind zwölfhundert, Max. Sechzig Stunden deines Lebens."
+
+91
+00:05:00,802 --> 00:05:02,928
+Der Raum wird still.
+
+92
+00:05:02,988 --> 00:05:04,561
+Max stellt seine Torte ab.
+
+93
+00:05:04,611 --> 00:05:09,063
+„Muss schön sein", sagt er, „alles zu sehen und sich trotzdem schlauer als alle zu fühlen."
+
+94
+00:05:09,113 --> 00:05:11,936
+Er antwortet die ganze Woche nicht auf deine Nachrichten.
+
+95
+00:05:12,046 --> 00:05:17,311
+Im Januar fallen alle Fünfzig-Dollar-Raten von Max in dieselben zwei Wochen wie seine Miete.
+
+96
+00:05:17,361 --> 00:05:18,748
+Er verpasst eine. Dann zwei.
+
+97
+00:05:18,798 --> 00:05:25,444
+Er ist nicht allein. In einer großen Umfrage haben etwa vier von zehn Nutzern von Jetzt kaufen, später zahlen im letzten Jahr zu spät gezahlt.
+
+98
+00:05:25,494 --> 00:05:27,113
+Dieses Jahr ist es fast die Hälfte.
+
+99
+00:05:27,163 --> 00:05:31,697
+Also macht Max, was viele machen. Er schiebt die ganzen zwölfhundert auf seine Kreditkarte.
+
+100
+00:05:31,747 --> 00:05:33,935
+Etwa einundzwanzig Prozent Zinsen im Jahr.
+
+101
+00:05:33,985 --> 00:05:38,623
+Er zahlt das Minimum. Und über seiner Karte siehst du den echten Preis drucken. Und drucken. Und drucken.
+
+102
+00:05:38,673 --> 00:05:40,072
+Sieben Jahre.
+
+103
+00:05:40,122 --> 00:05:42,922
+Etwa zweitausendzweihundertsiebzig Dollar.
+
+104
+00:05:42,972 --> 00:05:46,299
+Die vierzig Prozent Rabatt haben ihn mehr gekostet als der volle Preis.
+
+105
+00:05:46,349 --> 00:05:47,736
+Und es ist nicht nur Max.
+
+106
+00:05:47,786 --> 00:05:50,601
+Zu Hause leuchtet Mamas Handy auf dem Küchentisch auf.
+
+107
+00:05:50,651 --> 00:05:54,371
+Drei Ratenpläne. Weihnachtsgeschenke. Einer davon ist für dich.
+
+108
+00:05:54,421 --> 00:05:59,198
+Über deinem eigenen Geschenk steht: „Hundertsechzig Dollar. Zwei Wochen Lebensmittelgeld."
+
+109
+00:05:59,248 --> 00:06:02,586
+In der Nacht sitzt du auf der Treppe und hörst Mama und Papa in der Küche.
+
+110
+00:06:02,636 --> 00:06:05,648
+Papa sagt: „Das können wir nicht jeden Dezember machen."
+
+111
+00:06:05,698 --> 00:06:09,902
+Mama sagt: „Ich wollte nur, dass es sich wie ein normales Weihnachten anfühlt."
+
+112
+00:06:10,212 --> 00:06:12,447
+Danach hat alles ein Preisschild.
+
+113
+00:06:12,497 --> 00:06:15,056
+Dein Bett. Deine Lampe. Die Kopfhörer im Karton.
+
+114
+00:06:15,106 --> 00:06:19,233
+Freunde laden dich nicht mehr ins Einkaufszentrum ein. Lena sagt, sie braucht eine Pause von „der Rechnerei".
+
+115
+00:06:19,283 --> 00:06:21,437
+Mia versteckt ihr Heft, wenn du reinkommst.
+
+116
+00:06:21,487 --> 00:06:25,428
+Du kaufst Lena keinen Kaffee mehr. Sechs Dollar, denkst du. Achtzehn Minuten.
+
+117
+00:06:25,478 --> 00:06:27,933
+Du gehst den langen Weg zur Arbeit, um das Einkaufszentrum herum.
+
+118
+00:06:27,983 --> 00:06:31,190
+Du liegst im Dunkeln, und das ganze Zimmer leuchtet bernsteinfarben.
+
+119
+00:06:31,240 --> 00:06:32,603
+Und du verstehst etwas.
+
+120
+00:06:32,653 --> 00:06:35,132
+Den echten Preis zu sehen war nie der schwere Teil.
+
+121
+00:06:35,182 --> 00:06:37,091
+Ihn so zu sagen, dass die Leute zuhören können, ist es.
+
+122
+00:06:37,141 --> 00:06:39,202
+Der Megasale ist in drei Tagen.
+
+123
+00:06:39,252 --> 00:06:41,426
+Sie wollen immer noch, dass du den Knopf drückst.
+
+124
+00:06:41,476 --> 00:06:45,579
+Mitternacht. Zehntausend Menschen in einem Einkaufszentrum. Handys hoch. Wagen voll.
+
+125
+00:06:45,629 --> 00:06:48,561
+Ein riesiger roter Knopf auf der Bühne: „In vier Raten."
+
+126
+00:06:48,611 --> 00:06:52,041
+Der Moderator gibt dir das Mikrofon. „Echter-Preis-Typ! Drück ihn!"
+
+127
+00:06:52,091 --> 00:06:56,148
+Du schaust in die Menge. Zehntausend Wagen. Zehntausend echte Preise.
+
+128
+00:06:56,198 --> 00:06:58,162
+Und du drückst ihn nicht.
+
+129
+00:06:58,222 --> 00:07:00,561
+„Ich bin nicht hier, um euch zu sagen, was ihr kaufen sollt", sagst du.
+
+130
+00:07:00,611 --> 00:07:04,239
+„Manche von euch brauchen diesen Kühlschrank. Manche können in vier Raten zahlen, und das ist okay."
+
+131
+00:07:04,289 --> 00:07:05,908
+„Aber das hier sagt der Knopf nicht."
+
+132
+00:07:05,958 --> 00:07:09,064
+„Bevor ihr auf In vier Raten drückt, sagt den vollen Preis laut."
+
+133
+00:07:09,114 --> 00:07:10,803
+„Nicht die fünfzig. Das Ganze."
+
+134
+00:07:10,853 --> 00:07:15,177
+„Wenn ihr es heute bar bezahlen würdet, drückt. Wenn nicht, ist es kein Angebot. Es ist ein Kredit."
+
+135
+00:07:15,227 --> 00:07:20,372
+Das Einkaufszentrum wird still. Der Moderator schaut zum Produzenten. Der Produzent schaut auf den Boden.
+
+136
+00:07:20,422 --> 00:07:22,715
+Dann, irgendwo hinten, eine Stimme.
+
+137
+00:07:22,765 --> 00:07:24,245
+„Zwölfhundert Dollar!"
+
+138
+00:07:24,295 --> 00:07:26,067
+Es ist Max. Er hält sein Handy hoch.
+
+139
+00:07:26,117 --> 00:07:28,247
+„Zwölfhundert! Und ich zahle es ab!"
+
+140
+00:07:28,297 --> 00:07:32,529
+Jemand klatscht. Dann sagt jemand anderes seine Zahl. „Dreihundertvierzig!"
+
+141
+00:07:32,579 --> 00:07:35,208
+Dann Papa. „Sechsunddreißigtausend! Und ich hab nein gesagt!"
+
+142
+00:07:35,258 --> 00:07:41,283
+Dann Mama. „Vierhundertachtzig!" Dann Oma Rose, die nie jemandem einen Cent geschuldet hat: „Null!"
+
+143
+00:07:41,333 --> 00:07:43,834
+Und für eine Nacht passiert etwas Seltsames.
+
+144
+00:07:43,884 --> 00:07:47,210
+Die Kraft springt von dir auf jedes Preisschild im Gebäude.
+
+145
+00:07:47,260 --> 00:07:49,770
+Für eine Nacht sehen alle, was du siehst.
+
+146
+00:07:49,820 --> 00:07:54,307
+Manche legen Sachen zurück. Manche kaufen sie trotzdem, mit Absicht, laut.
+
+147
+00:07:54,357 --> 00:07:56,766
+Niemand schämt sich. Alle rechnen.
+
+148
+00:07:56,816 --> 00:07:58,853
+Der Moderator bekommt seinen Knopfdruck nie.
+
+149
+00:07:58,903 --> 00:08:00,615
+Sie zahlen dir die fünftausend nicht.
+
+150
+00:08:00,665 --> 00:08:03,232
+Es ist der beste Deal, den du je gemacht hast.
+
+151
+00:08:03,642 --> 00:08:06,353
+Ein Jahr später. Elf Uhr achtundfünfzig in der Nacht vom Black Friday.
+
+152
+00:08:06,403 --> 00:08:08,150
+Du liegst im Bett und scrollst.
+
+153
+00:08:08,200 --> 00:08:12,327
+Kabellose Kopfhörer. Fünfzig Prozent Rabatt. „In vier Raten zahlen. Heute nur dreißig Dollar."
+
+154
+00:08:12,377 --> 00:08:14,124
+Der Knopf flackert nicht mehr.
+
+155
+00:08:14,174 --> 00:08:15,201
+Das muss er auch nicht.
+
+156
+00:08:15,251 --> 00:08:18,670
+Du sagst es laut. „Hundertzwanzig Dollar. Sechs Stunden."
+
+157
+00:08:18,720 --> 00:08:20,351
+Würdest du es heute bar bezahlen? Nein.
+
+158
+00:08:20,401 --> 00:08:24,622
+Du schließt die App. Elf Uhr neunundfünfzig. Nichts passiert. Immer noch gewonnen.
+
+159
+00:08:24,672 --> 00:08:28,067
+Max hat noch einen Plan übrig, und eine Liste mit Fälligkeiten am Kühlschrank.
+
+160
+00:08:28,117 --> 00:08:32,779
+Mama hat dieses Weihnachten selbstgemachte Geschenke verschenkt. Papa hat bei seinem geweint. Es war eine Tasse.
+
+161
+00:08:32,829 --> 00:08:37,443
+Papas alter Pick-up, Sechsunddreißigtausend, springt immer noch jeden Morgen an. Meistens.
+
+162
+00:08:37,493 --> 00:08:41,609
+Mia hat ihre Sneaker mit Babysitter-Geld gekauft. Sie zeigt dir den Kassenzettel. Stolz.
+
+163
+00:08:41,659 --> 00:08:46,389
+Oma Rose gibt dir einen Umschlag. Darin: zwanzig Dollar und ein Zettel. „Fürs Glas."
+
+164
+00:08:46,439 --> 00:08:48,871
+Und am Kaffeewagen kaufst du zwei Kaffee.
+
+165
+00:08:48,921 --> 00:08:51,365
+„Sechs Dollar", sagst du laut. „Lohnt sich."
+
+166
+00:08:51,415 --> 00:08:53,893
+Lena hebt eine Augenbraue. „Hast du mir gerade einen Preis gegeben?"
+
+167
+00:08:53,943 --> 00:08:55,330
+„Ja", sagst du. „Lohnt sich."
+
+168
+00:08:55,380 --> 00:08:58,614
+Sie lacht. Es klingt wie ein Drucker, der endlich funktioniert.
+
+169
+00:08:58,664 --> 00:09:00,086
+Das ist die eine Regel, die du behältst:
+
+170
+00:09:00,136 --> 00:09:07,081
+Vor jedem „In vier Raten" sag den vollen Preis laut. Wenn du es heute nicht bar bezahlen würdest, ist es kein Angebot. Es ist ein Kredit.
+
+171
+00:09:07,591 --> 00:09:10,824
+Also... würdest du wollen, dass dir jeder Ratenzahlungs-Knopf den echten Preis zeigt?
+
+172
+00:09:10,874 --> 00:09:13,476
+Und was würdest du dir zuerst ansehen?
+

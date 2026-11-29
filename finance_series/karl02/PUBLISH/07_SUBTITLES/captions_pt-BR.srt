@@ -1,0 +1,688 @@
+1
+00:00:00,400 --> 00:00:02,588
+São onze e cinquenta e oito da noite de Black Friday.
+
+2
+00:00:02,638 --> 00:00:05,024
+Você está na cama, rolando a tela, como sempre.
+
+3
+00:00:05,074 --> 00:00:08,609
+Fones sem fio. Cinquenta por cento de desconto. Faltam dois minutos.
+
+4
+00:00:08,659 --> 00:00:12,112
+E o botãozinho simpático: "Pague em quatro. Só trinta dólares hoje."
+
+5
+00:00:12,162 --> 00:00:14,511
+Trinta dólares. Isso não é nada. É uma pizza.
+
+6
+00:00:14,561 --> 00:00:16,192
+Seu polegar já está se mexendo.
+
+7
+00:00:16,242 --> 00:00:17,560
+Aí o botão pisca.
+
+8
+00:00:17,610 --> 00:00:20,425
+"Cento e vinte dólares. Seis horas da sua vida."
+
+9
+00:00:20,475 --> 00:00:22,083
+Você pisca. Atualiza a página.
+
+10
+00:00:22,133 --> 00:00:23,636
+O botão pisca de novo.
+
+11
+00:00:23,686 --> 00:00:25,235
+"Você já tem esses."
+
+12
+00:00:25,285 --> 00:00:26,464
+Você olha para a sua mesa.
+
+13
+00:00:26,514 --> 00:00:30,165
+Os mesmos fones. Da Black Friday do ano passado. Ainda na caixa.
+
+14
+00:00:30,215 --> 00:00:31,811
+Ainda se pagando sozinhos.
+
+15
+00:00:31,861 --> 00:00:35,732
+Você larga o celular. Onze e cinquenta e nove. A oferta acaba. Nada acontece.
+
+16
+00:00:35,782 --> 00:00:39,487
+É a primeira vez que nada acontecer parece uma vitória.
+
+17
+00:00:39,697 --> 00:00:41,479
+A maioria das pessoas vê "Pague em quatro".
+
+18
+00:00:41,529 --> 00:00:43,032
+Você vê o preço real.
+
+19
+00:00:43,082 --> 00:00:46,687
+Cada etiqueta. Cada "só hoje". Cada "só trinta dólares".
+
+20
+00:00:46,737 --> 00:00:53,511
+Para você, aparece o número inteiro, as horas da sua vida que ele custa, e no que ele vira se um pagamento atrasar.
+
+21
+00:00:53,561 --> 00:00:59,499
+Você tem vinte e três anos. Primeiro emprego de verdade. Primeiro salário de verdade. Uns vinte dólares por hora, depois dos impostos.
+
+22
+00:00:59,549 --> 00:01:02,617
+E agora todo botão do mundo te conta a verdade.
+
+23
+00:01:02,667 --> 00:01:04,108
+No começo, é incrível.
+
+24
+00:01:04,158 --> 00:01:09,005
+Sábado de manhã, no shopping. Uma placa gigante: "Quarenta por cento off. Só hoje!"
+
+25
+00:01:09,055 --> 00:01:13,774
+Embaixo, só para você, em letras âmbar: "Também só hoje na terça passada."
+
+26
+00:01:13,824 --> 00:01:16,430
+Você ri alto. Um segurança olha para você.
+
+27
+00:01:16,480 --> 00:01:19,621
+Seu melhor amigo, Max, já está na fila com uma cadeira gamer.
+
+28
+00:01:19,671 --> 00:01:21,371
+"Só cem hoje, mano."
+
+29
+00:01:21,421 --> 00:01:26,384
+Em cima do botão dele você vê quatrocentos dólares. Vinte horas. O quarto plano dele este mês.
+
+30
+00:01:26,434 --> 00:01:28,761
+Você não diz nada. Ele está feliz. É uma cadeira bonita.
+
+31
+00:01:28,811 --> 00:01:33,763
+Em casa, a mãe está prestes a comprar um liquidificador. "Só vinte e dois e cinquenta, quatro vezes!"
+
+32
+00:01:33,813 --> 00:01:37,951
+O preço real brilha sobre o celular dela: "Noventa dólares. Você já tem um liquidificador."
+
+33
+00:01:38,001 --> 00:01:42,082
+Ela olha para o liquidificador na bancada. Ri tanto que precisa sentar.
+
+34
+00:01:42,132 --> 00:01:45,702
+Você acabou de economizar noventa dólares para a sua mãe. Ela te paga com lasanha de ontem.
+
+35
+00:01:45,752 --> 00:01:50,529
+Sua irmãzinha Mia quer dois pares de tênis. "Pague em quatro, é praticamente de graça."
+
+36
+00:01:50,579 --> 00:01:54,648
+Você diz o que vê. "Duzentos e quarenta dólares. Trinta horas de babá."
+
+37
+00:01:54,698 --> 00:01:59,661
+Ela compra um par só. Te odeia por um dia inteiro. Depois anota o número no caderno.
+
+38
+00:01:59,711 --> 00:02:03,860
+O pai quer uma caminhonete nova. O vendedor sorri. "Só quatrocentos e noventa e nove por mês."
+
+39
+00:02:03,910 --> 00:02:08,687
+Em cima do sorriso, você vê. Setenta e dois pagamentos. Uns trinta e seis mil dólares.
+
+40
+00:02:08,737 --> 00:02:11,657
+O pai fica com a caminhonete velha. Ele dá a ela o nome de "Trinta e Seis Mil".
+
+41
+00:02:11,707 --> 00:02:15,477
+A vó Rose paga tudo em dinheiro, com envelopinhos.
+
+42
+00:02:15,527 --> 00:02:20,374
+Em cima das etiquetas da vó, o preço real é exatamente igual ao preço.
+
+43
+00:02:20,424 --> 00:02:22,682
+Ela é a única pessoa assim na cidade.
+
+44
+00:02:22,732 --> 00:02:26,116
+"Não faz essa cara", ela diz. "Eu sou velha, não sou nova."
+
+45
+00:02:26,166 --> 00:02:27,669
+E no trabalho tem a Lena.
+
+46
+00:02:27,719 --> 00:02:31,846
+A Lena senta a duas mesas de você e conserta a impressora que ninguém mais consegue.
+
+47
+00:02:31,896 --> 00:02:35,559
+No carrinho de café, você compra dois cafés. Seis dólares cada.
+
+48
+00:02:35,609 --> 00:02:38,726
+O preço real do dela diz: "Seis dólares. Vale a pena."
+
+49
+00:02:38,776 --> 00:02:42,186
+É o recibo mais romântico que você já viu.
+
+50
+00:02:42,236 --> 00:02:43,483
+Aí a coisa cresce.
+
+51
+00:02:43,533 --> 00:02:46,859
+O Max te filma no shopping lendo preços reais em voz alta.
+
+52
+00:02:46,909 --> 00:02:51,431
+"Esta TV. Seiscentos dólares, trinta horas, dezoito meses de parcelas."
+
+53
+00:02:51,481 --> 00:02:54,563
+O Max posta. Na segunda-feira, já tem dois milhões de visualizações.
+
+54
+00:02:54,613 --> 00:02:56,627
+As pessoas te chamam de "o cara do preço real".
+
+55
+00:02:56,677 --> 00:02:59,620
+Desconhecidos te param na rua e levantam o celular.
+
+56
+00:02:59,670 --> 00:03:00,813
+"O que diz o meu?"
+
+57
+00:03:00,863 --> 00:03:06,001
+Um gerente te segue pelos corredores com uma placa: "Proibido preço real a partir daqui."
+
+58
+00:03:06,051 --> 00:03:10,445
+Dois aplicativos de pagamento bloqueiam seu número. Um te manda um bolo. O bolo diz "Pague em quatro".
+
+59
+00:03:10,495 --> 00:03:16,445
+A TV liga. Você lê preços reais ao vivo. Um relógio de ouro. Um sofá. Um vestido de noiva.
+
+60
+00:03:16,495 --> 00:03:20,203
+A apresentadora ri. Depois olha o próprio celular. Depois para de rir.
+
+61
+00:03:20,253 --> 00:03:23,416
+E quanto mais botões você lê, mais você vê o tamanho disso.
+
+62
+00:03:23,466 --> 00:03:28,708
+Na última temporada de festas, os americanos gastaram uns vinte bilhões de dólares com compre agora, pague depois.
+
+63
+00:03:28,758 --> 00:03:31,422
+Vinte bilhões. Quatro parcelinhas de cada vez.
+
+64
+00:03:31,472 --> 00:03:33,381
+Aí chega um envelope dourado.
+
+65
+00:03:33,431 --> 00:03:36,839
+O maior shopping do estado vai abrir sua mega liquidação de Natal.
+
+66
+00:03:36,889 --> 00:03:39,645
+Dez mil pessoas. Meia-noite. Ao vivo na TV.
+
+67
+00:03:39,695 --> 00:03:43,195
+E eles querem que você aperte o primeiro botão de "Pague em quatro". No palco.
+
+68
+00:03:43,245 --> 00:03:45,491
+Vão te pagar cinco mil dólares por isso.
+
+69
+00:03:45,541 --> 00:03:49,648
+Você diz sim. Cinco mil é muito preço real.
+
+70
+00:03:49,698 --> 00:03:50,899
+Mas você não consegue desligar.
+
+71
+00:03:50,949 --> 00:03:54,066
+No seu primeiro encontro de verdade com a Lena, o cardápio brilha.
+
+72
+00:03:54,116 --> 00:03:58,545
+Massa: dezoito dólares, quase uma hora. Sobremesa: quarenta minutos.
+
+73
+00:03:58,595 --> 00:04:01,805
+Você não fala em voz alta. Nem precisa. Você para de pedir.
+
+74
+00:04:01,855 --> 00:04:05,622
+"Tudo bem?", pergunta a Lena. "Você está lendo o cardápio como se fosse um contrato."
+
+75
+00:04:05,672 --> 00:04:08,139
+"Meio que é", você diz. Ela não ri.
+
+76
+00:04:08,189 --> 00:04:09,251
+E tem o Max.
+
+77
+00:04:09,301 --> 00:04:12,580
+O Max não está comprando uma coisa. O Max está comprando tudo.
+
+78
+00:04:12,630 --> 00:04:16,769
+Um carrinho de dois mil dólares. Quarenta por cento off. Mil e duzentos dólares.
+
+79
+00:04:16,819 --> 00:04:20,842
+Dividido em seis planos. Vinte e quatro parcelinhas de cinquenta dólares.
+
+80
+00:04:20,892 --> 00:04:24,554
+Cada uma parece minúscula. Ninguém vê o total. Só você.
+
+81
+00:04:24,604 --> 00:04:26,049
+E o Max não é estranho.
+
+82
+00:04:26,099 --> 00:04:33,825
+O órgão de proteção financeira dos Estados Unidos descobriu que umas seis em cada dez pessoas que usam compre agora, pague depois tinham mais de um empréstimo ao mesmo tempo.
+
+83
+00:04:33,875 --> 00:04:36,400
+O truque é este, e não é o Max sendo burro.
+
+84
+00:04:36,450 --> 00:04:39,881
+Seu cérebro não sente mil e duzentos dólares. Ele sente cinquenta.
+
+85
+00:04:39,931 --> 00:04:43,083
+Divida um preço em quatro e pagar simplesmente dói menos.
+
+86
+00:04:43,133 --> 00:04:44,775
+Não é um defeito. É o produto.
+
+87
+00:04:44,825 --> 00:04:49,672
+As lojas pagam uma taxa a esses aplicativos em cada venda, porque quem divide o preço compra mais.
+
+88
+00:04:49,722 --> 00:04:55,811
+No aniversário do Max, na frente de todo mundo, ele diz: "Relaxa. É só cinquenta aqui, cinquenta ali."
+
+89
+00:04:55,861 --> 00:04:57,330
+E você se ouve dizendo.
+
+90
+00:04:57,380 --> 00:05:00,752
+"São mil e duzentos, Max. São sessenta horas da sua vida."
+
+91
+00:05:00,802 --> 00:05:02,928
+A sala fica em silêncio.
+
+92
+00:05:02,988 --> 00:05:04,561
+O Max larga o bolo.
+
+93
+00:05:04,611 --> 00:05:09,063
+"Deve ser ótimo", ele diz, "ver tudo e ainda se achar mais esperto que todo mundo."
+
+94
+00:05:09,113 --> 00:05:11,936
+Ele não responde suas mensagens naquela semana.
+
+95
+00:05:12,046 --> 00:05:17,311
+Em janeiro, todas as parcelas de cinquenta dólares do Max caem nas mesmas duas semanas do aluguel.
+
+96
+00:05:17,361 --> 00:05:18,748
+Ele atrasa uma. Depois duas.
+
+97
+00:05:18,798 --> 00:05:25,444
+Ele não está sozinho. Numa grande pesquisa, umas quatro em cada dez pessoas que usaram compre agora, pague depois pagaram atrasado no último ano.
+
+98
+00:05:25,494 --> 00:05:27,113
+Este ano, é quase metade.
+
+99
+00:05:27,163 --> 00:05:31,697
+Então o Max faz o que muita gente faz. Passa os mil e duzentos inteiros para o cartão de crédito.
+
+100
+00:05:31,747 --> 00:05:33,935
+Uns vinte e um por cento de juros ao ano.
+
+101
+00:05:33,985 --> 00:05:38,623
+Ele paga o mínimo. E em cima do cartão você vê o preço real imprimir. E imprimir. E imprimir.
+
+102
+00:05:38,673 --> 00:05:40,072
+Sete anos.
+
+103
+00:05:40,122 --> 00:05:42,922
+Uns dois mil, duzentos e setenta dólares.
+
+104
+00:05:42,972 --> 00:05:46,299
+Os quarenta por cento de desconto custaram mais que o preço cheio.
+
+105
+00:05:46,349 --> 00:05:47,736
+E não é só o Max.
+
+106
+00:05:47,786 --> 00:05:50,601
+Em casa, o celular da mãe acende na mesa da cozinha.
+
+107
+00:05:50,651 --> 00:05:54,371
+Três planos de "Pague em quatro". Presentes de Natal. Um deles é para você.
+
+108
+00:05:54,421 --> 00:05:59,198
+Em cima do seu próprio presente, está escrito: "Cento e sessenta dólares. Duas semanas de mercado."
+
+109
+00:05:59,248 --> 00:06:02,586
+Naquela noite você senta na escada e ouve a mãe e o pai na cozinha.
+
+110
+00:06:02,636 --> 00:06:05,648
+O pai diz: "A gente não pode fazer isso todo dezembro."
+
+111
+00:06:05,698 --> 00:06:09,902
+A mãe diz: "Eu só queria que parecesse um Natal normal."
+
+112
+00:06:10,212 --> 00:06:12,447
+Depois disso, tudo tem etiqueta.
+
+113
+00:06:12,497 --> 00:06:15,056
+Sua cama. Sua luminária. Os fones na caixa.
+
+114
+00:06:15,106 --> 00:06:19,233
+Os amigos param de te chamar para o shopping. A Lena diz que precisa de um tempo "das contas".
+
+115
+00:06:19,283 --> 00:06:21,437
+A Mia esconde o caderno quando você entra.
+
+116
+00:06:21,487 --> 00:06:25,428
+Você para de pagar café para a Lena. Seis dólares, você pensa. Dezoito minutos.
+
+117
+00:06:25,478 --> 00:06:27,933
+Você vai para o trabalho pelo caminho longo, contornando o shopping.
+
+118
+00:06:27,983 --> 00:06:31,190
+Você deita no escuro, e o quarto inteiro brilha em âmbar.
+
+119
+00:06:31,240 --> 00:06:32,603
+E você entende uma coisa.
+
+120
+00:06:32,653 --> 00:06:35,132
+Ver o preço real nunca foi a parte difícil.
+
+121
+00:06:35,182 --> 00:06:37,091
+Difícil é dizer de um jeito que as pessoas consigam ouvir.
+
+122
+00:06:37,141 --> 00:06:39,202
+A mega liquidação é em três dias.
+
+123
+00:06:39,252 --> 00:06:41,426
+Eles ainda querem que você aperte o botão.
+
+124
+00:06:41,476 --> 00:06:45,579
+Meia-noite. Dez mil pessoas num shopping. Celulares para cima. Carrinhos cheios.
+
+125
+00:06:45,629 --> 00:06:48,561
+Um botão vermelho gigante no palco: "Pague em quatro."
+
+126
+00:06:48,611 --> 00:06:52,041
+O apresentador te entrega o microfone. "Cara do preço real! Aperta!"
+
+127
+00:06:52,091 --> 00:06:56,148
+Você olha a multidão. Dez mil carrinhos. Dez mil preços reais.
+
+128
+00:06:56,198 --> 00:06:58,162
+E você não aperta.
+
+129
+00:06:58,222 --> 00:07:00,561
+"Não estou aqui para dizer o que vocês devem comprar", você diz.
+
+130
+00:07:00,611 --> 00:07:04,239
+"Alguns de vocês precisam daquela geladeira. Alguns podem pagar em quatro e vai dar tudo certo."
+
+131
+00:07:04,289 --> 00:07:05,908
+"Mas isto é o que o botão não diz."
+
+132
+00:07:05,958 --> 00:07:09,064
+"Antes de apertar Pague em quatro, digam o preço cheio em voz alta."
+
+133
+00:07:09,114 --> 00:07:10,803
+"Não os cinquenta. O valor inteiro."
+
+134
+00:07:10,853 --> 00:07:15,177
+"Se vocês pagariam em dinheiro hoje, apertem. Se não, não é uma oferta. É um empréstimo."
+
+135
+00:07:15,227 --> 00:07:20,372
+O shopping fica em silêncio. O apresentador olha para o produtor. O produtor olha para o chão.
+
+136
+00:07:20,422 --> 00:07:22,715
+Aí, lá do fundo, uma voz.
+
+137
+00:07:22,765 --> 00:07:24,245
+"Mil e duzentos dólares!"
+
+138
+00:07:24,295 --> 00:07:26,067
+É o Max. Com o celular para cima.
+
+139
+00:07:26,117 --> 00:07:28,247
+"Mil e duzentos! E eu estou pagando!"
+
+140
+00:07:28,297 --> 00:07:32,529
+Alguém aplaude. Depois outra pessoa diz o seu número. "Trezentos e quarenta!"
+
+141
+00:07:32,579 --> 00:07:35,208
+Depois o pai. "Trinta e seis mil! E eu disse não!"
+
+142
+00:07:35,258 --> 00:07:41,283
+Depois a mãe. "Quatrocentos e oitenta!" Depois a vó Rose, que nunca deveu um centavo a ninguém: "Zero!"
+
+143
+00:07:41,333 --> 00:07:43,834
+E, por uma noite, acontece uma coisa estranha.
+
+144
+00:07:43,884 --> 00:07:47,210
+O poder pula de você para cada etiqueta do prédio.
+
+145
+00:07:47,260 --> 00:07:49,770
+Por uma noite, todo mundo vê o que você vê.
+
+146
+00:07:49,820 --> 00:07:54,307
+Uns devolvem as coisas. Outros compram mesmo assim, de propósito, em voz alta.
+
+147
+00:07:54,357 --> 00:07:56,766
+Ninguém tem vergonha. Todo mundo está contando.
+
+148
+00:07:56,816 --> 00:07:58,853
+O apresentador nunca ganha o seu apertão.
+
+149
+00:07:58,903 --> 00:08:00,615
+Eles não te pagam os cinco mil.
+
+150
+00:08:00,665 --> 00:08:03,232
+É o melhor negócio que você já fez.
+
+151
+00:08:03,642 --> 00:08:06,353
+Um ano depois. Onze e cinquenta e oito da noite de Black Friday.
+
+152
+00:08:06,403 --> 00:08:08,150
+Você está na cama, rolando a tela.
+
+153
+00:08:08,200 --> 00:08:12,327
+Fones sem fio. Cinquenta por cento de desconto. "Pague em quatro. Só trinta dólares hoje."
+
+154
+00:08:12,377 --> 00:08:14,124
+O botão não pisca mais.
+
+155
+00:08:14,174 --> 00:08:15,201
+Você não precisa.
+
+156
+00:08:15,251 --> 00:08:18,670
+Você diz em voz alta. "Cento e vinte dólares. Seis horas."
+
+157
+00:08:18,720 --> 00:08:20,351
+Você pagaria em dinheiro hoje? Não.
+
+158
+00:08:20,401 --> 00:08:24,622
+Você fecha o aplicativo. Onze e cinquenta e nove. Nada acontece. Continua ganhando.
+
+159
+00:08:24,672 --> 00:08:28,067
+O Max tem um plano faltando, e uma lista de vencimentos na geladeira.
+
+160
+00:08:28,117 --> 00:08:32,779
+A mãe deu presentes feitos à mão neste Natal. O pai chorou com o dele. Era uma caneca.
+
+161
+00:08:32,829 --> 00:08:37,443
+A caminhonete velha do pai, Trinta e Seis Mil, ainda pega toda manhã. Quase sempre.
+
+162
+00:08:37,493 --> 00:08:41,609
+A Mia comprou o tênis com o dinheiro de babá. Te mostra o recibo. Orgulhosa.
+
+163
+00:08:41,659 --> 00:08:46,389
+A vó Rose te dá um envelope. Dentro: vinte dólares e um bilhete. "Para o pote."
+
+164
+00:08:46,439 --> 00:08:48,871
+E no carrinho de café, você compra dois cafés.
+
+165
+00:08:48,921 --> 00:08:51,365
+"Seis dólares", você diz em voz alta. "Vale a pena."
+
+166
+00:08:51,415 --> 00:08:53,893
+A Lena levanta uma sobrancelha. "Você acabou de me colocar um preço?"
+
+167
+00:08:53,943 --> 00:08:55,330
+"Sim", você diz. "Vale a pena."
+
+168
+00:08:55,380 --> 00:08:58,614
+Ela ri. Parece uma impressora que finalmente funciona.
+
+169
+00:08:58,664 --> 00:09:00,086
+Esta é a única regra que você guarda:
+
+170
+00:09:00,136 --> 00:09:07,081
+Antes de qualquer "Pague em quatro", diga o preço cheio em voz alta. Se você não pagaria em dinheiro hoje, não é uma oferta. É um empréstimo.
+
+171
+00:09:07,591 --> 00:09:10,824
+Então... você ia querer que todo botão de "Pague em quatro" te mostrasse o preço real?
+
+172
+00:09:10,874 --> 00:09:13,476
+E qual seria a primeira coisa que você ia olhar?
+
