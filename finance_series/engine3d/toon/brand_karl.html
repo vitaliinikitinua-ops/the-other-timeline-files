@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"../../../games/junk-tycoon/vendor/three.module.js"}}</script></head><body>
+<script type="module">
+// Channel brand in the toon look (Karl, no cap, turquoise hoodie + cast). renderAt(v): 0,1 = avatars 800x800; 2,3 = banners 2560x1440.
+import * as THREE from "three";
+import { makeChar, setFace, applyPose, makeStage, worldPos } from "./toon.js";
+import { loadFonts, glow, sparkles, rings, receipt } from "../../engine2d/engine.js";
+import { realTag, AMBER } from "./fx2.js";
+await loadFonts("../../../ep2/fonts/");
+function scene(W, H) {
+  const st = makeStage(W, H); st.scene.background = null; st.renderer.setClearColor(0x000000, 0);
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(40, 48), new THREE.ShadowMaterial({ opacity: 0.35 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; st.scene.add(fl);
+  const C = {}; for (const id of ["karl", "mom", "dad", "mia", "grandma", "max", "lena"]) { C[id] = makeChar(id); st.scene.add(C[id].root); }
+  const O = document.createElement("canvas"); O.width = W; O.height = H; return { st, C, O, g: O.getContext("2d"), W, H };
+}
+const AV = scene(800, 800), BN = scene(2560, 1440);
+function bg(g, W, H, top, bot, glowAt) { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  if (glowAt) glow(g, glowAt[0], glowAt[1], glowAt[2], AMBER, 0.45);
+  g.globalAlpha = 0.18; g.fillStyle = "#ffffff"; for (let i = 0; i < 60; i++) { const x = (i * 397) % W, y = (i * 211) % (H * 0.55); g.beginPath(); g.arc(x, y, 1.5 + (i % 3), 0, 7); g.fill(); } g.globalAlpha = 1; }
+function txt(g, s, x, y, size, col, stroke = "#0e0c14", align = "center") { g.font = `${size}px Anton`; g.textAlign = align; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = size * 0.17; g.strokeStyle = stroke; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); }
+function vignette(g, W, H) { const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, Math.max(W, H) * 0.75); v.addColorStop(0, "rgba(10,6,20,0)"); v.addColorStop(1, "rgba(10,6,20,0.55)"); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+window.renderAt = (v) => {
+  const S = v < 2 ? AV : BN, { st, C, g, W, H, O } = S;
+  for (const id in C) C[id].root.visible = false;
+  const k = C.karl; k.root.visible = true; k.root.position.set(0, 0, 0); k.root.rotation.y = 0;
+  if (v < 2) {
+    applyPose(k, v === 0 ? "thumbsup" : "panic", 0.4); setFace(k, v === 0 ? "smug" : "shock", 1, v === 0 ? [0.25, 0] : [0, 0]);
+    st.camera.fov = 30; st.camera.updateProjectionMatrix(); const h = worldPos(k.head); st.camera.position.set(h.x + 0.3, h.y - 0.1, h.z + 5.6); st.camera.lookAt(h.x, h.y - 0.3, h.z);
+    bg(g, W, H, "#3a2f6e", "#1b1638", [W / 2, H * 0.4, 420]);
+    rings(g, W / 2, H * 0.4, 0, 0.35, AMBER, 3, 330); st.renderer.render(st.scene, st.camera); g.drawImage(st.renderer.domElement, 0, 0);
+    if (v === 0) realTag(g, 600, 170, "$", null, 1, { size: 90 }); else { sparkles(g, 640, 200, 0, 0.25, 5, 110); realTag(g, 610, 160, "?", null, 1, { size: 90 }); }
+    vignette(g, W, H);
+  } else {
+    const cast = v === 2 ? [["mom", -6.3, -0.8], ["dad", -5.0, -1.2], ["grandma", -3.9, -0.6], ["karl", -2.5, 0.4], ["max", 4.4, -0.4], ["lena", 5.5, -0.9], ["mia", 6.5, -0.2]]
+                         : [["karl", -4.4, 1.2]];
+    const pose = { karl: v === 2 ? "cheer" : "panic", mom: "thumbsup", dad: "shrug", mia: "cheer", grandma: "thumbsup", max: "point", lena: "idle" };
+    const emo = { karl: v === 2 ? "happy" : "shock", mom: "happy", dad: "smug", mia: "laugh", grandma: "smug", max: "laugh", lena: "love" };
+    for (const [id, x, z] of cast) { const c = C[id]; c.root.visible = true; c.root.position.set(x, 0, z); c.root.rotation.y = x < 0 ? 0.25 : -0.3; applyPose(c, pose[id], 0.3 + x); setFace(c, emo[id], 1, [x < 0 ? 0.5 : -0.5, 0]); }
+    st.camera.fov = 26; st.camera.updateProjectionMatrix(); st.camera.position.set(0, 1.8, 27.3); st.camera.lookAt(0, 1.8, 0);
+    bg(g, W, H, "#3a2f6e", "#1b1638", [1415, 720, 700]);
+    rings(g, 1415, 720, 0, 0.42, AMBER, 3, 560);
+    st.renderer.render(st.scene, st.camera); g.drawImage(st.renderer.domElement, 0, 0);
+    if (v === 2) { txt(g, "THE OTHER", 1415, 590, 124, "#ffffff"); txt(g, "TIMELINE", 1415, 712, 124, "#ffffff");
+      txt(g, "WHAT IF YOU...?", 1415, 826, 70, "#ffb828"); txt(g, "NEW STORY EVERY WEEK", 1415, 898, 44, "#ffffff"); }
+    else { const kh = worldPos(k.head); const p = kh.clone().project(st.camera); const kx = (p.x + 1) / 2 * W, ky = (1 - p.y) / 2 * H;
+      realTag(g, kx + 300, ky + 40, "$1,200", "THE REAL PRICE", 1, { size: 84, sub: 30 });
+      txt(g, "THE OTHER", 1700, 600, 124, "#ffffff"); txt(g, "TIMELINE", 1700, 722, 124, "#ffffff"); txt(g, "WHAT IF YOU...?", 1700, 836, 70, "#ffb828"); txt(g, "NEW STORY EVERY WEEK", 1700, 904, 44, "#ffffff"); }
+    vignette(g, W, H);
+  }
+  return O.toDataURL("image/png");
+};
+window.ready = true;
+</script></body></html>
