@@ -1,0 +1,7 @@
+episodes/*/build/seg_*
+episodes/*/build/*.wav
+episodes/*/build/concat.txt
+episodes/*/build/video_noaudio.mp4
+episodes/*/render.log
+episodes/*/audio/*.wav
+__pycache__/
