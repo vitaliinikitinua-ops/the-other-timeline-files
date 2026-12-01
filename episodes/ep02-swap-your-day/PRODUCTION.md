@@ -70,3 +70,13 @@ No ▼ run longer than 30 s inside the story.
 - `narration.txt` — script sent to ElevenLabs · `audio/narration.mp3` — the take · `audio/words.json`, `audio/paragraphs.json` — word timings
 - `code/` — `common.py` (channel shared code, verbatim), `kit.py` (characters/sets/props), `scenes.py` (61 beats keyed to word times), `render.py`, `sound.py` (music + SFX), `make_srt.py`, `final_mix.sh`, `align.py`
 - `build/` — `EP02_swap_your_day.mp4` (final), `ep02_en.srt`, `mix.wav` (not committed: large binaries live in the release folder)
+
+## Verification (code/verify.py → build/verify.json, build/verify_keywords.jpg)
+| Check | Result |
+|---|---|
+| Video / audio duration | 252.0 s / 252.0 s, 7560 frames @ 30 fps |
+| Picture timing | decoded frames match frames re-rendered at the same timestamps (mean abs diff ≈1.7/255); best match at offset **0 frames** (one tie at a static frame) |
+| Voice timing | cross-correlation of the final mix vs clean narration: **0 ms** lag at 0:05, 1:40, 3:20 |
+| Loudness | −14.5 LUFS integrated, −1.1 dBFS true peak (after AAC) |
+| Key words | 28 spoken key words checked visually: every stamp/card/prop is on screen at its word |
+| Not verifiable by me | how the narration *sounds* (e.g. the [groans]/[laughs] delivery tags) and the subjective music balance — needs a human listen |

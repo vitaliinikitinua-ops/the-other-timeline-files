@@ -27,7 +27,7 @@ KEY = [(1.1, "BORING stamp"), (5.8, "SAME + 7:00"), (13.6, "6:59->7:00"), (21.5,
        (224.7, "BEST DAY"), (236.7, "WHOSE DAY"), (240.9, "COMMENTS")]
 diffs = []; best_off = []
 for t, _ in KEY[::3]:
-    tf = (round(t * FPS) + 0.5) / FPS  # middle of the frame interval
+    tf = round(t * FPS) / FPS  # exact frame timestamp (seek lands on frame k)
     g = grab(tf)
     errs = {o: float(np.abs(g - ref((round(t * FPS) + o) / FPS)).mean()) for o in (-2, -1, 0, 1, 2)}
     diffs.append(errs[0]); best_off.append(min(errs, key=errs.get))
