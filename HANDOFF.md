@@ -58,9 +58,11 @@ Read this first in a new session, then the skills it names. Branch: `claude/awes
 
 ## Research
 `research/yt1/` = frame-by-frame analysis of 3 IFNation videos + 3 thumbnails (contact sheets, transcripts, close-ups).
-Skills: `youtube-skill-1`, `karl-2d-template`, `new-youtube-video`, `finance-timeline-studio`, `youtube-playbook`, `episode-qa`, `youtube-publisher`.
+Skills: `youtube-skill-1`, `karl-2d-template`, `new-youtube-video`, `finance-timeline-studio`, `youtube-playbook`, `episode-qa`, `youtube-publisher`, `deep-video-analysis-and-retention-engine` (hooks/retention/loop ledger, from the Blackstone ELI5 breakdown; use with karl-2d-template; its visual-style notes describe the analysed video, not our look).
 
 ## Environment notes
 - Piper voice is not in git: download en_US-ryan-high.onnx(+.json) to `finance02/voice/` from huggingface rhasspy/piper-voices; `pip install piper-tts`.
 - Do not start background http servers (blocked); render with rtoon.js / render2d.js (Playwright routing).
 - faster-whisper works for transcripts (pass a numpy array, not a path). Downloaded viral videos were dubbed (he/pt).
+- **karl03** "What If You Could See Who Really Owns Everything Around You?" (Karl 21, renting family; fictional companies, 3 sourced
+  facts GAO/vet estimates/AIC): `finance_series/karl03/BRIEF.md` + `script.md` v1 (~1,830 words, ~9.7 min) — WAITING for the user's approval.
