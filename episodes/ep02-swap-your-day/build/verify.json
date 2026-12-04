@@ -1,0 +1,26 @@
+{
+ "video_duration": 252.0,
+ "frames": 7560,
+ "fps": "30/1",
+ "audio_duration": 252.0,
+ "picture_mean_abs_diff_at_0": 1.73,
+ "picture_best_offset_frames": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  -1
+ ],
+ "voice_lag_ms_at_5s_100s_200s": [
+  0,
+  0,
+  0
+ ],
+ "integrated_LUFS": -14.5,
+ "true_peak_dBFS": -1.1
+}
