@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Character with full body</title>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:Helvetica,Arial,sans-serif;padding:20px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px}
+.c{background:#f6ead2;border-radius:10px;overflow:hidden}
+.c h3{background:#1b1b1b;margin:0;padding:8px 12px;font-size:14px}
+svg{width:100%;display:block}
+@keyframes wave{50%{transform:rotate(-18deg)}}.wave{transform-box:fill-box;transform-origin:15% 90%;animation:wave .8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}.bob{animation:bob 1.6s ease-in-out infinite}
+</style></head><body>
+<h2>Character: full body (glasses + mustard t-shirt)</h2>
+<svg width="0" height="0" style="position:absolute"><defs>
+<!-- head -->
+<g id="head" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="0" cy="0" r="46" fill="#fff"/>
+ <path d="M-40 18 A46 46 0 0 0 38 22" fill="none" stroke="#e7e1d6" stroke-width="8"/>
+ <circle cx="-17" cy="-4" r="13" fill="#fff" stroke-width="4"/><circle cx="17" cy="-4" r="13" fill="#fff" stroke-width="4"/>
+ <line x1="-4" y1="-4" x2="4" y2="-4" stroke-width="4"/>
+ <ellipse cx="-17" cy="-3" rx="4" ry="6" fill="#1d1d1d" stroke="none"/><ellipse cx="17" cy="-3" rx="4" ry="6" fill="#1d1d1d" stroke="none"/>
+</g>
+<!-- legs + shoes -->
+<g id="legs" stroke="#1d1d1d" stroke-width="5" stroke-linejoin="round">
+ <path d="M-28 70 L-30 150 L-8 150 L-4 92 L4 92 L8 150 L30 150 L28 70 Z" fill="#33415c"/>
+ <path d="M-34 150 h28 q4 0 4 6 v6 h-38 q-4 0 0 -12z" fill="#fff"/>
+ <path d="M6 150 h28 q8 0 6 12 h-38 v-6 q0 -6 4 -6z" fill="#fff"/>
+</g>
+<!-- torso -->
+<g id="torso" stroke="#1d1d1d" stroke-width="5" stroke-linejoin="round">
+ <path d="M-8 -6 h16 v12 h-16z" fill="#fff"/>
+ <path d="M-36 4 Q0 -6 36 4 L32 76 L-32 76 Z" fill="#f2b632"/>
+ <path d="M8 6 Q30 8 32 70 L20 74 Z" fill="#d99a1e" stroke="none"/>
+ <path d="M-12 2 Q0 12 12 2" fill="none" stroke-width="4"/>
+</g>
+</defs></svg>
+<div class="g">
+
+<div class="c"><h3>1. Neutral</h3><svg viewBox="-110 -110 220 300"><g class="bob">
+<g stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-36 8 Q-56 40 -44 74" fill="none" stroke-width="16"/><path d="M-36 8 Q-56 40 -44 74" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="-44" cy="78" r="10" fill="#fff"/>
+<path d="M36 8 Q56 40 44 74" fill="none" stroke-width="16"/><path d="M36 8 Q56 40 44 74" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="44" cy="78" r="10" fill="#fff"/>
+<path d="M-36 8 Q-50 18 -52 34 L-34 38Z M36 8 Q50 18 52 34 L34 38Z" fill="#f2b632"/>
+</g>
+<use href="#legs"/><use href="#torso"/><g transform="translate(0 -46)"><use href="#head"/>
+<path d="M-14 22 Q0 32 14 22" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/></g>
+</g></svg></div>
+
+<div class="c"><h3>2. Pointing at a number</h3><svg viewBox="-110 -110 220 300"><g stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-36 8 Q-60 40 -48 74" fill="none" stroke-width="16"/><path d="M-36 8 Q-60 40 -48 74" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="-48" cy="78" r="10" fill="#fff"/>
+<path d="M-36 8 Q-50 18 -52 34 L-34 38Z" fill="#f2b632"/>
+<path d="M34 10 L66 -20" stroke-width="16"/><path d="M34 10 L66 -20" stroke="#fff" stroke-width="7"/>
+<circle cx="68" cy="-22" r="10" fill="#fff"/><path d="M72 -30 l14 -14" stroke-width="12"/><path d="M72 -30 l14 -14" stroke="#fff" stroke-width="4"/>
+<path d="M34 6 Q50 0 56 -10 L44 -22 Q34 -10 28 -4Z" fill="#f2b632"/>
+</g>
+<use href="#legs"/><use href="#torso"/><g transform="translate(0 -46)"><use href="#head"/>
+<path d="M-12 20 Q4 34 16 18" fill="none" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="rotate(-6 70 -80)"><rect x="30" y="-104" width="78" height="34" rx="5" fill="#ffd400" stroke="#1d1d1d" stroke-width="4"/>
+<text x="69" y="-79" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="20" fill="#1d1d1d">$85K</text></g>
+</svg></div>
+
+<div class="c"><h3>3. Thinking (hand on chin)</h3><svg viewBox="-110 -110 220 300"><g stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-36 8 Q-56 40 -42 74" fill="none" stroke-width="16"/><path d="M-36 8 Q-56 40 -42 74" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="-42" cy="78" r="10" fill="#fff"/>
+<path d="M-36 8 Q-50 18 -52 34 L-34 38Z" fill="#f2b632"/>
+</g>
+<use href="#legs"/><use href="#torso"/><g transform="translate(0 -46)"><use href="#head"/>
+<path d="M-12 24 h18" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/>
+<path d="M-24 -40 q10 -6 18 -2" fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round"/></g>
+<g stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 10 Q52 40 30 50 Q16 30 14 -6" fill="none" stroke-width="16"/><path d="M34 10 Q52 40 30 50 Q16 30 14 -6" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="12" cy="-12" r="11" fill="#fff"/>
+<path d="M34 6 Q50 14 52 30 L36 36Z" fill="#f2b632"/>
+</g>
+<text x="62" y="-70" font-family="Arial Black,Arial" font-size="42" fill="#e53935">?</text>
+</svg></div>
+
+<div class="c"><h3>4. Waving, holding a coin</h3><svg viewBox="-110 -110 220 300"><g stroke="#1d1d1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g class="wave"><path d="M-34 10 L-74 -40" fill="none" stroke-width="16"/><path d="M-34 10 L-74 -40" fill="none" stroke="#fff" stroke-width="7"/>
+<path d="M-86 -62 l4 18 l-6 -8 m10 10 l-2 -22 m6 22 l4 -20 m-2 22 l10 -14 q2 14 -10 22 q-14 4 -18 -10z" fill="#fff"/></g>
+<path d="M-34 6 Q-50 0 -56 -10 L-44 -22 Q-34 -10 -28 -4Z" fill="#f2b632"/>
+<path d="M36 8 Q60 40 50 70" fill="none" stroke-width="16"/><path d="M36 8 Q60 40 50 70" fill="none" stroke="#fff" stroke-width="7"/>
+<circle cx="50" cy="76" r="11" fill="#fff"/>
+<circle cx="62" cy="68" r="12" fill="#ffd400"/><circle cx="62" cy="68" r="6" fill="none" stroke-width="3"/>
+<path d="M36 8 Q50 18 52 34 L34 38Z" fill="#f2b632"/>
+</g>
+<use href="#legs"/><use href="#torso"/><g transform="translate(0 -46)"><use href="#head"/>
+<path d="M-16 18 Q0 36 16 18 Z" fill="#1d1d1d" stroke="#1d1d1d" stroke-width="4" stroke-linejoin="round"/></g>
+</svg></div>
+
+</div></body></html>
