@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Thumbnail in the "Ile Zostaje" style</title>
+<style>body{margin:0;background:#111;padding:20px;font-family:Helvetica,Arial,sans-serif;color:#fff}
+.t{width:960px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin-bottom:24px}
+svg{width:100%;height:100%;display:block}
+h2{font-size:16px;margin:0 0 8px}
+@keyframes bob{50%{transform:translateY(-5px)}}.bob{animation:bob 1.6s ease-in-out infinite}
+</style></head><body>
+
+<h2>Thumbnail 1: "Why you're broke"</h2>
+<div class="t"><svg viewBox="0 0 640 360" font-family="Impact,Arial Black,sans-serif">
+<!-- background kitchen -->
+<rect width="640" height="360" fill="#f6ead2"/>
+<rect x="0" y="250" width="640" height="110" fill="#d9b48a" stroke="#222" stroke-width="3"/>
+<rect x="380" y="60" width="200" height="130" fill="#bfe3f0" stroke="#222" stroke-width="4"/>
+<line x1="480" y1="60" x2="480" y2="190" stroke="#222" stroke-width="4"/>
+<rect x="40" y="200" width="120" height="50" fill="#fff" stroke="#222" stroke-width="4"/>
+<path d="M60 200 v-25 h22 v25 M100 200 v-35 h24 v35" fill="#e8f5e9" stroke="#222" stroke-width="4"/>
+<!-- money flying away -->
+<g stroke="#222" stroke-width="3">
+<rect x="450" y="215" width="54" height="28" rx="3" fill="#7bc67b" transform="rotate(-15 477 229)"/>
+<rect x="520" y="185" width="54" height="28" rx="3" fill="#7bc67b" transform="rotate(12 547 199)"/>
+<rect x="560" y="245" width="54" height="28" rx="3" fill="#7bc67b" transform="rotate(-8 587 259)"/>
+</g>
+<path d="M380 270 Q440 240 470 245" stroke="#e53935" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M455 225 L485 247 L452 266 Z" fill="#e53935"/>
+<!-- character -->
+<g class="bob" stroke="#222" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M170 360 Q170 260 250 255 Q330 260 330 360 Z" fill="#2f9e8f"/>
+<circle cx="250" cy="185" r="72" fill="#fff"/>
+<ellipse cx="225" cy="180" rx="8" ry="11" fill="#222" stroke="none"/>
+<ellipse cx="275" cy="180" rx="8" ry="11" fill="#222" stroke="none"/>
+<path d="M225 222 Q250 205 275 222" fill="none"/>
+<path d="M205 150 q10 -8 22 -2 M273 148 q12 -6 22 2" fill="none"/>
+<!-- hand holding empty wallet -->
+<path d="M320 300 q30 -20 40 -50" fill="none"/>
+<rect x="330" y="225" width="58" height="40" rx="6" fill="#8d5a2b"/>
+<circle cx="360" cy="265" r="14" fill="#fff"/>
+</g>
+<!-- title boxes -->
+<g transform="rotate(-2 160 50)"><rect x="20" y="18" width="300" height="64" rx="8" fill="#ffd400" stroke="#222" stroke-width="5"/>
+<text x="170" y="68" text-anchor="middle" font-size="46" fill="#222">$4,000/mo</text></g>
+<g transform="rotate(2 520 320)"><rect x="410" y="290" width="215" height="58" rx="8" fill="#ffd400" stroke="#222" stroke-width="5"/>
+<text x="517" y="335" text-anchor="middle" font-size="42" fill="#e53935">$0 LEFT?</text></g>
+</svg></div>
+
+<h2>Thumbnail 2: "Does a food truck actually pay?"</h2>
+<div class="t"><svg viewBox="0 0 640 360" font-family="Impact,Arial Black,sans-serif">
+<rect width="640" height="360" fill="#cfe9f7"/>
+<rect y="270" width="640" height="90" fill="#9ccc65" stroke="#222" stroke-width="3"/>
+<g stroke="#222" stroke-width="5" stroke-linejoin="round">
+<rect x="330" y="120" width="270" height="150" rx="14" fill="#ff8a65"/>
+<rect x="355" y="145" width="150" height="60" fill="#fff8e1"/>
+<path d="M340 120 l20 -30 h220 l20 30" fill="#fff"/>
+<circle cx="390" cy="275" r="26" fill="#444"/><circle cx="550" cy="275" r="26" fill="#444"/>
+<text x="430" y="185" text-anchor="middle" font-size="22" fill="#222" stroke="none">TACOS</text>
+</g>
+<g class="bob" stroke="#222" stroke-width="5" stroke-linecap="round">
+<path d="M80 360 Q80 270 160 265 Q240 270 240 360 Z" fill="#f2c94c"/>
+<circle cx="160" cy="195" r="70" fill="#fff"/>
+<ellipse cx="138" cy="190" rx="7" ry="10" fill="#222" stroke="none"/>
+<ellipse cx="182" cy="188" rx="7" ry="10" fill="#222" stroke="none"/>
+<path d="M140 230 h40" fill="none"/>
+<path d="M175 150 q12 -10 24 -4" fill="none"/>
+<text x="230" y="140" font-size="60" fill="#e53935" stroke="none">?</text>
+</g>
+<g transform="rotate(-2 200 50)"><rect x="20" y="18" width="160" height="60" rx="8" fill="#ffd400" stroke="#222" stroke-width="5"/>
+<text x="100" y="64" text-anchor="middle" font-size="42" fill="#222">$85K</text></g>
+<path d="M190 48 h60" stroke="#e53935" stroke-width="12"/><path d="M245 30 l28 18 l-28 18z" fill="#e53935"/>
+<g transform="rotate(2 400 50)"><rect x="285" y="18" width="190" height="60" rx="8" fill="#ffd400" stroke="#222" stroke-width="5"/>
+<text x="380" y="64" text-anchor="middle" font-size="42" fill="#222">PROFIT?</text></g>
+</svg></div>
+</body></html>
