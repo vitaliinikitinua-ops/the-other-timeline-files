@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Trending animation styles</title>
+<style>
+body{margin:0;background:#111;font-family:Helvetica,Arial,sans-serif;color:#fff;padding:20px}
+h1{font-size:20px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:1100px}
+.card{background:#1b1b1b;border-radius:10px;overflow:hidden}
+.card h2{font-size:14px;margin:0;padding:10px 14px;background:#222}
+.card p{font-size:12px;color:#aaa;margin:0;padding:8px 14px 12px}
+.stage{width:100%;aspect-ratio:16/9;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+@keyframes float{50%{transform:translateY(-6px)}}
+.float{animation:float 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+.tw{animation:twinkle 2s infinite}
+@keyframes walk{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.walk{animation:walk 3s ease-in-out infinite alternate}
+@keyframes leg1{50%{transform:rotate(25deg)}} @keyframes leg2{50%{transform:rotate(-25deg)}}
+.l1{transform-box:fill-box;transform-origin:top;animation:leg1 .6s infinite}
+.l2{transform-box:fill-box;transform-origin:top;animation:leg2 .6s infinite}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.rise{transform-box:fill-box;transform-origin:bottom;animation:rise 1.2s ease-out both}
+@keyframes draw{to{stroke-dashoffset:0}}
+.draw{stroke-dasharray:800;stroke-dashoffset:800;animation:draw 3s ease forwards}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.shake{transform-box:fill-box;transform-origin:center;animation:shake .5s infinite}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fu{animation:fadeup .6s ease both}
+</style></head><body>
+<h1>Trending YouTube explainer styles (2025–2026), finance versions</h1>
+<div class="grid">
+
+<div class="card"><h2>5. Kurzgesagt-style flat vector</h2><div class="stage">
+<svg viewBox="0 0 320 180">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1f4b"/><stop offset="1" stop-color="#3b2a6b"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ffd16600"/></radialGradient></defs>
+<rect width="320" height="180" fill="url(#sky)"/>
+<g fill="#fff"><circle class="tw" cx="30" cy="20" r="1.5"/><circle class="tw" style="animation-delay:.6s" cx="280" cy="30" r="1.5"/><circle class="tw" style="animation-delay:1.2s" cx="200" cy="15" r="1.2"/><circle class="tw" cx="90" cy="40" r="1"/></g>
+<circle cx="160" cy="95" r="70" fill="url(#glow)" opacity=".5"/>
+<g class="float">
+<circle cx="160" cy="95" r="40" fill="#ffd166"/><circle cx="160" cy="95" r="31" fill="#f4a623"/>
+<text x="160" y="108" text-anchor="middle" font-size="36" font-weight="900" fill="#ffd166">$</text>
+</g>
+<g class="float" style="animation-delay:.4s"><ellipse cx="70" cy="135" rx="16" ry="13" fill="#ef476f"/><circle cx="65" cy="132" r="2.5" fill="#fff"/><circle cx="75" cy="132" r="2.5" fill="#fff"/><circle cx="65" cy="132" r="1.2" fill="#000"/><circle cx="75" cy="132" r="1.2" fill="#000"/></g>
+<g class="float" style="animation-delay:.9s"><ellipse cx="250" cy="138" rx="14" ry="12" fill="#06d6a0"/><circle cx="246" cy="135" r="2.3" fill="#fff"/><circle cx="255" cy="135" r="2.3" fill="#fff"/><circle cx="246" cy="135" r="1.1" fill="#000"/><circle cx="255" cy="135" r="1.1" fill="#000"/></g>
+<rect y="160" width="320" height="20" fill="#2a1f55"/>
+</svg></div><p>Bright gradients, cute "blob" creatures, a cosmic feel. Looks premium, but takes the most time.</p></div>
+
+<div class="card"><h2>6. Stick figure (cinematic / Sam O'Nella)</h2><div class="stage" style="background:#fff">
+<svg viewBox="0 0 320 180" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none">
+<line x1="0" y1="150" x2="320" y2="150" stroke-width="2"/>
+<g class="walk"><g transform="translate(130 0)">
+<circle cx="0" cy="70" r="12" fill="#fff"/>
+<line x1="0" y1="82" x2="0" y2="118"/>
+<line x1="0" y1="92" x2="-14" y2="108"/><line x1="0" y1="92" x2="16" y2="104"/>
+<rect x="16" y="98" width="14" height="10" fill="#4ade80" stroke-width="2"/>
+<g class="l1"><line x1="0" y1="118" x2="0" y2="148"/></g><g class="l2"><line x1="0" y1="118" x2="0" y2="148"/></g>
+</g></g>
+<g transform="translate(250 60)" stroke="#111"><rect x="-20" y="0" width="40" height="40" fill="#fde047"/><text x="0" y="28" text-anchor="middle" stroke="none" fill="#111" font-size="12" font-weight="700">BANK</text></g>
+<text x="16" y="28" fill="#111" stroke="none" font-size="13" font-style="italic">"Me, walking to the bank with $12."</text>
+</svg></div><p>Minimal drawing, the humor carries it. Very fast to produce. Explosive growth on YouTube in 2025–26.</p></div>
+
+<div class="card"><h2>7. Isometric finance (3D-flat)</h2><div class="stage" style="background:#e0f2fe">
+<svg viewBox="0 0 320 180">
+<text x="16" y="24" font-size="13" font-weight="700" fill="#0c4a6e">Your money in 3 buckets</text>
+<polygon points="160,150 290,100 160,50 30,100" fill="#bae6fd"/>
+<g class="rise" style="animation-delay:.1s"><polygon points="90,110 110,102 110,72 90,80" fill="#0284c7"/><polygon points="70,102 90,110 90,80 70,72" fill="#0369a1"/><polygon points="70,72 90,64 110,72 90,80" fill="#38bdf8"/></g>
+<g class="rise" style="animation-delay:.5s"><polygon points="160,130 180,122 180,62 160,70" fill="#16a34a"/><polygon points="140,122 160,130 160,70 140,62" fill="#15803d"/><polygon points="140,62 160,54 180,62 160,70" fill="#4ade80"/></g>
+<g class="rise" style="animation-delay:.9s"><polygon points="230,110 250,102 250,52 230,60" fill="#d97706"/><polygon points="210,102 230,110 230,60 210,52" fill="#b45309"/><polygon points="210,52 230,44 250,52 230,60" fill="#fbbf24"/></g>
+<g font-size="9" font-weight="700" fill="#0c4a6e" text-anchor="middle"><text x="90" y="170">NEEDS 50%</text><text x="160" y="170">SAVE 20%</text><text x="230" y="170">WANTS 30%</text></g>
+</svg></div><p>Clean, "trustworthy," well suited to budgets and investing. Fully template-able.</p></div>
+
+<div class="card"><h2>8. "Paint Explainer" (MS Paint, deliberately crude)</h2><div class="stage" style="background:#fff">
+<svg viewBox="0 0 320 180" font-family="Comic Sans MS,cursive">
+<rect x="20" y="40" width="110" height="70" fill="#ff0000" stroke="#000" stroke-width="2"/>
+<text x="75" y="80" text-anchor="middle" font-size="14" fill="#fff">CREDIT CARD</text>
+<g class="shake"><circle cx="230" cy="80" r="30" fill="#ffff00" stroke="#000" stroke-width="2"/>
+<circle cx="220" cy="72" r="4"/><circle cx="240" cy="72" r="4"/>
+<path d="M215 96 q15 -12 30 0" stroke="#000" stroke-width="3" fill="none"/></g>
+<path d="M135 75 L190 75" stroke="#000" stroke-width="3"/><path d="M180 67 L192 75 L180 83" stroke="#000" stroke-width="3" fill="none"/>
+<text x="160" y="150" text-anchor="middle" font-size="16" fill="#000">24% interest?? 😭</text>
+</svg></div><p>Crude on purpose, ugly but funny. Minimal effort, big views (The Paint Explainer, Simple Paint).</p></div>
+
+<div class="card"><h2>9. Line art + one accent color</h2><div class="stage" style="background:#fafaf9">
+<svg viewBox="0 0 320 180" fill="none" stroke="#1c1917" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path class="draw" d="M30 140 L30 60 L80 30 L130 60 L130 140 Z M60 140 V105 H100 V140"/>
+<path class="draw" style="animation-delay:.6s" d="M150 140 C180 140 190 120 205 110 S240 70 290 40"/>
+<path class="draw" style="animation-delay:1.4s" d="M280 38 L292 39 L288 50" stroke="#e11d48" stroke-width="3"/>
+<circle class="fu" style="animation-delay:2.2s" cx="205" cy="110" r="5" fill="#e11d48" stroke="none"/>
+<text class="fu" style="animation-delay:2.4s" x="215" y="125" fill="#e11d48" stroke="none" font-size="11" font-weight="700">house prices</text>
+<text x="20" y="22" fill="#1c1917" stroke="none" font-size="13" font-weight="700">Rent or buy?</text>
+</svg></div><p>Elegant, "documentary" look, like Vox / The Economist. Strong for serious topics.</p></div>
+
+<div class="card"><h2>10. Collage / paper cut-out (travel)</h2><div class="stage" style="background:#f5e6c8">
+<svg viewBox="0 0 320 180">
+<defs><filter id="sh"><feDropShadow dx="2" dy="3" stdDeviation="1.5" flood-opacity=".35"/></filter></defs>
+<g filter="url(#sh)">
+<path d="M0 140 Q80 110 160 135 T320 125 V180 H0Z" fill="#7dd3c0"/>
+<g class="float"><path d="M40 60 h70 l-8 50 h-54z" fill="#fff" transform="rotate(-6 75 85)"/><text x="75" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c" transform="rotate(-6 75 85)">LISBON €39</text></g>
+<g class="float" style="animation-delay:.7s"><rect x="190" y="40" width="90" height="56" fill="#fff" transform="rotate(5 235 68)"/><rect x="196" y="46" width="78" height="38" fill="#fb923c" transform="rotate(5 235 68)"/><circle cx="250" cy="58" r="8" fill="#fde047" transform="rotate(5 235 68)"/></g>
+<g class="walk"><path d="M140 50 l30 6 l-30 6 l5 -6z" fill="#1e3a8a"/></g>
+</g>
+<text x="160" y="170" text-anchor="middle" font-size="13" font-weight="900" fill="#1c1917">Travel for half the price</text>
+</svg></div><p>Textures, shadows, handmade feel. Great for travel and lifestyle.</p></div>
+
+</div></body></html>
