@@ -15,6 +15,6 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Avatar" component={Avatar} width={800} height={800} />
       <Still id="Thumb001" component={Thumb001} width={1080} height={1920} />
       <Still id="Thumb001Wide" component={Thumb001Wide} width={1280} height={720} />
-    </>
+</>
   );
 };
