@@ -1,0 +1,872 @@
+1
+00:00:01,230 --> 00:00:03,280
+You pay $30 for an Uber.
+
+2
+00:00:03,300 --> 00:00:05,200
+Your driver never sees $30,
+
+3
+00:00:05,220 --> 00:00:07,760
+but nobody shows you where the rest goes.
+
+4
+00:00:11,110 --> 00:00:13,170
+And that gap matters more than it looks.
+
+5
+00:00:13,190 --> 00:00:16,990
+Uber piled up $32 billion in losses before
+
+6
+00:00:17,010 --> 00:00:18,610
+the business started paying off.
+
+7
+00:00:18,630 --> 00:00:21,870
+So let's cut one ride open. One trip, $30,
+
+8
+00:00:21,890 --> 00:00:23,730
+an example, not a real receipt.
+
+9
+00:00:23,750 --> 00:00:26,020
+We'll follow every dollar: what you pay,
+
+10
+00:00:26,040 --> 00:00:27,840
+what Uber keeps, what the driver gets,
+
+11
+00:00:27,860 --> 00:00:29,940
+and what the car quietly eats. By the end,
+
+12
+00:00:29,960 --> 00:00:32,570
+you'll know why Uber finally makes money,
+
+13
+00:00:32,590 --> 00:00:34,350
+and why the driver might not.
+
+14
+00:00:36,330 --> 00:00:38,030
+First, what Uber actually is.
+
+15
+00:00:38,050 --> 00:00:40,630
+Uber owns almost none of the cars you ride
+
+16
+00:00:40,650 --> 00:00:43,030
+in, and the drivers are not its employees
+
+17
+00:00:43,050 --> 00:00:43,870
+in most markets.
+
+18
+00:00:43,890 --> 00:00:45,640
+It's an app that matches two people:
+
+19
+00:00:45,660 --> 00:00:47,480
+someone who needs a ride,
+
+20
+00:00:47,500 --> 00:00:49,780
+and someone with a car and spare hours.
+
+21
+00:00:49,800 --> 00:00:53,910
+In 2025, about 202 million people used
+
+22
+00:00:53,930 --> 00:00:55,240
+Uber every month,
+
+23
+00:00:55,260 --> 00:00:57,960
+and the platform handled 13.5 billion
+
+24
+00:00:57,980 --> 00:01:00,190
+trips, rides and deliveries together.
+
+25
+00:01:00,210 --> 00:01:02,130
+It's one of the biggest transport
+
+26
+00:01:02,150 --> 00:01:03,410
+businesses on Earth,
+
+27
+00:01:03,430 --> 00:01:05,830
+and its core asset is software.
+
+28
+00:01:07,220 --> 00:01:08,440
+For most of its life,
+
+29
+00:01:08,460 --> 00:01:10,820
+this business lost money. A lot of it.
+
+30
+00:01:10,840 --> 00:01:12,960
+Uber paid riders to try it with discounts,
+
+31
+00:01:12,980 --> 00:01:15,080
+and paid drivers to stay with bonuses,
+
+32
+00:01:15,100 --> 00:01:17,440
+because whoever has the most riders and
+
+33
+00:01:17,460 --> 00:01:19,440
+drivers in a city wins the city.
+
+34
+00:01:19,460 --> 00:01:21,260
+By the end of 2022,
+
+35
+00:01:21,280 --> 00:01:23,100
+Uber's own balance sheet showed
+
+36
+00:01:23,120 --> 00:01:26,710
+$32.8 billion of accumulated losses.
+
+37
+00:01:26,730 --> 00:01:28,660
+Its annual report said it plainly:
+
+38
+00:01:28,680 --> 00:01:31,560
+we have incurred significant losses since
+
+39
+00:01:31,580 --> 00:01:33,350
+inception. Then the line turned.
+
+40
+00:01:33,370 --> 00:01:36,970
+A profit of $1.9 billion in 2023.
+
+41
+00:01:36,990 --> 00:01:40,850
+$10.1 billion in 2025. So what changed?
+
+42
+00:01:42,860 --> 00:01:44,940
+The answer starts with one sentence,
+
+43
+00:01:44,960 --> 00:01:47,330
+buried in the revenue section of Uber's
+
+44
+00:01:47,350 --> 00:01:49,480
+annual report. Depending on the market,
+
+45
+00:01:49,500 --> 00:01:52,370
+Uber's fee is either a fixed percentage of
+
+46
+00:01:52,390 --> 00:01:53,650
+the fare, or, quote,
+
+47
+00:01:53,670 --> 00:01:56,110
+the difference between the amount paid by
+
+48
+00:01:56,130 --> 00:01:58,170
+an end-user and the amount earned by
+
+49
+00:01:58,190 --> 00:01:59,410
+drivers. Read that again.
+
+50
+00:01:59,430 --> 00:02:00,520
+In those markets,
+
+51
+00:02:00,540 --> 00:02:02,700
+you're quoted a fixed price up front.
+
+52
+00:02:02,720 --> 00:02:05,100
+The driver is paid on time and distance.
+
+53
+00:02:05,120 --> 00:02:07,300
+Uber keeps whatever is left in between.
+
+54
+00:02:07,320 --> 00:02:08,600
+That's not a commission.
+
+55
+00:02:08,620 --> 00:02:10,830
+That's two prices for one ride.
+
+56
+00:02:12,170 --> 00:02:13,970
+It didn't always work like this.
+
+57
+00:02:13,990 --> 00:02:15,690
+When Uber launched in the UK,
+
+58
+00:02:15,710 --> 00:02:18,510
+it took a fixed 20% of each fare,
+
+59
+00:02:18,530 --> 00:02:21,570
+later 25%. Simple. Everyone could do the
+
+60
+00:02:21,590 --> 00:02:24,960
+math. Then, from 2022 in the United States
+
+61
+00:02:24,980 --> 00:02:26,940
+and 2023 in the UK,
+
+62
+00:02:26,960 --> 00:02:29,320
+the fixed split was replaced by upfront
+
+63
+00:02:29,340 --> 00:02:30,620
+and dynamic pricing.
+
+64
+00:02:30,640 --> 00:02:32,780
+Now the algorithm sets what you pay and
+
+65
+00:02:32,800 --> 00:02:34,380
+what the driver gets, trip by trip.
+
+66
+00:02:34,400 --> 00:02:37,150
+Researchers at Oxford put it in one line:
+
+67
+00:02:37,170 --> 00:02:39,140
+Uber's cut is no longer stable,
+
+68
+00:02:39,160 --> 00:02:40,890
+it varies trip by trip.
+
+69
+00:02:42,700 --> 00:02:45,270
+So how much of our $30 does Uber keep?
+
+70
+00:02:45,290 --> 00:02:47,130
+Here's the uncomfortable part:
+
+71
+00:02:47,150 --> 00:02:49,720
+nobody outside Uber knows exactly,
+
+72
+00:02:49,740 --> 00:02:51,710
+and the people who've tried disagree.
+
+73
+00:02:51,730 --> 00:02:53,780
+Uber says that in the third quarter of
+
+74
+00:02:53,800 --> 00:02:58,130
+2025 it kept about 21% of each fare on
+
+75
+00:02:58,150 --> 00:03:00,630
+average, after insurance and other
+
+76
+00:03:00,650 --> 00:03:02,840
+third-party costs. The Oxford team studied
+
+77
+00:03:02,860 --> 00:03:06,730
+1.5 million trips from 258 UK drivers.
+
+78
+00:03:06,750 --> 00:03:08,960
+They found Uber's typical cut per driver
+
+79
+00:03:08,980 --> 00:03:11,850
+rose from 25 to 29%,
+
+80
+00:03:11,870 --> 00:03:14,000
+and on some trips it took more than half.
+
+81
+00:03:14,020 --> 00:03:15,350
+In the United States,
+
+82
+00:03:15,370 --> 00:03:17,780
+a Columbia Business School lecturer
+
+83
+00:03:17,800 --> 00:03:20,430
+analysed the records of a single driver
+
+84
+00:03:20,450 --> 00:03:24,260
+and estimated 42% by the end of 2024.
+
+85
+00:03:24,280 --> 00:03:26,490
+A later look at three drivers found over
+
+86
+00:03:26,510 --> 00:03:28,430
+50% in some cities.
+
+87
+00:03:28,450 --> 00:03:30,710
+Uber says those samples are far too small,
+
+88
+00:03:30,730 --> 00:03:31,790
+and that's a fair point.
+
+89
+00:03:31,810 --> 00:03:34,250
+But notice why the numbers can be so far
+
+90
+00:03:34,270 --> 00:03:36,040
+apart. The driver sees an offer.
+
+91
+00:03:36,060 --> 00:03:37,650
+The rider sees a price.
+
+92
+00:03:37,670 --> 00:03:39,000
+Neither sees the split.
+
+93
+00:03:40,570 --> 00:03:42,430
+Let's run our example both ways.
+
+94
+00:03:42,450 --> 00:03:47,560
+If Uber keeps 21%, the driver gets $23.70.
+
+95
+00:03:47,580 --> 00:03:50,870
+If it keeps 42%, $17.40.
+
+96
+00:03:50,890 --> 00:03:53,550
+But that's not what the driver takes home,
+
+97
+00:03:53,570 --> 00:03:55,510
+because the driver brings the car.
+
+98
+00:03:55,530 --> 00:03:57,670
+Our example trip is 10 miles,
+
+99
+00:03:57,690 --> 00:03:59,990
+plus 4 miles driving to pick you up.
+
+100
+00:04:00,010 --> 00:04:02,290
+The IRS, America's tax agency,
+
+101
+00:04:02,310 --> 00:04:04,370
+puts the cost of running a car for
+
+102
+00:04:04,390 --> 00:04:08,300
+business at 76¢ a mile in the second half
+
+103
+00:04:08,320 --> 00:04:10,990
+of 2026: fuel, wear, insurance,
+
+104
+00:04:11,010 --> 00:04:13,150
+and the car slowly losing value.
+
+105
+00:04:13,170 --> 00:04:15,520
+14 miles is $10.64.
+
+106
+00:04:15,540 --> 00:04:18,220
+So the driver keeps about $13,
+
+107
+00:04:18,240 --> 00:04:20,810
+or about $6.76, before tax,
+
+108
+00:04:20,830 --> 00:04:23,520
+for roughly half an hour of work including
+
+109
+00:04:23,540 --> 00:04:26,280
+the wait. Same ride. Same $30.
+
+110
+00:04:26,300 --> 00:04:28,230
+Two very different jobs.
+
+111
+00:04:31,400 --> 00:04:33,870
+Zoom out from one trip to a whole shift,
+
+112
+00:04:33,890 --> 00:04:35,970
+and the Oxford data shows the same
+
+113
+00:04:35,990 --> 00:04:38,510
+direction. Counting all the time a driver
+
+114
+00:04:38,530 --> 00:04:41,440
+is working, average pay in the year after
+
+115
+00:04:41,460 --> 00:04:44,790
+dynamic pricing fell from £22.20 an hour
+
+116
+00:04:44,810 --> 00:04:48,240
+to £19.06, adjusted for inflation,
+
+117
+00:04:48,260 --> 00:04:49,920
+and that's before the car's costs.
+
+118
+00:04:49,940 --> 00:04:52,300
+Uber says it now shows drivers a weekly
+
+119
+00:04:52,320 --> 00:04:54,000
+breakdown of where fares went,
+
+120
+00:04:54,020 --> 00:04:55,000
+which is a step.
+
+121
+00:04:55,020 --> 00:04:57,840
+But a weekly average can't tell a driver
+
+122
+00:04:57,860 --> 00:04:59,150
+whether this trip, right now,
+
+123
+00:04:59,170 --> 00:05:00,400
+is worth taking.
+
+124
+00:05:01,730 --> 00:05:04,020
+So why does this machine work at all?
+
+125
+00:05:04,040 --> 00:05:05,220
+Because of a loop.
+
+126
+00:05:05,240 --> 00:05:07,840
+More riders mean shorter waits for drivers
+
+127
+00:05:07,860 --> 00:05:10,120
+between trips. Shorter waits attract more
+
+128
+00:05:10,140 --> 00:05:12,300
+drivers. More drivers mean shorter waits
+
+129
+00:05:12,320 --> 00:05:14,850
+for riders, which brings even more riders.
+
+130
+00:05:14,870 --> 00:05:16,020
+And when demand spikes,
+
+131
+00:05:16,040 --> 00:05:18,230
+after a concert or in the rain,
+
+132
+00:05:18,250 --> 00:05:20,990
+the price rises to pull more cars onto the
+
+133
+00:05:21,010 --> 00:05:22,330
+road, so the wait stays short.
+
+134
+00:05:22,350 --> 00:05:24,530
+Once a city reaches that point,
+
+135
+00:05:24,550 --> 00:05:27,230
+it's very hard for a newcomer to break in,
+
+136
+00:05:27,250 --> 00:05:29,540
+because the newcomer's app is slow and
+
+137
+00:05:29,560 --> 00:05:31,950
+empty. That's what the billions in losses
+
+138
+00:05:31,970 --> 00:05:33,880
+were buying: not cars, not offices,
+
+139
+00:05:33,900 --> 00:05:34,980
+but the loop.
+
+140
+00:05:36,560 --> 00:05:38,800
+And here's the detail most headlines skip.
+
+141
+00:05:38,820 --> 00:05:42,820
+Uber's $10.1 billion profit for 2025
+
+142
+00:05:42,840 --> 00:05:45,740
+includes a $5 billion tax accounting
+
+143
+00:05:45,760 --> 00:05:47,440
+benefit. The year before,
+
+144
+00:05:47,460 --> 00:05:50,300
+a similar item added $6.4 billion.
+
+145
+00:05:50,320 --> 00:05:52,880
+These are real under the accounting rules,
+
+146
+00:05:52,900 --> 00:05:54,620
+but they don't come from rides.
+
+147
+00:05:54,640 --> 00:05:57,020
+Look at operating income instead,
+
+148
+00:05:57,040 --> 00:05:59,270
+the money the business itself makes:
+
+149
+00:05:59,290 --> 00:06:01,520
+$2.8 billion in 2024,
+
+150
+00:06:01,540 --> 00:06:04,770
+$5.6 billion in 2025. Still big.
+
+151
+00:06:04,790 --> 00:06:05,630
+Still growing fast.
+
+152
+00:06:05,650 --> 00:06:07,540
+And rides are the engine:
+
+153
+00:06:07,560 --> 00:06:09,540
+they brought in nearly $30 billion of
+
+154
+00:06:09,560 --> 00:06:12,280
+Uber's $52 billion in revenue.
+
+155
+00:06:15,000 --> 00:06:17,230
+The risks are written into the same
+
+156
+00:06:17,250 --> 00:06:19,830
+report. Insurance: Uber's insurance bill
+
+157
+00:06:19,850 --> 00:06:25,060
+rose by $851 million in 2025 alone.
+
+158
+00:06:25,080 --> 00:06:27,570
+Regulation: Mexico's Congress passed a
+
+159
+00:06:27,590 --> 00:06:30,470
+bill in 2024 to treat many drivers as
+
+160
+00:06:30,490 --> 00:06:33,040
+employees, and in 2025 New Zealand's
+
+161
+00:06:33,060 --> 00:06:35,420
+Supreme Court ruled that four drivers were
+
+162
+00:06:35,440 --> 00:06:37,040
+employees while logged in.
+
+163
+00:06:37,060 --> 00:06:39,090
+Rulings like that can push the driver's
+
+164
+00:06:39,110 --> 00:06:41,260
+costs back toward Uber. And robotaxis.
+
+165
+00:06:41,280 --> 00:06:42,420
+Uber names Waymo,
+
+166
+00:06:42,440 --> 00:06:44,570
+Zoox and Tesla as companies that may
+
+167
+00:06:44,590 --> 00:06:45,560
+compete with it,
+
+168
+00:06:45,580 --> 00:06:49,150
+and it booked an $802 million paper loss
+
+169
+00:06:49,170 --> 00:06:50,650
+on its stake in Aurora,
+
+170
+00:06:50,670 --> 00:06:52,240
+a self-driving company.
+
+171
+00:06:52,260 --> 00:06:54,850
+A robotaxi removes the driver's share.
+
+172
+00:06:54,870 --> 00:06:56,810
+But then someone has to own the cars,
+
+173
+00:06:56,830 --> 00:06:58,910
+and today, that's the one cost Uber
+
+174
+00:06:58,930 --> 00:06:59,960
+doesn't carry.
+
+175
+00:07:01,310 --> 00:07:02,720
+If you drive for Uber,
+
+176
+00:07:02,740 --> 00:07:05,430
+or you're thinking about it as a side
+
+177
+00:07:05,450 --> 00:07:07,250
+hustle, here's the practical part.
+
+178
+00:07:07,270 --> 00:07:08,820
+Treat it like what it is:
+
+179
+00:07:08,840 --> 00:07:11,030
+a small business that owns one car.
+
+180
+00:07:11,050 --> 00:07:13,690
+Judge each offer by pay per mile and per
+
+181
+00:07:13,710 --> 00:07:16,080
+minute, not by the big number on the
+
+182
+00:07:16,100 --> 00:07:17,530
+screen. Count every mile,
+
+183
+00:07:17,550 --> 00:07:20,190
+including the drive to the pickup and the
+
+184
+00:07:20,210 --> 00:07:22,290
+drive home. And know your own cost per
+
+185
+00:07:22,310 --> 00:07:24,990
+mile. The IRS rate is a useful benchmark,
+
+186
+00:07:25,010 --> 00:07:25,910
+but a paid-off,
+
+187
+00:07:25,930 --> 00:07:27,750
+fuel-efficient car can cost less,
+
+188
+00:07:27,770 --> 00:07:29,960
+and a new car on a loan can cost more.
+
+189
+00:07:29,980 --> 00:07:31,370
+The app knows its numbers.
+
+190
+00:07:31,390 --> 00:07:32,630
+You should know yours.
+
+191
+00:07:34,380 --> 00:07:35,490
+So, the autopsy.
+
+192
+00:07:35,510 --> 00:07:37,460
+The problem Uber solves is real:
+
+193
+00:07:37,480 --> 00:07:39,120
+a ride in minutes,
+
+194
+00:07:39,140 --> 00:07:40,470
+and work without a boss.
+
+195
+00:07:40,490 --> 00:07:42,820
+It wins customers with a loop that took
+
+196
+00:07:42,840 --> 00:07:43,680
+billions to start.
+
+197
+00:07:43,700 --> 00:07:45,610
+The rider pays for the ride,
+
+198
+00:07:45,630 --> 00:07:47,800
+the driver pays for access to riders,
+
+199
+00:07:47,820 --> 00:07:50,260
+and Uber's real product is the gap between
+
+200
+00:07:50,280 --> 00:07:51,470
+those two prices.
+
+201
+00:07:51,490 --> 00:07:53,920
+The model works because Uber holds the
+
+202
+00:07:53,940 --> 00:07:55,570
+software and the pricing,
+
+203
+00:07:55,590 --> 00:07:57,270
+while the driver holds the car,
+
+204
+00:07:57,290 --> 00:07:59,260
+the fuel and the empty miles.
+
+205
+00:07:59,280 --> 00:08:01,160
+Can you copy it? The idea, yes:
+
+206
+00:08:01,180 --> 00:08:02,860
+own the app, not the asset,
+
+207
+00:08:02,880 --> 00:08:05,180
+and price both sides. Cleaners, tutors,
+
+208
+00:08:05,200 --> 00:08:07,300
+repair people. But you'd be copying the
+
+209
+00:08:07,320 --> 00:08:08,370
+hardest part last,
+
+210
+00:08:08,390 --> 00:08:09,820
+because without the loop,
+
+211
+00:08:09,840 --> 00:08:12,120
+an app with two prices is just an app
+
+212
+00:08:12,140 --> 00:08:13,720
+nobody opens.
+
+213
+00:08:16,320 --> 00:08:18,890
+Next time you see $30 on that screen,
+
+214
+00:08:18,910 --> 00:08:21,100
+remember there's a second number you'll
+
+215
+00:08:21,120 --> 00:08:23,400
+never see. Next on the table: Duolingo,
+
+216
+00:08:23,420 --> 00:08:25,350
+an app most people use for free,
+
+217
+00:08:25,370 --> 00:08:27,440
+and the small group of users who pay for
+
+218
+00:08:27,460 --> 00:08:29,020
+everyone else.
+

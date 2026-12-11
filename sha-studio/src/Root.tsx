@@ -1,4 +1,5 @@
 import {L001Thumb} from './L001Thumb';
+import {L002Thumb} from './L002Thumb';
 import {L002, L2_FPS, L2_DURATION} from './L002';
 import {L001, L1_FPS, L1_DURATION} from './L001';
 import {Trailer, TR_FPS, TR_DURATION} from './Trailer';
@@ -19,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Banner" component={Banner} width={2560} height={1440} />
       <Still id="Avatar" component={Avatar} width={800} height={800} />
       <Still id="Thumb001" component={Thumb001} width={1080} height={1920} />
+      <Still id="L002Thumb" component={L002Thumb} width={1280} height={720} />
       <Still id="Thumb001Wide" component={Thumb001Wide} width={1280} height={720} />
 <Composition id="Trailer" component={Trailer} durationInFrames={TR_FPS * TR_DURATION} fps={TR_FPS} width={1920} height={1080} />
 <Composition id="L001" component={L001} durationInFrames={L1_FPS * L1_DURATION} fps={L1_FPS} width={1920} height={1080} />
