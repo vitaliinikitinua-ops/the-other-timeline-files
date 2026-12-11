@@ -208,7 +208,7 @@ const Overlays: React.FC<{ t: number; cam: Key }> = ({ t, cam }) => {
             <div style={{ fontFamily: HEAD, fontSize: 96, color: C.white, lineHeight: 1.05 }}>76¢ <span style={{ fontSize: 48 }}>/ MILE</span></div>
             <Src>Jul–Dec 2026 · fuel, wear, insurance, value</Src>
           </Card>
-          {["FUEL", "WEAR", "INSURANCE", "VALUE"].map((w, i) => <Pin key={w} t={t} cam={cam} p={[ICON_X[i], 1.7, -3.0]} t0={EV[["fuel", "wear", "ins", "value"][i]]} big={w} size={34} color={RED} />)}
+          {["FUEL", "WEAR", "INSURANCE", "VALUE"].map((w, i) => <Pin key={w} t={t} cam={cam} p={[ICON_X[i], 1.7, -3.0]} t0={EV[["fuel", "wear", "ins", "value"][i]]} big={w} size={34} color={RED} until={EV.same} />)}
           <Label t={t} t0={EV.fourteen} x={1420} y={170} big="14 MI × 76¢ = −$10.64" size={66} color={RED} until={EV.same} />
           <Slam t={t} t0={EV.same} text={<>SAME RIDE. <span style={{ color: C.green }}>TWO JOBS.</span></>} size={120} top={120} />
         </>

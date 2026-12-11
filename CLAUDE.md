@@ -77,3 +77,6 @@
 - Short #001 «The 1 Number Dropshipping Courses Hide» — готовий (`videos/`).
 - Трейлер каналу — готовий (`videos/SHA-Trailer_Side_Hustle_Autopsy.mp4`, сценарій `scripts/T000-channel-trailer.md`).
 - Long #001 «Dropshipping in 2026: The Math Courses Don't Show You» — готовий: `videos/L001_Full_Autopsy_Dropshipping_2026.mp4` (8:03), обкладинка, .srt, пакет `videos/L001-publish.md`. Далі: 3–4 Shorts з нього, потім тема «Passive income».
+- Візуальний стиль для довгих відео з L002: **C «soft clay»** (`sha-studio/src/clay.tsx`, тест у `style/2026-12-style-test/`).
+- Long #002 «Where Your $30 Uber Ride Actually Goes» — готовий, чекає затвердження: `videos/L002_Where_Your_30_Uber_Ride_Goes.mp4` (8:44),
+  обкладинка, .srt, пакет `videos/L002-publish.md`; сценарій і джерела — `scripts/L002-*.md`. Далі: 3–4 Shorts з нього (кандидати в пакеті), потім Duolingo.
