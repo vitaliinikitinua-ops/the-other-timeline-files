@@ -1,3 +1,4 @@
+import {Trailer, TR_FPS, TR_DURATION} from './Trailer';
 import { Composition, Still } from "remotion";
 import { DURATION, FPS, Short001 } from "./Short001";
 import { Thumb001, Thumb001Wide } from "./Thumb001";
@@ -15,6 +16,7 @@ export const RemotionRoot: React.FC = () => {
       <Still id="Avatar" component={Avatar} width={800} height={800} />
       <Still id="Thumb001" component={Thumb001} width={1080} height={1920} />
       <Still id="Thumb001Wide" component={Thumb001Wide} width={1280} height={720} />
+<Composition id="Trailer" component={Trailer} durationInFrames={TR_FPS * TR_DURATION} fps={TR_FPS} width={1920} height={1080} />
 </>
   );
 };

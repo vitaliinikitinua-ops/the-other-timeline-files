@@ -1,0 +1,3 @@
+#!/bin/sh
+# piper with the channel's pace (length_scale 1.15); the engine calls plain `piper`
+exec /usr/local/bin/piper --length_scale 1.15 "$@"
