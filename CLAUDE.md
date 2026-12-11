@@ -70,9 +70,10 @@
 ## 10. Технічне
 - Git: гілка `claude/friendly-hawking-hznfn4`, комітити й пушити після кожного етапу.
 - Remotion: `sha-studio/`, рендер з `--browser-executable=/usr/bin/google-chrome`. Для 3D: `--gl=angle --concurrency=1` (паралельний рендер WebGL псує ~20% кадрів) і без postprocessing (EffectComposer дає чорний кадр). Після рендеру — сканувати кадри на пошкодження.
+- Довгі 3D-відео: `remotion bundle` один раз, потім 4 окремі процеси `remotion render <bundle> ... --concurrency=1 --frames=a-b` паралельно, склеїти ffmpeg concat + звук (≈40 хв на 8 хв відео). Файли >100 МБ GitHub не приймає: перекодувати x264 `-preset slow -crf 21` (перевірити SSIM ≥ 0.99); великі .wav — у .gitignore (перегенеровуються song.js).
 - Сценарії: `scripts/`, готові відео й пакети публікації: `videos/`, бренд: `channel/`, `style/`.
 
 ## 11. Статус
 - Short #001 «The 1 Number Dropshipping Courses Hide» — готовий (`videos/`).
 - Трейлер каналу — готовий (`videos/SHA-Trailer_Side_Hustle_Autopsy.mp4`, сценарій `scripts/T000-channel-trailer.md`).
-- Long #001 «Full Autopsy: Dropshipping» — етап 3 пройдено (сценарій 8:15, перевірено). Далі: етап 4, розкадровка в новому візуалі.
+- Long #001 «Dropshipping in 2026: The Math Courses Don't Show You» — готовий: `videos/L001_Full_Autopsy_Dropshipping_2026.mp4` (8:03), обкладинка, .srt, пакет `videos/L001-publish.md`. Далі: 3–4 Shorts з нього, потім тема «Passive income».
