@@ -69,9 +69,10 @@
 
 ## 10. Технічне
 - Git: гілка `claude/friendly-hawking-hznfn4`, комітити й пушити після кожного етапу.
-- Remotion: `sha-studio/`, рендер з `--browser-executable=/usr/bin/google-chrome` (для 3D також `--gl=angle`).
+- Remotion: `sha-studio/`, рендер з `--browser-executable=/usr/bin/google-chrome`. Для 3D: `--gl=angle --concurrency=1` (паралельний рендер WebGL псує ~20% кадрів) і без postprocessing (EffectComposer дає чорний кадр). Після рендеру — сканувати кадри на пошкодження.
 - Сценарії: `scripts/`, готові відео й пакети публікації: `videos/`, бренд: `channel/`, `style/`.
 
 ## 11. Статус
 - Short #001 «The 1 Number Dropshipping Courses Hide» — готовий (`videos/`).
+- Трейлер каналу — готовий (`videos/SHA-Trailer_Side_Hustle_Autopsy.mp4`, сценарій `scripts/T000-channel-trailer.md`).
 - Long #001 «Full Autopsy: Dropshipping» — етап 3 пройдено (сценарій 8:15, перевірено). Далі: етап 4, розкадровка в новому візуалі.
