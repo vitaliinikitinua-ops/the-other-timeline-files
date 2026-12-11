@@ -1,15 +1,20 @@
-import { Still } from "remotion";
+import { Composition, Still } from "remotion";
+import { DURATION, FPS, Short001 } from "./Short001";
+import { Thumb001, Thumb001Wide } from "./Thumb001";
 import { Avatar, Banner } from "./ChannelArt";
 import { FrameHook, FrameSubtract, FrameVerdict } from "./StyleFrames";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Short001" component={Short001} width={1080} height={1920} fps={FPS} durationInFrames={DURATION * FPS} />
       <Still id="StyleHook" component={FrameHook} width={1080} height={1920} />
       <Still id="StyleSubtract" component={FrameSubtract} width={1080} height={1920} />
       <Still id="StyleVerdict" component={FrameVerdict} width={1080} height={1920} />
       <Still id="Banner" component={Banner} width={2560} height={1440} />
       <Still id="Avatar" component={Avatar} width={800} height={800} />
+      <Still id="Thumb001" component={Thumb001} width={1080} height={1920} />
+      <Still id="Thumb001Wide" component={Thumb001Wide} width={1280} height={720} />
     </>
   );
 };

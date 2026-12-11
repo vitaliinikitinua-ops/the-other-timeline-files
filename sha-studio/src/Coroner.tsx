@@ -10,8 +10,9 @@ export const Coroner: React.FC<{
   eyes?: Eyes;
   look?: number; // -1..1 pupils left/right
   scale?: number;
+  talk?: number; // 0..1, the mask moves while he speaks
   style?: React.CSSProperties;
-}> = ({ pose = "idle", eyes = "normal", look = 0, scale = 1, style }) => {
+}> = ({ pose = "idle", eyes = "normal", look = 0, scale = 1, talk = 0, style }) => {
   const stroke = C.green;
   const coat = "#E9F3EA";
   const sw = 7;
@@ -91,8 +92,10 @@ export const Coroner: React.FC<{
       {eye(162)}
       {eye(238)}
       {/* surgical mask */}
+      <g transform={`translate(0 ${290}) scale(1 ${1 + 0.1 * talk}) translate(0 ${-290})`}>
       <path d="M128 268 Q200 252 272 268 L264 318 Q200 340 136 318 Z" fill="#BFE8C8" stroke="#0B120D" strokeWidth={5} />
       <path d="M140 284 Q200 272 260 284 M142 300 Q200 290 258 300" stroke="#8FBF9A" strokeWidth={4} fill="none" />
+      </g>
     </svg>
   );
 };
