@@ -5,6 +5,7 @@ import { Composition, Still } from "remotion";
 import { DURATION, FPS, Short001 } from "./Short001";
 import { Thumb001, Thumb001Wide } from "./Thumb001";
 import { Avatar, Banner } from "./ChannelArt";
+import { StyleDiorama, StyleHolo, StyleClay } from "./StyleTest";
 import { FrameHook, FrameSubtract, FrameVerdict } from "./StyleFrames";
 
 export const RemotionRoot: React.FC = () => {
@@ -21,6 +22,9 @@ export const RemotionRoot: React.FC = () => {
 <Composition id="Trailer" component={Trailer} durationInFrames={TR_FPS * TR_DURATION} fps={TR_FPS} width={1920} height={1080} />
 <Composition id="L001" component={L001} durationInFrames={L1_FPS * L1_DURATION} fps={L1_FPS} width={1920} height={1080} />
 <Still id="L001Thumb" component={L001Thumb} width={1280} height={720} />
+<Still id="StyleDiorama" component={StyleDiorama} width={1920} height={1080} />
+<Still id="StyleHolo" component={StyleHolo} width={1920} height={1080} />
+<Still id="StyleClay" component={StyleClay} width={1920} height={1080} />
 </>
   );
 };
