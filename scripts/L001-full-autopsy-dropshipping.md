@@ -1,7 +1,7 @@
 # Long #001 — Full Autopsy: Dropshipping in 2026
 
 - Channel: Side Hustle Autopsy · format 16:9 · faceless voiceover (piper Ryan) · Coroner mascot · black + neon green
-- Target runtime: ~8.5 min (≈1,280 words at 150 wpm)
+- Runtime: ~880 words ≈ 6 min at 150 wpm (piper reads a bit faster, plus pauses for visuals)
 - Companion Short: #001 "The 1 Number Dropshipping Courses Hide" (link it as the Short's Related video)
 
 ## Hooks (scored with hookscore.py)
