@@ -7,3 +7,4 @@ dist
 out
 # big regenerable audio: run sha-l001/song.js
 public/l001-audio.wav
+public/l002-audio.wav
