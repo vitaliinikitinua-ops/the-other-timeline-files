@@ -2,10 +2,10 @@
 //   PATH=$PWD/bin:$PATH PIPER_MODEL=/path/en_US-ryan-high.onnx node song.js
 const fs = require('fs');
 const path = require('path');
-const { SR, Bus, reverb } = require('./engine/audio/dsp');
-const I = require('./engine/audio/instruments');
-const MIX = require('./engine/audio/mix');
-const Voice = require('./engine/audio/voice');
+const { SR, Bus, reverb } = require('../sha-engine/audio/dsp');
+const I = require('../sha-engine/audio/instruments');
+const MIX = require('../sha-engine/audio/mix');
+const Voice = require('../sha-engine/audio/voice');
 const sc = require('./score');
 const { BEAT, DURATION, m, clock } = sc;
 const out = path.join(__dirname, 'out');

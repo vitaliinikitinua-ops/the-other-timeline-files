@@ -1,7 +1,7 @@
 # Long #001 — Full Autopsy: Dropshipping in 2026
 
 - Channel: Side Hustle Autopsy · format 16:9 · faceless voiceover (piper Ryan) · Coroner mascot · black + neon green
-- Runtime: 1272 words, **measured** with piper Ryan at length_scale 1.15, sentence_silence 0.35 s, 1.2 s gap between blocks = **8:15** (past the 8:00 mid-roll threshold). Section times below come from that measurement.
+- Runtime: **8:03** rendered (voice 7:47 + 15 s end screen), piper Ryan at length_scale 1.15. Final chapter times are in `videos/L001-publish.md`.
 - Companion Short: #001 "The 1 Number Dropshipping Courses Hide" (link it as the Short's Related video)
 
 ## Hooks (scored with hookscore.py)
@@ -29,7 +29,7 @@ Example store numbers ($39.99 price, $12 product, $6 shipping, 1 in 10 refunded)
 ### 0:00 — HOOK
 > Before you pay for a dropshipping course in 2026, watch this autopsy. One order, every cost, and the number the course never shows you.
 
-[ON SCREEN: Black screen, ECG line beating. A course ad slides in ("$997 DROPSHIPPING MASTERCLASS" with a fake Lamborghini silhouette). The Coroner pulls it down like a sheet. Title slams: FULL AUTOPSY: DROPSHIPPING 2026.]
+[ON SCREEN: Black screen, ECG line beating. A generic course ad slides in ("DROPSHIPPING MASTERCLASS · ENROLL NOW", no price). The Coroner pulls it down like a sheet. Title slams: FULL AUTOPSY: DROPSHIPPING 2026.]
 
 ### 0:11 — THE TURN
 > Here's the plan. We take one ordinary order from an ordinary store, put it on the table, and cut it open. Every dollar that comes in, every dollar that leaves. By the end, you'll know the exact number that decides whether a store lives or dies, and you can run it on your own idea in five minutes.
@@ -132,7 +132,7 @@ Example store numbers ($39.99 price, $12 product, $6 shipping, 1 in 10 refunded)
 
 | Check | Result |
 |---|---|
-| Runtime | 8:15 measured with piper (Ryan, length_scale 1.15). ✅ over 8:00 |
+| Runtime | 8:03 rendered (7:47 voice + 15 s end screen) ✅ over 8:00 |
 | Math | All recomputed in code: 1.46 / 18.73 / −20.27 / 2.18 / 27.61 / −11.39 / 19.50 / +8.11 ✅ |
 | Shopify $39/mo, 2.9% + 30¢ | verified on shopify.com ✅ |
 | NRF 19.3% online returns 2025 | verified in NRF press release, Oct 15 2025 ✅ |
@@ -145,15 +145,5 @@ Example store numbers ($39.99 price, $12 product, $6 shipping, 1 in 10 refunded)
 | Chapters | first at 0:00, 11 chapters, each ≥10 s, in ascending order ✅ |
 | YouTube | Education category; not made for kids; altered/synthetic = No (animation, not realistic people); description says "education, not financial advice"; no affiliate links yet |
 
-## Chapters (for the description)
-0:00 The number courses don't show
-0:29 What dropshipping actually is
-0:58 The "90% fail" myth
-1:26 Cutting open one order
-3:07 The cost of ads
-3:42 Minus $20 per order
-4:13 Cause of death: break-even CPA
-4:41 Who still wins
-5:20 Second autopsy: the same store, fixed
-6:51 Check your break-even for $0
-7:46 The verdict
+## Chapters
+Final chapter times (measured from the rendered voice) are in `videos/L001-publish.md`.

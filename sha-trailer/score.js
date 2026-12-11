@@ -1,6 +1,6 @@
 // SIDE HUSTLE AUTOPSY — channel trailer. THE SCORE: voice lines + music clock.
 // Picture is rendered in Remotion (sha-studio/src/Trailer.tsx); it reads out/voice.json + out/events.json.
-const MU = require('./engine/music');
+const MU = require('../sha-engine/music');
 const { m, makeClock, makeChords } = MU;
 const DURATION = 50;
 const clock = makeClock({ bpm: 80, offset: 0 }); // 1 beat = 0.75 s, 1 bar = 3 s
