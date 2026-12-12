@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Sunday morning in a small German town: the newcomer's white house, Fachwerk neighbours with lace curtains,
+// hedges, garden gnome, glass containers on the corner, closed bakery, church, moving van.
+import { THREE, setup, install } from '../engine/kit.js';
+const K = setup({ exposure: 1.12, fog: [0xcfe0ee, 0.0045], bloom: [0.32, 0.5, 0.9] });
+const { scene, tex, canvasTex, M, Mb, add, box, plane, cyl, sph, sprite, sky, clouds, trees, gable } = K;
+
+const sunDir = sky('day', [-0.5, 0.42, 0.75]);
+clouds(14, 7, 0xffffff, 0.85, [140, 320], 1000, [-3.1, 3.1]);
+scene.add(new THREE.HemisphereLight(0xbfdcff, 0x6b8a4a, 1.25));
+const sun = new THREE.DirectionalLight(0xfff0d6, 2.6); sun.position.set(-40, 60, 32); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 200 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); sun.target.position.set(-4, 0, 0); scene.add(sun.target);
+sprite(null, sunDir.x * 900, sunDir.y * 900, sunDir.z * 900, 160, 0xfff4d0, 1.0, false);
+
+// ---------- ground, street ----------
+plane(600, 600, M(0xffffff, { map: tex('lawn.png', 90, 90) }), 0, -0.02, 0, 0, -Math.PI / 2);
+plane(160, 6, M(0xffffff, { map: tex('asphalt.png', 40, 1.5), roughness: 0.95 }), 0, 0.0, 0, 0, -Math.PI / 2);
+for (const z of [-4.1, 4.1]) plane(160, 2, M(0xffffff, { map: tex('pavers.png', 80, 1) }), 0, 0.12, z, 0, -Math.PI / 2);
+for (const z of [-3.05, 3.05]) box(160, 0.14, 0.12, M(0xb8b4ac), 0, 0.07, z, false);
+// cross street at x=-28
+plane(6, 120, M(0xffffff, { map: tex('asphalt.png', 1.5, 30) }), -28, 0.005, 0, 0, -Math.PI / 2);
+
+// ---------- windows ----------
+const roomT = tex('room.png'), laceT = tex('lace.png');
+const W_ = {};
+function win(name, x, y, z, face, o = {}) {
+  const w = o.w || 1.1, h = o.h || 1.3;
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = face > 0 ? 0 : Math.PI; scene.add(g);
+  const frameM = M(o.frame || 0xffffff, { roughness: 0.6 });
+  plane(w, h, M(0x222222, { map: roomT, emissive: 0xffffff, emissiveMap: roomT, emissiveIntensity: 0.25 }), 0, 0, 0.008, 0, 0, g);
+  const cl = plane(w * 0.55, h, new THREE.MeshStandardMaterial({ map: laceT, transparent: true, side: THREE.DoubleSide, roughness: 1 }), -w * 0.24, 0, 0.03, 0, 0, g);
+  const cr = plane(w * 0.55, h, new THREE.MeshStandardMaterial({ map: laceT, transparent: true, side: THREE.DoubleSide, roughness: 1 }), w * 0.24, 0, 0.032, 0, 0, g);
+  const hinge = new THREE.Group(); hinge.position.set(-w / 2, 0, 0.06); g.add(hinge);
+  const sash = new THREE.Group(); sash.position.set(w / 2, 0, 0); hinge.add(sash);
+  box(w, 0.07, 0.06, frameM, 0, h / 2 - 0.035, 0, false, sash); box(w, 0.07, 0.06, frameM, 0, -h / 2 + 0.035, 0, false, sash);
+  box(0.07, h, 0.06, frameM, -w / 2 + 0.035, 0, 0, false, sash); box(0.07, h, 0.06, frameM, w / 2 - 0.035, 0, 0, false, sash);
+  box(0.05, h, 0.05, frameM, 0, 0, 0, false, sash); box(w, 0.05, 0.05, frameM, 0, h * 0.18, 0, false, sash);
+  plane(w, h, new THREE.MeshStandardMaterial({ color: 0xbfd8ef, transparent: true, opacity: 0.22, roughness: 0.05, metalness: 0.3 }), 0, 0, 0.0, 0, 0, sash);
+  box(w + 0.24, 0.12, 0.12, frameM, 0, h / 2 + 0.08, 0.06, false, g); box(w + 0.3, 0.1, 0.26, M(0xd8d2c4), 0, -h / 2 - 0.06, 0.12, false, g);
+  box(0.1, h + 0.2, 0.1, frameM, -w / 2 - 0.07, 0, 0.05, false, g); box(0.1, h + 0.2, 0.1, frameM, w / 2 + 0.07, 0, 0.05, false, g);
+  if (o.shutters) for (const sx of [-1, 1]) { const sh = box(w * 0.55, h + 0.1, 0.05, M(o.shutters), sx * (w * 0.8 + 0.08), 0, 0.06, false, g);
+    for (let k = 0; k < 7; k++) box(w * 0.5, 0.025, 0.02, M(0x000000, { transparent: true, opacity: 0.25 }), sx * (w * 0.8 + 0.08), -h / 2 + 0.15 + k * h / 7.2, 0.09, false, g); }
+  if (o.flowers) { box(w + 0.1, 0.22, 0.28, M(0x8a4a2a), 0, -h / 2 - 0.22, 0.2, true, g);
+    for (let k = 0; k < 7; k++) sph(0.09, M([0xe0303a, 0xff6a8a, 0xffd23f][k % 3]), -w / 2 + 0.08 + k * w / 6.5, -h / 2 - 0.06, 0.22, false, g); }
+  W_[name] = { g, cl, cr, hinge, w, h };
+  return W_[name];
+}
+
+// ---------- houses ----------
+const render = (c) => M(c, { map: tex('render.png', 2, 2) });
+function modern(x, z, col, roofT, name, wins) { // north side, faces +z, front face at z
+  box(10, 6.2, 8, render(col), x, 3.1, z - 4);
+  box(10.2, 0.5, 8.2, M(0x8a8680), x, 0.25, z - 4);
+  gable(10.8, 3.4, 9.0, M(0xffffff, { map: tex(roofT, 3, 2) }), x, 6.2, z - 4);
+  box(1.1, 2.2, 0.12, M(0x6a4a32), x + 0.4, 1.1, z + 0.04); box(1.4, 0.12, 0.6, M(0x9a958c), x + 0.4, 2.35, z + 0.3);
+  for (const [wx, wy, n] of wins) win(n, x + wx, wy, z, 1, { frame: 0xffffff });
+  box(0.8, 1.6, 0.8, M(0x8a3b2e), x + 3.2, 7.6, z - 5);
+}
+modern(0, -9, 0xf6f3ee, 'roof_dark.png', 'H1', [[-3, 1.7, 'g1'], [3, 1.7, 'g2'], [-3, 4.5, 'guy'], [3, 4.5, 'g3']]);
+modern(14, -9, 0xf6e7b8, 'roof_red.png', 'H2', [[-3, 1.7, 'n1'], [3, 1.7, 'n2'], [-3, 4.5, 'n3'], [3, 4.5, 'n4']]);
+modern(-14, -9, 0xd8e6ee, 'roof_red.png', 'H0', [[-3, 1.7, 'o1'], [3, 1.7, 'o2'], [-3, 4.5, 'o3'], [3, 4.5, 'o4']]);
+function fach(x, z, texN, roofT, wins) { // south side, faces -z, front face at z
+  box(9, 6.4, 8, M(0xffffff, { map: tex(texN, 9 / 8, 6.4 / 8) }), x, 3.2, z + 4);
+  box(9.2, 0.6, 8.2, M(0x7a6a5a), x, 0.3, z + 4);
+  gable(9.8, 4.2, 9.0, M(0xffffff, { map: tex(roofT, 3, 2) }), x, 6.4, z + 4);
+  box(1.0, 2.1, 0.12, M(0x2f5a3a), x - 3, 1.05, z - 0.04);
+  for (const [wx, wy, n, o] of wins) win(n, x + wx, wy, z, -1, o);
+}
+fach(2, 6.4, 'fwp0.png', 'roof_red.png', [[-2, 4.6, 'becker', { shutters: 0x2f6a45, flowers: true }], [2, 4.6, 'b2', { shutters: 0x2f6a45, flowers: true }], [1, 1.8, 'b3', { shutters: 0x2f6a45 }]]);
+fach(-9.5, 6.4, 'fwp1.png', 'roof_red.png', [[0, 4.6, 'c1', { shutters: 0x7a3a2a, flowers: true }], [2.5, 1.8, 'c2', { shutters: 0x7a3a2a }]]);
+fach(13.5, 6.4, 'fwp2.png', 'roof_dark.png', [[-1.5, 4.6, 'd1', { shutters: 0x3a5a8a }], [2, 1.8, 'd2', { shutters: 0x3a5a8a }]]);
+// corner bakery (south-west)
+box(10, 5, 9, render(0xf0e2c8), -22, 2.5, 10.9); gable(10.6, 3, 9.8, M(0xffffff, { map: tex('roof_red.png', 3, 2) }), -22, 5, 10.9);
+plane(5.6, 1.0, M(0xffffff, { map: tex('shop_sign.png'), emissive: 0x111111 }), -22, 3.6, 6.38, Math.PI);
+box(4.2, 2.0, 0.1, M(0x9aa0a6, { map: canvasTex(64, 256, (g, w, h) => { g.fillStyle = '#a7adb3'; g.fillRect(0, 0, w, h); g.fillStyle = '#7f858c'; for (let y = 0; y < h; y += 12) g.fillRect(0, y, w, 4); }) }), -23.2, 1.6, 6.36);
+box(1.1, 2.3, 0.08, M(0x6a4a32), -19.6, 1.15, 6.36);
+plane(0.62, 0.31, M(0xffffff, { map: tex('closed.png'), emissive: 0x222222 }), -19.6, 1.55, 6.30, Math.PI);
+box(0.02, 0.4, 0.02, M(0x333333), -19.75, 1.85, 6.31, false); box(0.02, 0.4, 0.02, M(0x333333), -19.45, 1.85, 6.31, false);
+// gardens, hedges, fences
+const hedgeM = M(0xffffff, { map: tex('hedge.png', 6, 1), roughness: 1 });
+for (const hx of [-14, 0, 14]) { box(4.0, 0.9, 0.6, hedgeM, hx - 2.9, 0.45, -5.6); box(4.0, 0.9, 0.6, hedgeM, hx + 3.1, 0.45, -5.6); plane(10, 3.6, M(0xffffff, { map: tex('lawn.png', 3, 1) }), hx, 0.03, -7.2, 0, -Math.PI / 2); }
+for (const [hx, w] of [[2, 9], [-9.5, 9], [13.5, 9]]) { box(w * 0.4, 0.7, 0.5, hedgeM, hx - w * 0.28, 0.35, 5.5); box(w * 0.4, 0.7, 0.5, hedgeM, hx + w * 0.28, 0.35, 5.5); }
+// gate posts + mailbox at H1
+box(0.25, 1.1, 0.25, M(0x8a8680), 0.6, 0.55, -5.6); box(0.25, 1.1, 0.25, M(0x8a8680), 1.6, 0.55, -5.6);
+box(0.4, 0.5, 0.25, M(0x2f2f36, { metalness: 0.4, roughness: 0.4 }), 1.6, 1.35, -5.45); box(0.3, 0.04, 0.02, M(0x111111), 1.6, 1.5, -5.32, false);
+// garden gnome
+{ const gx = 4.6, gz = 5.9; cyl(0.12, 0.16, 0.32, M(0x2f5fb0), gx, 0.16, gz); sph(0.11, M(0xf4d2b8), gx, 0.42, gz);
+  const hat = add(new THREE.ConeGeometry(0.12, 0.3, 12), M(0xd8282e), gx, 0.62, gz); add(new THREE.ConeGeometry(0.09, 0.16, 10), M(0xffffff), gx, 0.32, gz - 0.07).rotation.x = Math.PI; }
+// glass containers on the north-west corner
+{ const cols = [0x2f8a4e, 0x2f8a4e, 0x2f8a4e], labels = [0xffffff, 0x8a5a2a, 0x2a8a3a];
+  [-25, -23.4, -21.8].forEach((cx, i) => {
+    box(1.4, 1.7, 1.4, M(cols[i], { metalness: 0.3, roughness: 0.5 }), cx, 0.98, -4.6);
+    box(1.44, 0.22, 1.44, M(labels[i]), cx, 1.62, -4.6, false);
+    const hole = add(new THREE.CircleGeometry(0.17, 24), M(0x0a0a0a), cx, 1.35, -3.89, false);
+    add(new THREE.TorusGeometry(0.17, 0.035, 8, 24), M(0x1a1a1a), cx, 1.35, -3.89, false);
+  });
+  plane(0.95, 0.63, M(0xffffff, { map: tex('glas_sign.png'), emissive: 0x111111 }), -23.4, 0.82, -3.885);
+}
+// street sign + lamps + street trees
+cyl(0.04, 0.04, 2.8, M(0x8a8f96, { metalness: 0.6 }), -25.6, 1.4, -3.3); plane(1.0, 0.25, M(0xffffff, { map: tex('street_sign.png') }), -25.6, 2.75, -3.27);
+for (const lx of [-20, -6, 8, 22]) { cyl(0.06, 0.08, 4.4, M(0x3a3f46, { metalness: 0.5 }), lx, 2.2, 3.4); box(0.6, 0.15, 0.3, M(0x3a3f46), lx, 4.45, 3.2, false); }
+trees([[-7, -3.6, 6], [7, -3.6, 6.5], [21, -3.6, 6], [-14.5, 3.6, 5.5], [19, 3.6, 6], [-16, 3.6, 6.2], [-6, -14, 8], [8, -15, 9], [20, -16, 8], [-20, -16, 9], [-2, 13, 8], [-16, 14, 8]], { seed: 9, color: 0x5a9a3e });
+// background town: Fachwerk rows + church + hills
+const fw = [0, 1, 2, 3].map(i => M(0xffffff, { map: tex(`fw${i}.png`), emissive: 0x000000 }));
+let s = 4; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+function bhouse(x, z, rot, i) { const w = 6 + r() * 3, h = 6 + r() * 3, d = 6.5;
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g);
+  box(w, h, d, fw[i % 4], 0, h / 2, 0, true, g); gable(w + 0.6, h * 0.6, d + 0.8, M(0xffffff, { map: tex(i % 3 ? 'roof_red.png' : 'roof_dark.png', 2, 2) }), 0, h, 0, 0, g); }
+for (let i = 0; i < 26; i++) bhouse(-60 + i * 5.2 + r() * 2, 24 + r() * 10, (r() - 0.5) * 0.3, i);
+for (let i = 0; i < 26; i++) bhouse(-60 + i * 5.2 + r() * 2, -28 - r() * 10, (r() - 0.5) * 0.3, i + 1);
+for (let i = 0; i < 10; i++) bhouse(-40 - r() * 20, -6 + i * 4, Math.PI / 2, i + 2);
+{ const cx = 8, cz = 42; box(8, 12, 18, render(0xeee4d0), cx, 6, cz + 8); gable(18.6, 6, 8.8, M(0xffffff, { map: tex('roof_red.png', 4, 2) }), cx, 12, cz + 8, Math.PI / 2);
+  box(5, 26, 5, render(0xf0e6d2), cx, 13, cz - 2.5); const sp = new THREE.ConeGeometry(3.6, 13, 4); sp.rotateY(Math.PI / 4); add(sp, M(0x3c6f62, { metalness: 0.3, roughness: 0.6 }), cx, 32.5, cz - 2.5);
+  add(new THREE.CircleGeometry(1.2, 32), M(0xf8f2e0), cx, 21, cz - 5.02).rotation.y = Math.PI; add(new THREE.CircleGeometry(0.3, 4), M(0xd8b030), cx, 39.6, cz - 2.5); }
+for (const [x, z, sx, sy, c] of [[-150, 160, 200, 50, 0x5f8f5a], [120, 200, 220, 70, 0x6a9a62], [200, -150, 180, 55, 0x5f8f5a], [-180, -170, 200, 60, 0x6a9a62]]) {
+  const h = add(new THREE.SphereGeometry(1, 24, 12), M(c, { roughness: 1 }), x, -10, z, false); h.scale.set(sx, sy, sx * 0.6); }
+{ const P = []; for (let i = 0; i < 160; i++) { const a = r() * Math.PI * 2, d = 70 + r() * 60; P.push([Math.cos(a) * d, Math.sin(a) * d, 8 + r() * 8]); } trees(P, { kind: 'pine', seed: 3, color: 0x2f5a3a }); }
+// moving van (appears late)
+const van = new THREE.Group(); van.position.set(16, 0, 1.4); scene.add(van);
+box(5.0, 2.8, 2.3, M(0xffffff, { map: tex('van.png'), roughness: 0.5 }), -0.6, 1.9, 0, true, van);
+box(1.8, 1.9, 2.2, M(0xf2f2ee, { roughness: 0.4 }), 2.8, 1.45, 0, true, van); box(0.05, 0.8, 1.8, M(0x223344, { roughness: 0.1 }), 3.71, 1.9, 0, false, van);
+for (const [wx, wz] of [[-2, 1.1], [-2, -1.1], [2.6, 1.1], [2.6, -1.1]]) { const w = cyl(0.42, 0.42, 0.3, M(0x1a1a1a), wx, 0.42, wz, 18, true, van); w.rotation.x = Math.PI / 2; }
+for (let i = 0; i < 4; i++) box(0.6, 0.5, 0.6, M(0xc8a070), 11 + (i % 2) * 0.7, 0.25 + Math.floor(i / 2) * 0.5, -6.2, true);
+van.visible = false;
+
+install(K, (t, o) => {
+  for (const [n, v] of Object.entries(o.cur || {})) { const w = W_[n]; if (!w) continue; w.cl.position.x = -w.w * 0.24 - v * w.w * 0.28; w.cr.position.x = w.w * 0.24 + v * w.w * 0.05; }
+  for (const [n, v] of Object.entries(o.open || {})) { const w = W_[n]; if (!w) continue; w.hinge.rotation.y = -v * 1.9; w.cl.position.x = -w.w * 0.24 - v * w.w * 0.3; w.cr.position.x = w.w * 0.24 + v * w.w * 0.3; }
+  van.visible = !!o.van;
+});
+</script></body></html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Singapore 1991: open-air MRT station with a 3-car train, tropical skyline, plaza with gum spots,
+// a minimart (x=70), a pharmacy (x=100) and a press room (x=130).
+import { THREE, setup, install } from '../engine/kit.js';
+const K = setup({ exposure: 1.1, fog: [0xd8e6ee, 0.0025], bloom: [0.3, 0.5, 0.9] });
+const { scene, tex, canvasTex, M, Mb, add, box, plane, cyl, sph, sprite, sky, clouds, trees } = K;
+const sunDir = sky('day', [0.3, 0.55, -0.75]);
+clouds(16, 11, 0xffffff, 0.9, [120, 300], 1000, [-3.1, 3.1]);
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x7a8a5a, 1.3));
+const sun = new THREE.DirectionalLight(0xfff2dc, 2.6); sun.position.set(30, 60, -40); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 200 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun); scene.add(sun.target);
+let s = 5; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// ---------- canvas textures ----------
+const tileT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#d9d4c8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b9b3a6'; g.lineWidth = 3;
+  for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } });
+tileT.wrapS = tileT.wrapT = THREE.RepeatWrapping; tileT.repeat.set(30, 4);
+const winT = (c1, c2, lit) => { const t = canvasTex(128, 256, (g, w, h) => { g.fillStyle = c1; g.fillRect(0, 0, w, h);
+  for (let y = 6; y < h; y += 16) for (let x = 6; x < w; x += 20) { g.fillStyle = (lit && ((x * 7 + y * 3) % 11 < 2)) ? '#ffe9a8' : c2; g.fillRect(x, y, 13, 10); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const signT = canvasTex(1024, 160, (g, w, h) => { g.fillStyle = '#1d3f8f'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '900 92px Montserrat, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('CITY HALL', w / 2, h / 2 + 4);
+  g.fillStyle = '#d33a35'; g.beginPath(); g.arc(80, h / 2, 50, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '900 52px Montserrat'; g.fillText('M', 80, h / 2 + 3); });
+const boardT = canvasTex(512, 160, (g, w, h) => { g.fillStyle = '#111'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffb02e'; g.font = '700 50px monospace'; g.textBaseline = 'middle'; g.fillText('NEXT TRAIN', 24, 50); g.fillText('1 MIN', 330, 50); g.fillText('PASIR RIS', 24, 115); });
+const interT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c9d6dc'; g.fillRect(0, 0, w, h); g.fillStyle = '#7d2f3a'; g.fillRect(0, 150, w, 60); g.fillStyle = '#e8eef0'; g.fillRect(0, 0, w, 40);
+  g.fillStyle = '#9aa7ae'; for (let x = 10; x < w; x += 60) g.fillRect(x, 40, 6, 110); g.fillStyle = '#5b6670'; g.fillRect(0, 210, w, 46); });
+
+// ---------- ground, plaza, track ----------
+plane(800, 800, M(0xffffff, { map: tex('grass.png', 120, 120) }), 0, -0.02, 0, 0, -Math.PI / 2);
+plane(70, 5, M(0x8a8076, { roughness: 1 }), 0, 0.01, -1.9, 0, -Math.PI / 2);
+for (const z of [-2.65, -1.0]) box(70, 0.12, 0.12, M(0x9aa0a6, { metalness: 0.8, roughness: 0.3 }), 0, 0.12, z, false);
+for (let x = -34; x < 34; x += 0.7) box(0.25, 0.08, 2.6, M(0x5a4a3a), x, 0.05, -1.82, false);
+// platform
+box(64, 1.1, 7, M(0xffffff, { map: tileT }), 0, 0.55, 3.5);
+box(64, 0.02, 0.35, Mb(0xf2c230), 0, 1.11, 0.45, false);
+box(64, 0.06, 0.2, M(0xb8b4ac), 0, 1.11, 0.1, false);
+// canopy + columns
+box(66, 0.3, 12, M(0xeeeeea, { roughness: 0.6, emissive: 0x6a6a66 }), 0, 5.6, 1.5);
+box(66, 0.5, 0.3, M(0xd33a35), 0, 5.45, -4.4);
+plane(66, 12, Mb(0xdfe3e2), 0, 5.44, 1.5, 0, Math.PI / 2);
+for (let x = -28; x <= 28; x += 8) { cyl(0.22, 0.22, 4.5, M(0xd8dde0, { metalness: 0.3 }), x, 3.35, 6.3); }
+for (const x of [-12, 12]) { plane(5, 0.8, M(0xffffff, { map: signT, emissive: 0x222222 }), x, 4.6, 6.1, Math.PI); plane(5, 0.8, M(0xffffff, { map: signT, emissive: 0x222222 }), x, 4.6, 6.13, 0); }
+{ const b = box(2.2, 0.7, 0.12, Mb(0x111111), -4, 4.7, 3.0, false); plane(2.1, 0.66, Mb(0xffffff, { map: boardT }), -4, 4.7, 2.93, Math.PI); plane(2.1, 0.66, Mb(0xffffff, { map: boardT }), -4, 4.7, 3.07, 0); cyl(0.03, 0.03, 0.8, M(0x333333), -4, 5.1, 3.0, 8, false); }
+// benches, bins
+for (const x of [-20, -6, 8, 22]) { box(2.2, 0.08, 0.6, M(0x2f5f9a), x, 1.55, 5.4); box(2.2, 0.6, 0.08, M(0x2f5f9a), x, 1.9, 5.7); box(0.08, 0.45, 0.5, M(0x555555), x - 1, 1.32, 5.4, false); box(0.08, 0.45, 0.5, M(0x555555), x + 1, 1.32, 5.4, false); }
+// plaza in front of the station (x -50..-34) with gum spots
+plane(22, 16, M(0xffffff, { map: tex('pavers.png', 11, 8) }), -45, 0.02, 3, 0, -Math.PI / 2);
+const spots = new THREE.Group(); scene.add(spots);
+for (let i = 0; i < 70; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.05 + r() * 0.06, 12), M(0xe88aa8, { roughness: 0.9 })); m.rotation.x = -Math.PI / 2; m.position.set(-49 + r() * 10, 0.03, -0.5 + r() * 8); spots.add(m); }
+const spotsDark = new THREE.Group(); scene.add(spotsDark);
+for (let i = 0; i < 60; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(0.04 + r() * 0.05, 10), M(0x6a6058, { roughness: 1 })); m.rotation.x = -Math.PI / 2; m.position.set(-49 + r() * 10, 0.031, -0.5 + r() * 8); spotsDark.add(m); }
+
+// ---------- train ----------
+const train = new THREE.Group(); scene.add(train);
+const doors = [];
+const bodyM = M(0xf4f4f0, { roughness: 0.35, metalness: 0.2 });
+for (let c = -1; c <= 1; c++) {
+  const cx = c * 22.6;
+  box(22, 3.0, 3.0, bodyM, cx, 2.2, -1.75, true, train);
+  box(22.02, 0.28, 3.02, M(0xd33a35), cx, 1.15, -1.75, false, train);
+  box(22.02, 0.12, 3.02, M(0xd33a35), cx, 3.25, -1.75, false, train);
+  box(22.04, 0.55, 3.04, M(0x1f2a33, { roughness: 0.15, metalness: 0.5 }), cx, 2.6, -1.75, false, train);
+  box(21, 0.3, 2.4, M(0x8a9096), cx, 0.55, -1.75, false, train);
+  for (const wx of [-7.5, -2.5, 2.5, 7.5]) {
+    const x = cx + wx;
+    plane(1.42, 2.02, M(0xffffff, { map: interT, emissive: 0xffffff, emissiveMap: interT, emissiveIntensity: 0.25 }), x, 2.15, -0.24, 0, 0, train);
+    const L = new THREE.Group(), R = new THREE.Group(); train.add(L, R);
+    for (const [G, sg] of [[L, -1], [R, 1]]) {
+      G.position.set(x, 2.15, -0.19);
+      box(0.7, 2.0, 0.06, M(0xe8e8e4, { roughness: 0.35, metalness: 0.2 }), sg * 0.35, 0, 0, false, G);
+      box(0.4, 0.7, 0.065, M(0x22303a, { roughness: 0.1, metalness: 0.4 }), sg * 0.35, 0.35, 0.002, false, G);
+      box(0.05, 2.0, 0.08, Mb(0x111111), sg * 0.025, 0, 0.01, false, G); // rubber sensor edge
+    }
+    doors.push({ L, R, x });
+  }
+  for (const wx of [-10.2, 10.2]) for (const z of [-0.5, -3.0]) { const w = cyl(0.42, 0.42, 0.25, M(0x222222), cx + wx, 0.45, z, 14, false, train); w.rotation.x = Math.PI / 2; }
+}
+// cab nose on the +x end
+box(1.0, 2.6, 2.9, bodyM, 34.3, 2.1, -1.75, true, train);
+box(0.06, 1.0, 2.3, M(0x1f2a33, { roughness: 0.1, metalness: 0.5 }), 34.82, 2.75, -1.75, false, train);
+for (const z of [-0.8, -2.7]) sprite(null, 34.9, 1.4, z, 0.6, 0xfff4d0, 0.9, false, true, train);
+// pink gum on the hero door (middle car, door at x=2.5): sits on the left leaf's rubber edge
+const gum = new THREE.Group(); train.add(gum); gum.position.set(2.5, 2.25, -0.12);
+{ const g = new THREE.SphereGeometry(0.055, 16, 12); g.scale(1, 1.3, 0.55); add(g, M(0xff9fcc, { roughness: 0.5, emissive: 0x8a2a50 }), 0, 0, 0, false, gum);
+  for (let i = 0; i < 4; i++) add(new THREE.SphereGeometry(0.02 + r() * 0.015, 8, 6), M(0xff8fbc, { roughness: 0.6 }), (r() - 0.5) * 0.06, (r() - 0.5) * 0.09, 0.01, false, gum); }
+
+// ---------- skyline + palms ----------
+const towerCols = [['#cfd6dc', '#4a6a8a'], ['#e8e2d4', '#5a6f7f'], ['#b8c4cc', '#2f4f6f'], ['#f0ece4', '#6a7a8a'], ['#9fb3c2', '#22384f']];
+for (let i = 0; i < 46; i++) {
+  const a = -0.4 - r() * 2.4, d = 70 + r() * 90, h = 18 + r() * 70, w = 8 + r() * 10, [c1, c2] = towerCols[i % 5];
+  const t = winT(c1, c2, false); t.repeat.set(w / 6, h / 10);
+  box(w, h, w, M(0xffffff, { map: t, roughness: 0.4, metalness: 0.15 }), Math.cos(a) * d, h / 2, Math.sin(a) * d - 10, false);
+  if (r() < 0.3) box(w * 0.6, 4, w * 0.6, M(0x8a9aa8), Math.cos(a) * d, h + 2, Math.sin(a) * d - 10, false);
+}
+for (let i = 0; i < 30; i++) { const a = 0.3 + r() * 2.5, d = 80 + r() * 80, h = 12 + r() * 30, w = 10 + r() * 8;
+  const t = winT('#e8e2d4', '#556a7a', false); t.repeat.set(w / 6, h / 10); box(w, h, w, M(0xffffff, { map: t }), Math.cos(a) * d, h / 2, Math.sin(a) * d + 10, false); }
+function palm(x, z, h) {
+  const tr = cyl(0.14, 0.22, h, M(0x8a6a48), x, h / 2, z, 8, true); tr.rotation.z = (r() - 0.5) * 0.15;
+  for (let k = 0; k < 7; k++) { const g = new THREE.ConeGeometry(0.45, 3.4, 4); g.translate(0, 1.7, 0); const f = add(g, M(0x3f8a3a, { roughness: 1, flatShading: true }), x, h, z, true);
+    f.scale.set(1, 1, 0.15); f.rotation.set(0, k / 7 * Math.PI * 2, 1.15 + r() * 0.3, 'YXZ'); }
+}
+for (const [x, z] of [[-36, 8], [-38, -6], [-52, 10], [-31, 12], [38, 9], [42, -7], [30, 13], [-20, 13], [-4, 14], [14, 13], [-24, -9], [4, -10], [22, -9]]) palm(x, z, 6 + r() * 3);
+trees([[-46, 13, 7], [-56, -4, 8], [48, 4, 7], [-12, -12, 8], [16, -14, 9], [8, 16, 7], [26, 18, 8]], { seed: 4, color: 0x4f9a3e });
+
+// ---------- minimart at x=70 ----------
+function room(cx, w, d, h, wallC, floorC) {
+  const g = new THREE.Group(); g.position.set(cx, 0, 0); scene.add(g);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(wallC, { side: THREE.BackSide, roughness: 0.9 })); m.position.y = h / 2; m.receiveShadow = true; m.castShadow = true; g.add(m);
+  plane(w, d, M(floorC, { roughness: 0.6 }), 0, 0.01, 0, 0, -Math.PI / 2, g);
+  const l = new THREE.PointLight(0xfff4e0, 5, 30, 1.4); l.position.set(0, h - 0.4, 0); g.add(l);
+  const l2 = new THREE.PointLight(0xfff4e0, 3, 30, 1.4); l2.position.set(0, h - 0.4, d * 0.3); g.add(l2);
+  for (const z of [-d / 4, d / 4]) box(w * 0.7, 0.05, 0.3, Mb(0xffffff), 0, h - 0.03, z, false, g);
+  return g;
+}
+const shop = room(70, 10, 9, 3.4, 0xf1e6cf, 0xb8b0a0);
+const prodCols = [0xd33a35, 0x2f7fd5, 0xf2c230, 0x3f9a4a, 0xff8a3a, 0x8a4ac9, 0xffffff];
+for (const sx of [-3.2, 0, 3.2]) { // back shelves
+  box(2.8, 2.4, 0.5, M(0x8a6a4a), sx, 1.2, -4.15, true, shop);
+  for (let k = 0; k < 4; k++) { box(2.8, 0.05, 0.5, M(0x6a4a32), sx, 0.3 + k * 0.6, -3.9, false, shop);
+    for (let j = 0; j < 9; j++) box(0.24, 0.3 + r() * 0.15, 0.3, M(prodCols[Math.floor(r() * 7)]), sx - 1.25 + j * 0.31, 0.5 + k * 0.6, -3.95, false, shop); }
+}
+box(4.4, 1.05, 0.9, M(0x8a3a2e), 0, 0.52, -0.6, true, shop); box(4.5, 0.06, 1.0, M(0xe8e0d0), 0, 1.07, -0.6, false, shop);
+box(0.5, 0.35, 0.3, M(0x333333), 1.5, 1.27, -0.7, false, shop); // till
+const gumRack = new THREE.Group(); shop.add(gumRack); gumRack.position.set(-1.2, 1.1, -0.35);
+box(1.2, 0.5, 0.3, M(0xd33a35), 0, 0.25, 0, false, gumRack);
+for (let k = 0; k < 2; k++) for (let j = 0; j < 7; j++) box(0.12, 0.16, 0.06, M([0xff7fb0, 0x3fc97a, 0xf2e23a, 0x6ab0ff][(j + k) % 4], { roughness: 0.4 }), -0.45 + j * 0.15, 0.13 + k * 0.2, 0.17, false, gumRack);
+plane(1.2, 0.2, Mb(0xffffff, { map: canvasTex(256, 44, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#d33a35'; g.font = '900 34px Montserrat'; g.textAlign = 'center'; g.fillText('CHEWING GUM', w / 2, 34); }) }), 0, 0.62, 0.16, 0, 0, gumRack);
+plane(4, 0.7, M(0xffffff, { map: canvasTex(512, 90, (g, w, h) => { g.fillStyle = '#2f7fd5'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '900 62px Montserrat'; g.textAlign = 'center'; g.fillText('MINI MART', w / 2, 68); }), emissive: 0x222222 }), 0, 2.95, -4.39, 0, 0, shop);
+
+// ---------- pharmacy at x=100 ----------
+const ph = room(100, 10, 9, 3.4, 0xeef4f0, 0xd8dcd8);
+for (const sx of [-3.2, 0, 3.2]) { box(2.8, 2.4, 0.5, M(0xf4f4f4), sx, 1.2, -4.15, true, ph);
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 8; j++) box(0.26, 0.28, 0.22, M([0xffffff, 0xe6f2ff, 0xdff5e6, 0xffe8e8][Math.floor(r() * 4)]), sx - 1.15 + j * 0.33, 0.45 + k * 0.6, -3.9, false, ph); }
+box(5, 1.05, 0.8, M(0xffffff, { roughness: 0.4 }), 0, 0.52, -0.6, true, ph); box(5.1, 0.06, 0.9, M(0x3f9a6a), 0, 1.07, -0.6, false, ph);
+const cross = new THREE.Group(); ph.add(cross); cross.position.set(-3.6, 2.9, -4.35);
+box(0.5, 0.16, 0.05, Mb(0x3fe07a), 0, 0, 0, false, cross); box(0.16, 0.5, 0.05, Mb(0x3fe07a), 0, 0, 0, false, cross);
+sprite(null, -3.6, 2.9, -4.2, 1.4, 0x3fe07a, 0.5, false, true, ph);
+plane(4, 0.7, M(0xffffff, { map: canvasTex(512, 90, (g, w, h) => { g.fillStyle = '#3f9a6a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '900 62px Montserrat'; g.textAlign = 'center'; g.fillText('PHARMACY', w / 2, 68); }), emissive: 0x222222 }), 0.4, 2.95, -4.39, 0, 0, ph);
+const nic = new THREE.Group(); ph.add(nic); nic.position.set(0.3, 1.12, -0.6);
+box(0.32, 0.05, 0.2, M(0xffffff), 0, 0.025, 0, false, nic); box(0.3, 0.012, 0.1, M(0x2f7fd5), 0, 0.055, 0, false, nic);
+nic.visible = false;
+
+// ---------- press room at x=130 ----------
+const pr = room(130, 10, 9, 3.6, 0x1f3a6a, 0x5a4a3a);
+plane(6, 1.0, M(0xffffff, { map: canvasTex(768, 128, (g, w, h) => { g.fillStyle = '#1f3a6a'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '800 54px Montserrat'; g.textAlign = 'center'; g.fillText('MINISTRY OF THE ENVIRONMENT', w / 2, 84); }), emissive: 0x333333 }), 0, 2.7, -4.38, 0, 0, pr);
+box(1.0, 1.15, 0.6, M(0x6a4a32), 0, 0.58, -1.8, true, pr); box(0.05, 0.4, 0.05, M(0x222222), 0.1, 1.35, -1.6, false, pr); sph(0.06, M(0x222222), 0.1, 1.57, -1.55, false, pr);
+for (const x of [-2.4, 2.4]) { cyl(0.02, 0.02, 2.4, M(0xb8a060, { metalness: 0.8 }), x, 1.2, -3.8, 8, false, pr); }
+const flashL = new THREE.PointLight(0xffffff, 0, 20, 1.2); flashL.position.set(0, 1.8, 2.5); pr.add(flashL);
+
+install(K, (t, o) => {
+  train.position.x = o.tx ?? 0;
+  const dv = o.door ?? 0, jit = o.jit ?? 0;
+  for (const d of doors) {
+    const hero = Math.abs(d.x - 2.5) < 0.1;
+    let v = dv; if (jit && (o.door_all || hero)) v = Math.max(0.08, dv - jit * (0.5 + 0.5 * Math.sin(t * 9)));
+    if (o.stuck && !hero) v = 0; if (o.stuck && hero) v = 0.12 + 0.05 * Math.sin(t * 14);
+    d.L.position.x = d.x - 0.0 - v * 0.7; d.R.position.x = d.x + v * 0.7;
+  }
+  gum.visible = !!o.gum; gum.position.x = 2.5 - ((o.stuck) ? (0.12 + 0.05 * Math.sin(t * 14)) * 0.7 : dv * 0.7);
+  spots.visible = !!o.spots; spotsDark.visible = !!o.spots;
+  gumRack.visible = !o.cleared; nic.visible = !!o.nic;
+  flashL.intensity = o.flash || 0;
+});
+</script></body></html>

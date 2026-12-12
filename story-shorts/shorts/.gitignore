@@ -1,0 +1,16 @@
+node_modules/
+fonts/
+kmodel/
+engine/tx/
+__pycache__/
+*.mp4
+*.png
+*.jpg
+*/mix.wav
+*/master.wav
+*/p*.log
+*/list.txt
+*/vo.wav
+*/align.log
+*/render.log
+*/stills.jpg

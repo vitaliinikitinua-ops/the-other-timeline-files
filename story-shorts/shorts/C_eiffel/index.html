@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Paris 1925: a lattice Eiffel Tower on the Champ de Mars, Haussmann blocks, a 1920s limousine,
+// a grand hotel suite (x=600) and Poisson's office (x=700).
+import { THREE, setup, install } from '../engine/kit.js';
+const K = setup({ exposure: 1.05, fog: [0xe8dcc8, 0.0009], bloom: [0.35, 0.5, 0.85] });
+const { scene, tex, canvasTex, M, Mb, add, box, plane, cyl, sph, sprite, sky, clouds, trees, gable } = K;
+const sunDir = sky('sunset', [0.6, 0.22, -0.75]);
+clouds(16, 21, 0xffe6cc, 0.85, [120, 320], 1100, [-3.1, 3.1]);
+const hemi = new THREE.HemisphereLight(0xffe2c4, 0x6a6a50, 1.15); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffd6a0, 2.8); sun.position.set(180, 120, -220); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -180, right: 180, top: 220, bottom: -60, near: 10, far: 700 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05; scene.add(sun); scene.add(sun.target);
+sprite(null, sunDir.x * 1000, sunDir.y * 1000, sunDir.z * 1000, 260, 0xffd090, 1.0, false);
+let s = 9; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// ---------- ground ----------
+plane(3000, 3000, M(0xffffff, { map: tex('grass.png', 300, 300) }), 0, -0.05, 0, 0, -Math.PI / 2);
+const gravelT = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#cdbb98'; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${90 + r() * 60},${80 + r() * 50},${60 + r() * 40},0.35)`; g.fillRect(r() * w, r() * h, 2, 2); } });
+gravelT.wrapS = gravelT.wrapT = THREE.RepeatWrapping; gravelT.repeat.set(40, 40);
+plane(200, 200, M(0xffffff, { map: gravelT }), 0, 0.0, 0, 0, -Math.PI / 2);
+for (const x of [-70, 70]) plane(40, 380, M(0xffffff, { map: tex('grass.png', 8, 60) }), x, 0.02, 220, 0, -Math.PI / 2);
+plane(70, 380, M(0xffffff, { map: gravelT }), 0, 0.015, 220, 0, -Math.PI / 2);
+plane(2000, 26, M(0xffffff, { map: tex('cobble.png', 200, 3) }), 0, 0.03, -120, 0, -Math.PI / 2);  // quai road
+plane(2000, 70, M(0x4a6a72, { roughness: 0.15, metalness: 0.4 }), 0, -0.5, -170, 0, -Math.PI / 2);  // the Seine
+
+// ---------- Eiffel Tower ----------
+const latT = (arch) => canvasTex(256, 512, (g, w, h) => {
+  g.clearRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineCap = 'square';
+  g.lineWidth = 14; g.strokeRect(7, 0, w - 14, h);
+  g.lineWidth = 5; const n = 10;
+  for (let i = 0; i < n; i++) { const y0 = i * h / n, y1 = (i + 1) * h / n; g.beginPath(); g.moveTo(10, y0); g.lineTo(w - 10, y1); g.moveTo(w - 10, y0); g.lineTo(10, y1); g.stroke(); g.lineWidth = 7; g.beginPath(); g.moveTo(0, y0); g.lineTo(w, y0); g.stroke(); g.lineWidth = 5; }
+  if (arch) { g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.ellipse(w / 2, h, w * 0.36, h * 0.62, 0, Math.PI, 0); g.fill(); g.globalCompositeOperation = 'source-over';
+    g.lineWidth = 12; g.beginPath(); g.ellipse(w / 2, h, w * 0.36, h * 0.62, 0, Math.PI, 0); g.stroke(); }
+});
+const bronze = 0x7a5236;
+function seg(y0, y1, w0, w1, arch, rep = 1) {
+  const t = latT(arch); t.repeat.set(rep, 1);
+  const m = new THREE.MeshStandardMaterial({ color: bronze, map: t, alphaMap: t, transparent: false, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.7, metalness: 0.3 });
+  const g = new THREE.CylinderGeometry(w1 / Math.SQRT2, w0 / Math.SQRT2, y1 - y0, 4, 1, true); g.rotateY(Math.PI / 4);
+  const mesh = add(g, m, 0, (y0 + y1) / 2, 0, true); mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaMap: t, alphaTest: 0.5 });
+  return mesh;
+}
+seg(0, 57, 124, 72, true, 1); seg(57, 115, 72, 42, false, 1); seg(115, 200, 42, 20, false, 1); seg(200, 276, 20, 10, false, 1); seg(276, 296, 10, 6, false, 1);
+// inner leg cores (solid, dark) so the tower reads from afar
+
+box(74, 4.5, 74, M(0x6a4630, { roughness: 0.8 }), 0, 57, 0); box(78, 1.2, 78, M(0x8a6040), 0, 59.6, 0);
+box(44, 3.5, 44, M(0x6a4630), 0, 115, 0); box(46, 1, 46, M(0x8a6040), 0, 117, 0);
+box(11, 4, 11, M(0x6a4630), 0, 276, 0);
+box(7, 6, 7, M(0x8a6040), 0, 299, 0); cyl(1.2, 2.4, 6, M(0x6a4630), 0, 305, 0); cyl(0.3, 0.6, 20, M(0x333333), 0, 318, 0, 8);
+sprite(null, 0, 329, 0, 10, 0xffd090, 0.6, false);
+// railings on the first platform (people level, for the tour shot)
+for (let i = -36; i <= 36; i += 1.5) { box(0.08, 0.75, 0.08, M(0x5a3c28), i, 60.58, 38.5, false); }
+box(74, 0.08, 0.08, M(0x5a3c28), 0, 60.95, 38.5, false);
+
+// ---------- Haussmann blocks around the park ----------
+const facT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#e6d8bd'; g.fillRect(0, 0, w, h);
+  for (let fl = 0; fl < 5; fl++) for (let i = 0; i < 4; i++) { const x = 18 + i * 60, y = 22 + fl * 46; g.fillStyle = '#3a4048'; g.fillRect(x, y, 26, 32); g.fillStyle = '#c9b896'; g.fillRect(x - 4, y + 32, 34, 4);
+    if (fl === 1) { g.strokeStyle = '#222'; g.lineWidth = 2; g.strokeRect(x - 6, y + 22, 38, 12); } }
+  g.fillStyle = '#d2c3a4'; for (let fl = 0; fl < 5; fl++) g.fillRect(0, 18 + fl * 46, w, 3); });
+facT.wrapS = facT.wrapT = THREE.RepeatWrapping;
+function block(x, z, w, d, ry) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g);
+  const t = facT.clone(); t.needsUpdate = true; t.repeat.set(w / 14, 1);
+  const h = 21;
+  box(w, h, d, M(0xffffff, { map: t }), 0, h / 2, 0, true, g);
+  const roof = gable(w, 6, d, M(0x5a6068, { roughness: 0.6, metalness: 0.2 }), 0, h, 0, 0, g); roof.scale.z = 1;
+  for (let i = 0; i < w / 6; i++) box(0.6, 2.8, 0.6, M(0xb05a3a), -w / 2 + 3 + i * 6, h + 4.5, d * 0.2, false, g);
+}
+for (let i = 0; i < 9; i++) { block(-260 + i * 64, 330, 58, 22, 0); block(-260 + i * 64, -240, 58, 22, 0); }
+for (let i = 0; i < 7; i++) { block(-150, -170 + i * 64 + 100, 58, 22, Math.PI / 2); block(150, -170 + i * 64 + 100, 58, 22, Math.PI / 2); }
+// Chaillot / far city silhouette
+for (let i = 0; i < 40; i++) { const a = r() * Math.PI * 2, d = 420 + r() * 200; box(30 + r() * 40, 18 + r() * 14, 20, M(0xd8c8a8), Math.cos(a) * d, 12, Math.sin(a) * d, false); }
+// trees along the park
+const P = []; for (let z = -60; z < 400; z += 12) { P.push([-50, z, 11]); P.push([50, z, 11]); P.push([-92, z, 11]); P.push([92, z, 11]); }
+for (let x = -140; x < 140; x += 12) P.push([x, -100, 10]);
+trees(P, { seed: 5, color: 0x5a8a3a });
+// lamp posts on the quai
+for (let x = -120; x <= 120; x += 15) { cyl(0.12, 0.16, 4.5, M(0x2a2a2a, { metalness: 0.5 }), x, 2.25, -108); sph(0.35, Mb(0xfff0c8), x, 4.7, -108, false); }
+
+// ---------- limousine (1920s) ----------
+const car = new THREE.Group(); scene.add(car);
+{ const blk = M(0x6a1a24, { roughness: 0.35, metalness: 0.1 });
+  box(5.2, 0.7, 1.8, blk, 0, 0.95, 0, true, car); box(2.4, 1.2, 1.7, blk, -0.9, 1.85, 0, true, car); box(1.8, 0.75, 1.5, blk, 1.7, 1.55, 0, true, car);
+  box(2.2, 0.6, 1.72, M(0x2a3540, { roughness: 0.05, metalness: 0.6 }), -0.9, 2.0, 0, false, car);
+  box(0.12, 0.7, 1.3, M(0xc9c9c9, { metalness: 0.9, roughness: 0.2 }), 2.62, 1.45, 0, false, car);
+  box(5.22, 0.08, 1.82, M(0xc9a050, { roughness: 0.3, metalness: 0.3 }), 0, 1.12, 0, false, car);
+  for (const [wx, wz] of [[-1.7, 0.95], [-1.7, -0.95], [1.7, 0.95], [1.7, -0.95]]) { const w = cyl(0.48, 0.48, 0.28, M(0x111111), wx, 0.48, wz, 18, true, car); w.rotation.x = Math.PI / 2;
+    const hub = cyl(0.2, 0.2, 0.3, M(0xd0d0d0, { metalness: 0.9 }), wx, 0.48, wz, 12, false, car); hub.rotation.x = Math.PI / 2;
+    const f = cyl(0.6, 0.6, 0.34, blk, wx, 0.62, wz, 18, false, car); f.rotation.x = Math.PI / 2; f.scale.set(1, 0.55, 1); }
+  for (const z of [0.55, -0.55]) sprite(null, 2.7, 1.5, z, 0.5, 0xfff0c0, 0.8, false, true, car); }
+car.position.set(14, 0, 60); car.rotation.y = Math.PI / 2;
+
+// ---------- hotel suite at x=600 ----------
+function room(cx, w, d, h, wallMat, floorMat) {
+  const g = new THREE.Group(); g.position.set(cx, 0, 0); scene.add(g);
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallMat); m.position.y = h / 2; m.receiveShadow = true; m.castShadow = true; g.add(m);
+  plane(w, d, floorMat, 0, 0.01, 0, 0, -Math.PI / 2, g); return g;
+}
+const wallT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#7a2a2a'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(230,190,110,0.45)'; g.lineWidth = 3;
+  for (let x = 0; x < w; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 16; y < h; y += 64) for (let x = 16; x < w; x += 64) { g.beginPath(); g.arc(x, y, 9, 0, 7); g.stroke(); } });
+wallT.wrapS = wallT.wrapT = THREE.RepeatWrapping; wallT.repeat.set(5, 2);
+const carpetT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5a1e22'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a050'; g.lineWidth = 6; g.strokeRect(20, 20, w - 40, h - 40); g.strokeRect(50, 50, w - 100, h - 100); });
+const hotel = room(600, 14, 12, 4.4, new THREE.MeshStandardMaterial({ map: wallT, side: THREE.BackSide, roughness: 0.8 }), M(0xffffff, { map: carpetT }));
+{ const gold = M(0xc9a050, { metalness: 0.8, roughness: 0.3 });
+  box(6.0, 0.12, 1.8, M(0x4a2a1a, { roughness: 0.3 }), 0, 0.85, 0, true, hotel); for (const [x, z] of [[-2.7, 0.7], [2.7, 0.7], [-2.7, -0.7], [2.7, -0.7]]) box(0.12, 0.8, 0.12, M(0x3a2010), x, 0.4, z, false, hotel);
+  for (let i = 0; i < 3; i++) for (const z of [-1.3, 1.3]) { const x = -2 + i * 2; box(0.6, 0.08, 0.6, M(0x8a2a2a), x, 0.55, z, false, hotel); box(0.6, 1.0, 0.08, M(0x5a2a1a), x, 1.0, z + Math.sign(z) * 0.3, false, hotel); }
+  box(0.6, 0.08, 0.6, M(0x8a2a2a), 3.6, 0.55, 0, false, hotel); box(0.08, 1.3, 0.7, gold, 3.95, 1.15, 0, false, hotel);
+  const ch = new THREE.Group(); hotel.add(ch); ch.position.set(0, 3.6, 0);
+  cyl(0.02, 0.02, 0.8, gold, 0, 0.4, 0, 6, false, ch); add(new THREE.TorusGeometry(0.6, 0.04, 8, 24), gold, 0, 0, 0, false, ch).rotation.x = Math.PI / 2;
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; sph(0.07, Mb(0xfff0c0), Math.cos(a) * 0.6, 0.1, Math.sin(a) * 0.6, false, ch); }
+  const cl = new THREE.PointLight(0xffd8a0, 14, 20, 1.3); cl.position.set(0, 3.3, 0); hotel.add(cl); sprite(null, 600, 3.7, 0, 2.6, 0xffd8a0, 0.6, false);
+  const l2 = new THREE.PointLight(0xffd8a0, 5, 16, 1.3); l2.position.set(0, 2.6, 4); hotel.add(l2);
+  // tall window with the tower view
+  plane(2.4, 3.2, Mb(0xffffff, { map: canvasTex(240, 320, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f0a868'); gr.addColorStop(1, '#ffe0b0'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#6a4a3a'; g.beginPath(); g.moveTo(w / 2 - 3, 40); g.lineTo(w / 2 + 3, 40); g.lineTo(w / 2 + 40, h); g.lineTo(w / 2 - 40, h); g.fill(); g.fillStyle = '#ffe0b0'; g.beginPath(); g.ellipse(w / 2, h, 22, 40, 0, Math.PI, 0); g.fill();
+    g.strokeStyle = '#e8dcc0'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); }) }), 0, 2.2, -5.98, 0, 0, hotel);
+  for (const x of [-1.6, 1.6]) box(0.7, 3.8, 0.15, M(0x9a2a2a), x, 2.1, -5.85, false, hotel);
+  box(3.6, 0.3, 0.2, gold, 0, 4.0, -5.85, false, hotel);
+  for (const x of [-5, 5]) { cyl(0.18, 0.18, 4.4, M(0xe8dcc0), x, 2.2, -5.6, 12, false, hotel); }
+}
+// letterhead + envelope props on the table (scene opt 'letters')
+const letters = new THREE.Group(); hotel.add(letters);
+for (let i = 0; i < 6; i++) { const z = i < 3 ? -0.5 : 0.5, x = -2 + (i % 3) * 2; plane(0.3, 0.42, M(0xf4efe0), x, 0.915, z, 0, -Math.PI / 2, letters); }
+
+// ---------- Poisson's office at x=700 ----------
+const office = room(700, 8, 8, 3.6, new THREE.MeshStandardMaterial({ color: 0x8a9a7a, side: THREE.BackSide, roughness: 0.9 }), M(0x6a4a32));
+box(2.8, 0.1, 1.2, M(0x4a3020), 0, 0.85, -0.8, true, office); box(2.6, 0.8, 1.0, M(0x3a2414), 0, 0.42, -0.8, true, office);
+sph(0.18, Mb(0x9adf9a), -0.9, 1.25, -1.0, false, office); cyl(0.02, 0.03, 0.35, M(0xc9a050, { metalness: 0.8 }), -0.9, 1.05, -1.0, 6, false, office);
+const ol = new THREE.PointLight(0xffe0b0, 6, 12, 1.3); ol.position.set(0, 2.8, 1); office.add(ol);
+plane(1.6, 1.0, M(0xffffff, { map: canvasTex(320, 200, (g, w, h) => { g.fillStyle = '#f0e8d0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#6a4a32'; g.lineWidth = 12; g.strokeRect(0, 0, w, h);
+  g.fillStyle = '#7a5236'; g.beginPath(); g.moveTo(w / 2 - 2, 20); g.lineTo(w / 2 + 2, 20); g.lineTo(w / 2 + 30, h - 20); g.lineTo(w / 2 - 30, h - 20); g.fill(); }) }), 1.6, 2.2, -3.98, 0, 0, office);
+plane(2.6, 0.5, M(0xffffff, { map: canvasTex(520, 100, (g, w, h) => { g.fillStyle = '#2a2a2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8c870'; g.font = '700 50px DejaVu Serif'; g.textAlign = 'center'; g.fillText('POISSON & FILS', w / 2, 66); }) }), -1.6, 2.6, -3.98, 0, 0, office);
+
+install(K, (t, o) => {
+  if (o.car) { car.visible = true; car.position.set(...o.car); car.rotation.y = o.car_ry ?? Math.PI / 2; } else car.visible = !!o.car_park;
+  letters.visible = !!o.letters;
+  hemi.intensity = o.night ? 0.5 : 1.15; sun.intensity = o.night ? 0.6 : 2.8;
+});
+</script></body></html>

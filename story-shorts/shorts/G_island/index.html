@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Ferdinandea / Graham Island, 1831. sea + volcano island at the origin (rises/sinks via o.sink), ships, rowboat;
+// interiors: Naples throne room x=600, London Admiralty x=700; underwater summit x=1000 (blue fog, plaque, divers).
+import { THREE, setup, install } from '../engine/kit.js';
+const K = setup({ exposure: 1.05, fog: [0xcfe0ee, 0.0016], bloom: [0.3, 0.45, 0.85] });
+const { scene, tex, canvasTex, M, Mb, add, box, plane, cyl, sph, sprite, sky, clouds, gable } = K;
+K.renderer.shadowMap.type = THREE.PCFShadowMap;
+sky('day', [0.5, 0.42, -1]);
+const hemi = new THREE.HemisphereLight(0xdfeeff, 0x4a5a6a, 1.5); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.6); sun.position.set(80, 140, 90); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 10, far: 600 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.05;
+scene.add(sun); scene.add(sun.target);
+const cl = clouds(16, 4, 0xffffff, 0.9, [150, 320], 1100, [-3.1, 3.1]);
+let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+const T = (t, rx, ry) => { const c = t.clone(); c.needsUpdate = true; c.wrapS = c.wrapT = THREE.RepeatWrapping; c.repeat.set(rx, ry); return c; };
+const noiseTex = (base, spots, a = 0.12, n = 2500) => canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let k = 0; k < n; k++) { g.fillStyle = spots[k % spots.length]; g.globalAlpha = a; g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 5, 2 + Math.random() * 5); } g.globalAlpha = 1; });
+const planks = (base, n = 8) => canvasTex(512, 512, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < n; i++) { g.fillStyle = `rgba(0,0,0,${0.06 + 0.06 * (i % 3)})`; g.fillRect(0, i * h / n, w, h / n * 0.94); g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(0, (i + 1) * h / n - 3, w, 3); } });
+const ashT = noiseTex('#4a4440', ['#2a2624', '#6a625a', '#8a7a6a'], 0.35, 4000), sandT = noiseTex('#6a625a', ['#4a4440', '#8a8278'], 0.3);
+const floorT = planks('#a07850', 12), panelT = planks('#7a5030', 6);
+const flagTex = (kind) => canvasTex(240, 160, (g, w, h) => {
+  if (kind === 'uk') { g.fillStyle = '#20306a'; g.fillRect(0, 0, w, h); g.lineCap = 'butt';
+    for (const [lw, c] of [[34, '#fff'], [16, '#c8102e']]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke(); }
+    for (const [lw, c] of [[48, '#fff'], [28, '#c8102e']]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); } }
+  else if (kind === 'fr') { ['#1f3f9a', '#ffffff', '#d0202e'].forEach((c, i) => { g.fillStyle = c; g.fillRect(i * w / 3, 0, w / 3 + 1, h); }); }
+  else if (kind === 'sic') { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#d8b040'; g.beginPath(); g.arc(w / 2, h / 2, 46, 0, 7); g.fill(); g.fillStyle = '#2a4aa0'; g.beginPath(); g.arc(w / 2, h / 2, 32, 0, 7); g.fill();
+    g.fillStyle = '#f0d060'; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(w / 2 - 14 + k * 14, h / 2, 6, 0, 7); g.fill(); } }
+  else { g.fillStyle = '#f2ead6'; g.fillRect(0, 0, w, h); } });
+const FT = { uk: flagTex('uk'), fr: flagTex('fr'), sic: flagTex('sic') };
+
+// ================= SEA =================
+const farSea = plane(5000, 5000, M(0x2a6a9a, { roughness: 0.35 }), 0, -0.15, 0, 0, -Math.PI / 2);
+const shadowT = canvasTex(256, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); gr.addColorStop(0, 'rgba(8,28,40,1)'); gr.addColorStop(0.55, 'rgba(8,28,40,0.85)'); gr.addColorStop(1, 'rgba(8,28,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+const shadowM = new THREE.MeshBasicMaterial({ map: shadowT, transparent: true, depthWrite: false, opacity: 0 });
+const shadowDisc = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), shadowM); shadowDisc.rotation.x = -Math.PI / 2; shadowDisc.position.y = 0.9; shadowDisc.renderOrder = 5; scene.add(shadowDisc);
+const SG = new THREE.PlaneGeometry(420, 420, 140, 140); SG.rotateX(-Math.PI / 2);
+const seaM = M(0x2f78a8, { roughness: 0.22, metalness: 0.0, flatShading: false });
+const sea = new THREE.Mesh(SG, seaM); sea.receiveShadow = true; scene.add(sea);
+const base = SG.attributes.position.array.slice();
+function waves(t, amp) { const p = SG.attributes.position.array;
+  for (let i = 0; i < p.length; i += 3) { const x = base[i], z = base[i + 2]; p[i + 1] = amp * (0.35 * Math.sin(x * 0.12 + t * 1.3) + 0.25 * Math.sin(z * 0.17 - t * 1.1) + 0.12 * Math.sin((x + z) * 0.4 + t * 2.3)); }
+  SG.attributes.position.needsUpdate = true; SG.computeVertexNormals(); }
+// foam, bubbles + dead fish around the vent
+const foam = []; for (let i = 0; i < 60; i++) { const a = r() * 6.28, d = r() * 24; foam.push([sprite(null, Math.cos(a) * d, 0.3, Math.sin(a) * d, 1.5 + r() * 2.5, 0xffffff, 0.0, true, false), Math.cos(a) * d, Math.sin(a) * d, r()]); }
+const fish = new THREE.Group(); scene.add(fish);
+for (let i = 0; i < 16; i++) { const a = r() * 6.28, d = 6 + r() * 26; const f = sph(0.35, M(0xe8e8f0, { roughness: 0.4 }), Math.cos(a) * d, 0.15, Math.sin(a) * d + 10, false, fish); f.scale.set(1.8, 0.45, 0.7); f.rotation.y = r() * 6; }
+
+// ================= ISLAND (group, sinks with o.sink) =================
+const ISL = new THREE.Group(); scene.add(ISL);
+{ const prof = [[0, 18.5], [9, 19.6], [12.5, 21.8], [14.5, 21], [19, 14], [23, 7], [25.5, 3], [27, 0.8], [33, 0.6], [35, -1.2], [40, -8], [46, -16]].map(([x, y]) => new THREE.Vector2(x, y));
+  const g = new THREE.LatheGeometry(prof, 48); const m = new THREE.Mesh(g, M(0xffffff, { map: T(ashT, 10, 6), color: 0x8a7e74, flatShading: true, side: THREE.DoubleSide })); m.castShadow = true; m.receiveShadow = true; ISL.add(m);
+  const beach = new THREE.Mesh(new THREE.RingGeometry(26.5, 34, 64, 1), M(0xffffff, { map: T(sandT, 12, 4), color: 0x8a8278 })); beach.rotation.x = -Math.PI / 2; beach.position.y = 0.62; beach.receiveShadow = true; ISL.add(beach);
+  for (let i = 0; i < 46; i++) { const a = r() * 6.28, d = 6 + r() * 20; const h = 21 - d * 0.75; const rk = add(new THREE.DodecahedronGeometry(0.6 + r() * 1.4), M(0x2a2624, { flatShading: true }), Math.cos(a) * d, Math.max(1, h), Math.sin(a) * d, true, ISL); }
+  for (let i = 0; i < 30; i++) { const a = r() * 6.28, d = 27 + r() * 6; add(new THREE.DodecahedronGeometry(0.3 + r() * 0.5), M(0x3a3634, { flatShading: true }), Math.cos(a) * d, 0.8, Math.sin(a) * d, true, ISL); } }
+const craterGlow = new THREE.PointLight(0xff7a3a, 0, 60, 1.4); craterGlow.position.set(0, 22, 0); ISL.add(craterGlow);
+// flags on the beach (front, facing +z): uk, sic, fr (+ es small)
+const flags = {};
+for (const [k, x, y, z, sc] of [['uk', -5.5, 0.6, 30.4, 1], ['sic', 0, 0.6, 31.2, 1], ['fr', 5.5, 0.6, 30.4, 1], ['uk', -5, 21.2, 11.2, 2], ['sic', 0, 21.8, 12.4, 2], ['fr', 5, 21.2, 11.2, 2]]) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(sc); ISL.add(g);
+  cyl(0.08, 0.1, 6, M(0x8a6a4a), 0, 3, 0, 8, true, g);
+  const fg = new THREE.PlaneGeometry(2.6, 1.7, 12, 4); fg.translate(1.3, 0, 0);
+  const f = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ map: FT[k], side: THREE.DoubleSide, roughness: 0.8 })); f.position.set(0.08, 5.0, 0); f.castShadow = true; g.add(f);
+  flags[k + sc] = { k, g, f, base: fg.attributes.position.array.slice() }; }
+// smoke column + ejected rocks
+const smoke = []; for (let i = 0; i < 26; i++) smoke.push([sprite(null, 0, 22, 0, 10, 0xf0f0f0, 0, false, false), r(), r()]);
+const ash = []; for (let i = 0; i < 26; i++) ash.push([sprite(null, 0, 22, 0, 12, 0x3a3634, 0, false, false), r(), r()]);
+const bombs = []; for (let i = 0; i < 28; i++) { const m = add(new THREE.DodecahedronGeometry(0.4 + r() * 0.6), M(0x1c1a18, { flatShading: true, emissive: 0x3a1004 }), 0, -50, 0, true); bombs.push([m, r() * 6.28, 6 + r() * 14, 14 + r() * 12, r()]); }
+// steam on the warm ground near the flag spot
+const steam = []; for (let i = 0; i < 8; i++) steam.push([sprite(null, -2 + r() * 4, 1, 31 + r() * 2, 1.2, 0xffffff, 0, false, false), r()]);
+
+// ================= SHIPS =================
+function ship(x, y, z, ry, sc, hull, flagK) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; g.scale.setScalar(sc); scene.add(g);
+  box(16, 2.6, 4.6, M(hull), 0, 1.0, 0, true, g); box(15.2, 0.3, 4.2, M(0xffffff, { map: T(floorT, 4, 1) }), 0, 2.35, 0, false, g);
+  box(16.2, 0.35, 4.8, M(0xe8e0c8), 0, 2.45, 0, false, g); box(16.2, 0.5, 4.8, M(0x1c1c22), 0, 0.0, 0, false, g);
+  for (let k = 0; k < 6; k++) { box(0.5, 0.4, 0.05, Mb(0x1c1c22), -5 + k * 2, 1.4, 2.31, false, g); box(0.5, 0.4, 0.05, Mb(0x1c1c22), -5 + k * 2, 1.4, -2.31, false, g); }
+  box(3.8, 1.4, 4.4, M(hull), -6.2, 3.1, 0, true, g);
+  for (const [mx, h] of [[-2.5, 15], [3.5, 17]]) { cyl(0.18, 0.24, h, M(0x6a4a30), mx, 2.4 + h / 2, 0, 8, true, g);
+    for (const [yy, w] of [[h * 0.42, 6.5], [h * 0.78, 4.6]]) { cyl(0.08, 0.08, w + 1, M(0x5a3a22), mx, 2.4 + yy + 2.2, 0, 6, false, g).rotation.x = Math.PI / 2;
+      const s = plane(w, 4.2, M(0xf2ead6, { side: THREE.DoubleSide, roughness: 1 }), mx + 0.25, 2.4 + yy, 0, Math.PI / 2, 0, g); s.castShadow = true; } }
+  plane(2.4, 1.6, new THREE.MeshStandardMaterial({ map: FT[flagK] || null, color: FT[flagK] ? 0xffffff : 0xf2ead6, side: THREE.DoubleSide }), -8.6, 5.2, 0, 0, 0, g);
+  cyl(0.06, 0.06, 4, M(0x6a4a30), -7.4, 4.4, 0, 6, false, g);
+  return g;
+}
+const brig = ship(-31, -0.5, 70, 0.15, 1, 0x5a3a22, null);          // the merchant ship of July (deck scenes)
+const hms = ship(-18, -0.5, 92, 0.3, 1.1, 0x1c1c22, 'uk');
+const sicShip = ship(-52, -0.5, 60, 0.5, 1.0, 0x2a3a5a, 'sic');
+const frShip = ship(58, -0.5, 52, -0.9, 1.0, 0x3a2a22, 'fr');
+// rowboat + tourist boats
+function boat(x, z, c = 0x7a5030) { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  box(4.2, 0.7, 1.6, M(c), 0, 0.1, 0, true, g); box(4.0, 0.1, 1.3, M(0xb08458), 0, 0.42, 0, false, g);
+  cyl(0.04, 0.04, 3.2, M(0x8a6a4a), 0.4, 0.6, 1.2, 6, false, g).rotation.x = 1.2; cyl(0.04, 0.04, 3.2, M(0x8a6a4a), 0.4, 0.6, -1.2, 6, false, g).rotation.x = -1.2; return g; }
+const row = boat(10, 44);
+const tboats = [boat(-14, 42, 0x8a4a2a), boat(18, 40, 0x2a6a6a), boat(-24, 36, 0x6a6a2a)];
+// painter's easel + picnic blanket on the beach (tourist season)
+const tour = new THREE.Group(); ISL.add(tour);
+{ const e = new THREE.Group(); e.position.set(-9, 0.6, 30); tour.add(e);
+  for (const [dx, rz] of [[-0.4, 0.15], [0.4, -0.15]]) { const l = cyl(0.04, 0.04, 2.2, M(0x8a6a4a), dx, 1.05, 0, 6, true, e); l.rotation.z = rz; }
+  plane(1.3, 1.0, Mb(0xffffff, { map: canvasTex(128, 96, (g, w, h) => { g.fillStyle = '#9fd0f0'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a5a8a'; g.fillRect(0, 60, w, 40); g.fillStyle = '#4a4440'; g.beginPath(); g.moveTo(30, 62); g.lineTo(64, 22); g.lineTo(98, 62); g.fill(); g.fillStyle = '#ddd'; g.beginPath(); g.arc(64, 14, 9, 0, 7); g.fill(); }) }), 0, 1.6, 0.06, 0, 0, e);
+  const bl = plane(2.6, 2.0, M(0xc83a3a, { map: canvasTex(64, 64, (g) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { g.fillStyle = (i + j) % 2 ? '#e8e0d0' : '#c83a3a'; g.fillRect(i * 8, j * 8, 8, 8); } }) }), 8.5, 0.65, 30.5, 0, -Math.PI / 2, tour);
+  sph(0.35, M(0xb08a5a), 8.0, 0.9, 30.2, true, tour); cyl(0.12, 0.1, 0.5, M(0x3a6a3a, { roughness: 0.2 }), 9.0, 0.9, 30.8, 8, true, tour); }
+
+// ================= NAPLES THRONE ROOM x=600 =================
+function room(x0, w, d, h, wallMat, floorMat, ceil) {
+  const g = new THREE.Group(); g.position.set(x0, 0, 0); scene.add(g);
+  plane(w, d, floorMat, 0, 0.01, 0, 0, -Math.PI / 2, g);
+  plane(w, h, wallMat, 0, h / 2, -d / 2, 0, 0, g); plane(w, h, wallMat, 0, h / 2, d / 2, Math.PI, 0, g);
+  plane(d, h, wallMat, -w / 2, h / 2, 0, Math.PI / 2, 0, g); plane(d, h, wallMat, w / 2, h / 2, 0, -Math.PI / 2, 0, g);
+  plane(w, d, M(ceil), 0, h, 0, 0, Math.PI / 2, g); return g; }
+const damask = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#8a2a2a'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(232,184,58,0.35)';
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.beginPath(); g.ellipse(i * 64 + 32, j * 64 + 32, 10, 18, 0, 0, 7); g.fill(); } });
+const marble = noiseTex('#e8e2d8', ['#c8c0b4', '#ffffff', '#b8b0a4'], 0.2);
+const KR = room(600, 20, 16, 8, M(0xffffff, { map: T(damask, 5, 2) }), M(0xffffff, { map: T(marble, 6, 5) }), 0xd8c8a0);
+plane(3, 14, M(0xa82020, { roughness: 1 }), 0, 0.02, 0, 0, -Math.PI / 2, KR);
+for (const x of [-7, -3.5, 3.5, 7]) { cyl(0.45, 0.5, 8, M(0xf0ead8), x, 4, -6.6, 16, true, KR); }
+box(3.2, 0.6, 2.2, M(0xd8b040), 0, 0.3, -6.5, true, KR); box(2.0, 1.0, 1.4, M(0xb82a2a), 0, 1.1, -6.5, true, KR); box(2.2, 3.4, 0.4, M(0xd8b040), 0, 2.3, -7.4, true, KR);
+box(1.8, 2.6, 0.2, M(0xb82a2a), 0, 2.5, -7.18, false, KR); sph(0.35, M(0xd8b040), -1.0, 4.1, -7.4, true, KR); sph(0.35, M(0xd8b040), 1.0, 4.1, -7.4, true, KR);
+for (const x of [-5.4, 5.4]) plane(1.8, 3.4, Mb(0x9fd0f0), x, 4.2, -7.98, 0, 0, KR);
+plane(4.4, 2.6, Mb(0xffffff, { map: canvasTex(256, 160, (g, w, h) => { g.fillStyle = '#c8a040'; g.fillRect(0, 0, w, h); g.fillStyle = '#9fd0f0'; g.fillRect(10, 10, w - 20, h - 20); g.fillStyle = '#3a5a8a'; g.fillRect(10, 110, w - 20, 40); g.fillStyle = '#6a5a4a'; g.beginPath(); g.moveTo(40, 112); g.lineTo(128, 40); g.lineTo(216, 112); g.fill(); g.fillStyle = '#ddd'; g.beginPath(); g.arc(128, 30, 14, 0, 7); g.fill(); }) }), -9.98, 4.6, 0, Math.PI / 2, 0, KR);
+box(3, 0.9, 1.6, M(0x6a3a22), 4.2, 0.45, 1.5, true, KR);
+const kl1 = new THREE.PointLight(0xffe0b0, 18, 22, 1.3); kl1.position.set(0, 6.5, 2); KR.add(kl1);
+const kl2 = new THREE.PointLight(0xffd8a0, 10, 16, 1.3); kl2.position.set(0, 5, -4); KR.add(kl2);
+
+// ================= LONDON ADMIRALTY x=700 =================
+const AR = room(700, 16, 12, 5.5, M(0xffffff, { map: T(panelT, 4, 2), color: 0x9a7a5a }), M(0xffffff, { map: T(floorT, 4, 3) }), 0x5a4a3a);
+box(3.6, 0.9, 1.8, M(0x4a2a1a), 0, 0.45, -2.2, true, AR); box(3.8, 0.08, 2.0, M(0x2a4a2a), 0, 0.92, -2.2, false, AR);
+for (let k = 0; k < 4; k++) box(0.5, 0.04, 0.7, Mb(0xf4ecd8), -1.2 + k * 0.6, 0.98, -2.0 + (k % 2) * 0.2, false, AR);
+plane(7, 3.4, Mb(0xffffff, { map: canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#e8dcb8'; g.fillRect(0, 0, w, h); g.fillStyle = '#9ac0d8'; g.fillRect(12, 12, w - 24, h - 24);
+  g.fillStyle = '#c8b888'; g.beginPath(); g.moveTo(12, 12); g.lineTo(200, 12); g.lineTo(240, 60); g.lineTo(180, 110); g.lineTo(12, 120); g.fill();
+  g.beginPath(); g.moveTo(240, 140); g.lineTo(300, 120); g.lineTo(330, 150); g.lineTo(280, 180); g.fill(); g.beginPath(); g.moveTo(12, 220); g.lineTo(500, 200); g.lineTo(500, 244); g.lineTo(12, 244); g.fill();
+  g.fillStyle = '#d0202e'; g.beginPath(); g.arc(300, 190, 7, 0, 7); g.fill(); g.font = '900 22px Montserrat'; g.fillStyle = '#2a1c12'; g.fillText('MEDITERRANEAN', 160, 170); }) }), 0, 2.9, -5.98, 0, 0, AR);
+const globe = sph(0.6, M(0x4a7ab0), 5, 1.6, -3.5, true, AR); cyl(0.05, 0.3, 1.0, M(0x4a2a1a), 5, 0.5, -3.5, 8, true, AR);
+for (const x of [-6, 6]) plane(1.8, 2.6, Mb(0xb8c4d0), x, 2.6, 5.98, Math.PI, 0, AR);
+const al1 = new THREE.PointLight(0xffe0b0, 14, 18, 1.3); al1.position.set(0, 4.5, 2); AR.add(al1);
+const al2 = new THREE.PointLight(0xffe8d0, 6, 12, 1.3); al2.position.set(-4, 4, -3); AR.add(al2);
+
+// ================= UNDERWATER x=1000 =================
+const UW = new THREE.Group(); UW.position.set(1000, 0, 0); scene.add(UW);
+plane(400, 400, M(0x4a5a5a, { map: T(sandT, 40, 40) }), 0, -24, 0, 0, -Math.PI / 2, UW);
+const giant = add(new THREE.ConeGeometry(70, 30, 24, 1, true), M(0xffffff, { map: T(ashT, 16, 4), color: 0x5a6060, flatShading: true }), 0, -9, -6, true, UW);
+const summit = add(new THREE.CylinderGeometry(9, 14, 6, 18), M(0xffffff, { map: T(ashT, 6, 2), color: 0x6a6a62, flatShading: true }), 0, 3, -6, true, UW);
+for (let i = 0; i < 30; i++) { const a = r() * 6.28, d = 2 + r() * 8; add(new THREE.DodecahedronGeometry(0.3 + r() * 0.8), M(0x4a4a48, { flatShading: true }), Math.cos(a) * d, 6.1, -6 + Math.sin(a) * d, true, UW); }
+for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = 3 + r() * 7; const w = add(new THREE.ConeGeometry(0.15, 1.2 + r(), 5), M(0x3a7a4a), Math.cos(a) * d, 6.6, -6 + Math.sin(a) * d, false, UW); }
+const marbleSign = canvasTex(512, 300, (g, w, h) => { g.fillStyle = '#efeae0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8a8478'; g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28);
+  g.fillStyle = '#3a3630'; g.font = '900 34px Montserrat'; g.textAlign = 'center';
+  ['QUESTO LEMBO DI TERRA', 'UNA VOLTA ISOLA FERDINANDEA', 'ERA E SAR\u00C0 SEMPRE', 'DEL POPOLO SICILIANO'].forEach((l, i) => g.fillText(l, w / 2, 80 + i * 56)); });
+const plaque = box(2.4, 1.4, 0.25, M(0xffffff, { map: marbleSign }), 0, 6.75, -5.0, true, UW); plaque.rotation.x = -0.25;
+const uwBg = new THREE.Mesh(new THREE.SphereGeometry(240, 24, 16), new THREE.MeshBasicMaterial({ color: 0x1f5a7a, side: THREE.BackSide, fog: false })); UW.add(uwBg);
+const shards = new THREE.Group(); UW.add(shards);
+for (let i = 0; i < 12; i++) { const s = box(0.4 + r() * 0.4, 0.06, 0.3 + r() * 0.3, M(0xefeae0), -1.6 + r() * 3.2, 6.1, -5.6 + r() * 1.6, true, shards); s.rotation.set(r() * 0.4, r() * 6, r() * 0.4); }
+const surf = plane(400, 400, M(0x9fd8ff, { emissive: 0x3a8ab0, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }), 0, 13, 0, 0, Math.PI / 2, UW);
+const rays = []; for (let i = 0; i < 10; i++) { const s = plane(1.6, 22, Mb(0xbfe8ff, { transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }), -10 + r() * 20, 3, -12 + r() * 14, r() * 3, 0, UW); s.rotation.z = 0.3; rays.push(s); }
+const bubbles = []; for (let i = 0; i < 50; i++) bubbles.push([sprite(null, 1000, 6, -6, 0.25 + r() * 0.3, 0xe8f8ff, 0.7, false, false), r() * 6 - 3, r() * 6 - 9, r()]);
+const uwL = new THREE.PointLight(0x9fd8ff, 20, 40, 1.2); uwL.position.set(0, 12, 0); UW.add(uwL);
+
+install(K, (t, o) => {
+  const k0 = (o.shot || 's')[0];
+  const loc = { s: 'sea', k: 'palace', a: 'admiralty', u: 'under' }[k0] || 'sea';
+  const indoor = loc === 'palace' || loc === 'admiralty';
+  sun.target.position.set(...o.look); sun.position.set(o.look[0] + 80, 140, o.look[2] + 90);
+  sun.intensity = indoor || loc === 'under' ? 0.0 : (o.storm ? 1.2 : 2.6); hemi.intensity = indoor ? 0.45 : (loc === 'under' ? 1.4 : 1.5);
+  hemi.color.setHex(loc === 'under' ? 0x6ab8e0 : 0xdfeeff); hemi.groundColor.setHex(loc === 'under' ? 0x1a3a5a : 0x4a5a6a);
+  scene.fog.color.setHex(loc === 'under' ? 0x1f5a7a : (o.haze ? 0xc8c8c8 : 0xcfe0ee)); scene.fog.density = loc === 'under' ? (o.shot === 'u_deep' ? 0.009 : 0.045) : (indoor ? 0 : (o.haze ? 0.004 : 0.0016));
+  // island level: sink metres below its full height (0 = full island, 25 = under water)
+  const sink = o.sink ?? 0; ISL.position.y = -sink; ISL.visible = sink < 46;
+  const sc = o.shrink ?? 1; ISL.scale.set(sc, 1, sc);
+  waves(t, loc === 'sea' ? (o.waves ?? 0.6) : 0); seaM.transparent = !!o.clear; seaM.opacity = o.clear ? 0.62 : 1; seaM.depthWrite = !o.clear; farSea.position.y = o.clear ? -30 : -0.15; farSea.visible = loc === 'sea'; shadowM.opacity = loc === 'sea' && o.clear ? 0.55 : 0; shadowDisc.visible = shadowM.opacity > 0;
+  // vent: foam / bubbles / fish
+  const bub = o.bubble || 0; foam.forEach(([s, x, z, ph]) => { const p = (t * 0.9 + ph) % 1; s.position.set(x, 0.25 + p * 0.6, z); s.material.opacity = bub * 0.8 * Math.sin(p * Math.PI); });
+  fish.visible = !!o.fish; fish.children.forEach((f, i) => { f.position.y = 0.15 + 0.1 * Math.sin(t * 2 + i); });
+  // smoke + ash + bombs
+  const sm = o.smoke || 0, top = 22 - sink;
+  smoke.forEach(([s, a, b], i) => { const p = (t * 0.07 + i / smoke.length) % 1; s.position.set(Math.sin(i * 2.3) * 3 + p * 30 * (o.wind ?? 0.6), Math.max(0.5, top) + p * 120, Math.cos(i * 1.7) * 3);
+    s.scale.setScalar(10 + p * 50); s.material.opacity = sm * 0.75 * (1 - p) * Math.min(1, p * 6); });
+  const as = o.ash || 0; ash.forEach(([s, a, b], i) => { const p = (t * 0.11 + i / ash.length) % 1; s.position.set(Math.sin(i * 1.3) * 4 + p * 20, Math.max(0.5, top) + p * 70, Math.cos(i * 2.1) * 4); s.scale.setScalar(8 + p * 30); s.material.opacity = as * 0.85 * (1 - p); });
+  const bo = o.bombs || 0; bombs.forEach(([m, a, v, vy, ph]) => { const p = (t * 0.45 + ph) % 1; const tt = p * 3.2;
+    m.position.set(Math.cos(a) * v * tt, Math.max(-5, top + vy * tt - 9.8 * tt * tt * 0.5), Math.sin(a) * v * tt); m.visible = bo > 0 && p < 0.95; m.rotation.set(t * 3, t * 2, 0); });
+  craterGlow.intensity = (o.glow || 0) * 40;
+  steam.forEach(([s, ph], i) => { const p = (t * 0.5 + ph) % 1; s.position.y = 0.8 - sink + p * 2.5; s.material.opacity = (o.steam || 0) * 0.5 * Math.sin(p * Math.PI); });
+  // flags: visibility, waving, leaning
+  const fl = o.flags || ''; const lean = o.lean || 0;
+  for (const F of Object.values(flags)) { const k = F.k; F.g.visible = fl.includes(k); F.g.rotation.z = (k === 'uk' ? 1 : k === 'sic' ? -0.7 : 0.85) * lean; F.g.rotation.x = lean * 0.3;
+    const p = F.f.geometry.attributes.position.array; for (let i = 0; i < p.length; i += 3) { const x = F.base[i]; p[i + 2] = Math.sin(x * 2.2 - t * 6 + F.g.position.x) * 0.18 * x / 2.6; }
+    F.f.geometry.attributes.position.needsUpdate = true; }
+  // ships
+  brig.visible = !!o.brig; brig.position.x = -31 + (o.brig_dx || 0); brig.rotation.z = Math.sin(t * 0.9) * 0.025; brig.position.y = -0.5 + Math.sin(t * 1.1) * 0.12;
+  hms.visible = !!o.hms; sicShip.visible = !!o.sicship; frShip.visible = !!o.frship;
+  for (const s of [hms, sicShip, frShip]) { s.rotation.z = Math.sin(t * 0.8 + s.position.x) * 0.02; }
+  row.visible = !!o.row; const rp = o.row_p ?? 1; row.position.set(10 - 6 * rp, Math.sin(t * 1.6) * 0.1 - 0.1, 46 - 10 * rp);
+  tboats.forEach((b, i) => { b.visible = !!o.tour; b.position.y = Math.sin(t * 1.4 + i) * 0.1 - 0.1; }); tour.visible = !!o.tour;
+  // underwater
+  plaque.visible = !o.broken && !!o.plaque; shards.visible = !!o.broken;
+  bubbles.forEach(([s, x, z, ph], i) => { const p = (t * 0.25 + ph) % 1; s.position.set(1000 + x + Math.sin(t * 3 + i) * 0.2, 6 + p * 8, z); });
+  rays.forEach((s, i) => s.material.opacity = 0.08 + 0.05 * Math.sin(t * 0.8 + i));
+});
+</script></body></html>
