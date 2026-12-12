@@ -285,6 +285,7 @@ class Director:
             if a.get('extra'): d['extra'] = a['extra']
             if a.get('bob') is False: d['bob'] = False
             pr = a.get('prop')
+            if isinstance(pr, (list, tuple)): pr = pr[min(len(pr) - 1, int(u * len(pr)))]
             if pr:
                 def hold(c, hands, s_, pr=pr):
                     if pose in ('hold', 'pray', None, 'shrug', 'up', 'cheer'): hx, hy = (hands[0][0] + hands[1][0]) / 2, min(hands[0][1], hands[1][1]) - 10 * s_
