@@ -234,8 +234,11 @@ class Director:
                 names = []
                 for j in range(m): names.append(cams[ci % len(cams)]); ci += 1
             m = len(names)
+            # a shot may be weighted: ('cam_name', weight) gives it that share of the line instead of an equal split
+            wts = [n[1] if (isinstance(n, tuple) and len(n) == 2 and isinstance(n[0], str)) else 1.0 for n in names]; acc = 0.0
             for j, nm in enumerate(names):
-                a0, a1 = t0 + D * j / m, t0 + D * (j + 1) / m
+                if isinstance(nm, tuple) and len(nm) == 2 and isinstance(nm[0], str): nm = nm[0]
+                a0 = t0 + D * acc / sum(wts); acc += wts[j]; a1 = t0 + D * acc / sum(wts)
                 cam = self.cams[nm] if isinstance(nm, str) else nm
                 mv = b.get('move') or MOVES[k % len(MOVES)]; k += 1
                 c0, c1 = moved(cam, mv, b.get('amt', 1.0))

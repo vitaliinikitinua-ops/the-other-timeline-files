@@ -59,10 +59,11 @@ B[7] = dict(shots=['kv_close', 'sv_shipsic', 'sv_sic'], opts=dict(row=False, sic
             over=[('stamp', 'FERDINANDEA', LX, LY, {'at': at('names', 1, 7), 'color': '#2a4aa0', 'w': 700})])
 B[8] = dict(loc='sea', cams=['sv_fr'], opts=dict(frship=True, flags='sic fr'), cast=[PRE(('determined', 'happy'), pose=('holdR', 'point'), prop=('rock', None))],
             over=[('label', 'FRENCH SCIENTIST', LX, LY - 40, {'at': at('French', 1, 8), 'dur': 2.0}), ('stamp', 'JULIA', LX, LY + 40, {'at': at('Julia', 1, 8), 'color': '#1f3f9a'})])
-B[9] = dict(shots=['sv_uk', 'sv_sic', 'sv_fr'], opts=dict(flags='uk sic fr', hms=True), cast=TRIO(('angry', 'angry', 'smug'), pose='point'),
-            over=[('bubble', 'WE WERE HERE FIRST!', LX, LY, {'at': at('We', 1, 9), 'dur': at('our', 1, 9) - at('We', 1, 9) - 0.6}),
-                  ('bubble', "IT'S IN OUR SEA!", LX, LY, {'at': at('our', 1, 9) - 0.4, 'dur': at('gave', 1, 9) - at('our', 1, 9) - 0.3}),
-                  ('bubble', 'PRETTIEST NAME!', LX, LY, {'at': at('prettiest', 1, 9) - 0.6})])
+_d9 = T[10] - T[9]; _c1, _c2 = 0.25 * _d9, 0.54 * _d9   # cut points of the three quote shots (weights below)
+B[9] = dict(shots=[('sv_uk', 0.25), ('sv_sic', 0.29), ('sv_fr', 0.46)], opts=dict(flags='uk sic fr', hms=True), cast=TRIO(('angry', 'angry', 'smug'), pose='point'),
+    over=[('bubble', 'WE WERE HERE FIRST!', LX, LY, {'at': at('We', 1, 9), 'dur': _c1 - at('We', 1, 9) - 0.05}),
+          ('bubble', "IT'S IN OUR SEA!", LX, LY, {'at': _c1 + 0.05, 'dur': _c2 - _c1 - 0.1}),
+          ('bubble', 'PRETTIEST NAME!', LX, LY, {'at': _c2 + 0.05})])
 B[10] = dict(cams=['sv_trio'], move='push', cast=[C('senhouse', -1.9, BY, 32.8, 'puzzled', pose='shrug', look=0.3), C('sicoff', 0, BY, 33.2, 'puzzled', pose='shrug'), C('prevost', 1.9, BY, 32.8, 'puzzled', pose='shrug', look=-0.3)], over=[('q', LX + 220, LY, {'at': 0.3})], shake=5)
 B[11] = dict(cams=['sv_crater'], opts=dict(smoke=0, glow=0), cast=[], over=[('label', 'LOOSE ASH', LX, LY, {'at': at('ash', 1, 11)}), ('stamp', 'SANDCASTLE', LX, LY + 90, {'at': at('sandcastle', 1, 11), 'color': '#c89a3a'})])
 B[12] = dict(cams=['sv_beachw'], opts=dict(sink=ramp(0, 2.5), waves=1.8, hms=False, sicship=False, frship=False))
