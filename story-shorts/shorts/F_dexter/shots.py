@@ -75,8 +75,8 @@ CAMS = {
     # tannery
     't_med': ((TX + 2.6, 1.7, 5.2), (TX, 1.2, -0.4), 38), 't_wide': ((TX + 6, 3.2, 5.4), (TX - 1, 1.3, -2), 44), 't_close': ((TX + 1.0, 1.6, 3.0), (TX, 1.4, 0), 34),
     # parlor
-    'p_wide': ((PX + 6.5, 3.6, 6.3), (PX - 1, 1.6, -2), 46), 'p_table': ((PX + 2.6, 1.9, 4.6), (PX, 1.3, 0), 36), 'p_gal': ((PX + 2.8, 1.7, 2.4), (PX + 1.5, 4.0, -5), 42),
-    'p_galc': ((PX + 3.6, 4.6, -1.4), (PX + 1.6, 4.4, -5), 36), 'p_crowd': ((PX - 5.5, 1.9, 5.8), (PX + 1, 1.2, 0), 42), 'p_food': ((PX - 2.0, 1.9, -2.4), (PX - 5.2, 1.1, 3.4), 40),
+    'p_wide': ((PX + 6.5, 3.6, 6.3), (PX - 1, 1.6, -2), 46), 'p_table': ((PX + 2.6, 1.9, 4.6), (PX, 1.3, 0), 36), 'p_gal': ((PX + 2.7, 1.8, 0.9), (PX + 1.5, 3.9, -5), 44),
+    'p_galc': ((PX + 6.6, 4.45, -4.5), (PX + 1.6, 4.15, -5.3), 38), 'p_crowd': ((PX - 5.5, 1.9, 5.8), (PX + 1, 1.2, 0), 42), 'p_food': ((PX - 2.0, 1.9, -2.4), (PX - 5.2, 1.1, 3.4), 40),
     'p_wife': ((PX - 1.0, 1.6, 3.2), (PX - 1.6, 1.35, 1.2), 32), 'p_desk': ((PX + 1.8, 1.7, 3.8), (PX, 1.2, 1.0), 34),
     # tavern
     'v_wide': ((VX + 6.2, 3.2, 6.3), (VX - 1, 1.3, -1), 44), 'v_table': ((VX - 2.6, 1.8, 5.8), (VX - 4, 1.1, 1.2), 36), 'v_dex': ((VX + 2.4, 1.7, 6.0), (VX + 4, 1.15, 1.2), 36),
@@ -253,7 +253,7 @@ B[41] = dict(cams=['v_close2', 'v_dex'], cast=merchants_table(('angry', 'sly'), 
 B[42] = dict(loc='newcastle', cams=['n_wide', 'n_chimney', 'n_coal'], cut='dissolve', cast=[C('miner1', 2.4, 0, NZ + 1.2, 'calm'), C('miner2', 4.6, 0, NZ + 0.4, 'calm', look=-0.3)],
              over=[('label', 'NEWCASTLE, ENGLAND', 960, 210, {'at': 0.3}), ('stamp', 'COAL CAPITAL', 1450, 330, {'color': '#3a3a40', 'at': 2.0})])
 B[43] = dict(loc='harbor', cams=['h_dex', 'h_low'], cut='cut', cast=[C('dexter', 0, 0.2, -2, ('smug', 'grin'), pose='hold', prop='coal')], over=[map_panel(1400, 300, 'east')])
-B[44] = dict(loc='newcastle', cams=['n_miners', 'n_coal'], opts={'no_coal': True}, cast=[C('miner1', 2.4, 0, NZ + 1.2, ('angry', 'sad'), pose='fist'), C('miner2', 4.6, 0, NZ + 0.4, 'angry', pose='hips', look=-0.3), C('miner3', 3.4, 0, NZ + 2.4, 'sad', pose='shrug')],
+B[44] = dict(loc='newcastle', cams=['n_miners', 'n_wide'], opts={'no_coal': True}, cast=[C('miner1', 2.4, 0, NZ + 1.2, ('angry', 'sad'), pose='fist'), C('miner2', 4.6, 0, NZ + 0.4, 'angry', pose='hips', look=-0.3), C('miner3', 3.4, 0, NZ + 2.4, 'sad', pose='shrug')],
              over=[('stamp', 'STRIKE!', 1460, 260, {'at': at('strike', 1, 44)}), ('label', 'NO COAL', 520, 260, {'at': at('run', 1, 44)})])
 B[45] = dict(cams=['n_miners', 'n_wide'], opts={'no_coal': None}, cast=[C('miner1', 2.4, 0, NZ + 1.2, 'happy', pose='holdR', prop='coal', hop=7), C('miner2', 4.6, 0, NZ + 0.4, 'grin', pose='cheer'), C('miner3', 3.4, 0, NZ + 2.4, 'happy', pose='holdR', prop='coal')],
              over=[('stamp', 'SOLD!', 1460, 260, {'color': '#2e7d4a', 'at': 0.4})])

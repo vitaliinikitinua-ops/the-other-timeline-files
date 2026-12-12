@@ -14,4 +14,4 @@ __pycache__/
 */align.log
 */render.log
 */stills.jpg
-*/r[0-9].log
+*/r?.log
