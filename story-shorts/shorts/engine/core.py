@@ -2,14 +2,25 @@
 # A scene module (shots.py in each short's folder) defines:
 #   END, SHOTS (list of Shot), actors(t) -> list of Actor, overlays(c, t) (optional), scene_opts(t) (optional),
 #   tint(t) (optional, BGR multipliers for the character layer), EMPH (set of caption words to highlight)
-import sys, os, math, json, base64, subprocess, time, importlib
+import sys, os, re, math, json, base64, subprocess, time, importlib
 import numpy as np, cv2, cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont
 
-FPS, OW, OH = 30, 1080, 1920
+FPS, OW, OH = 30, 1080, 1920   # set_format('wide') -> 1920x1080 (long horizontal videos)
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FONT = os.environ.get('CAP_FONT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fonts', 'Montserrat.ttf'))
+FONT = os.environ.get('CAP_FONT', os.path.join(ROOT, 'fonts', 'Montserrat.ttf'))
+WIDE = False
+
+def set_format(fmt):
+    """'short' = 1080x1920 vertical, 'wide' = 1920x1080 horizontal. Read from shots.py: FORMAT = 'wide'."""
+    global OW, OH, WIDE
+    WIDE = fmt == 'wide'; OW, OH = (1920, 1080) if WIDE else (1080, 1920)
+
+def chrome_path():
+    for p in (os.environ.get('CHROME'), '/usr/bin/google-chrome', '/opt/pw-browsers/chromium'):
+        if p and os.path.exists(p): return p
+    return None
 
 def ease(x):
     x = min(1, max(0, x)); return x*x*(3-2*x)
@@ -75,8 +86,8 @@ def cap_sprite(txt, sz, color=(255, 255, 255)):
 def norm_word(w): return w.strip(',.?!:;"“”').strip()
 
 class Captions:
-    def __init__(self, words, end, emph=(), y=0.70):
-        self.W = words; self.end = end; self.emph = {e.lower() for e in emph}; self.y = y
+    def __init__(self, words, end, emph=(), y=None):
+        self.W = words; self.end = end; self.emph = {e.lower() for e in emph}; self.y = y if y is not None else (0.80 if WIDE else 0.70)
     def draw(self, img, t):
         cur = None
         for i, (w, st, en) in enumerate(self.W):
@@ -87,7 +98,7 @@ class Captions:
         if not txt: return
         em = txt.lower().strip("'") in self.emph
         k = min(1, (t-cur[1])/0.09)
-        base = 100 if em else 90
+        base = (100 if em else 90) if not WIDE else (84 if em else 74)
         sz = int(base*(0.80+0.20*(1-(1-k)**3) + (0.06*math.sin(k*math.pi) if em else 0)))//2*2
         if len(txt) > 9: sz = int(sz*9.5/len(txt))//2*2
         rgb, a = cap_sprite(txt, sz, (255, 214, 64) if em else (255, 255, 255))
@@ -108,6 +119,8 @@ def vignette():
 class Engine:
     def __init__(self, mod_dir):
         sys.path.insert(0, mod_dir); sys.path.insert(0, HERE)
+        src = open(os.path.join(mod_dir, 'shots.py')).read()
+        set_format('wide' if re.search(r"^FORMAT\s*=\s*['\"]wide", src, re.M) else 'short')
         self.dir = mod_dir; self.S = importlib.import_module('shots')
         S = self.S
         self.words = json.load(open(os.path.join(mod_dir, 'words.json')))
@@ -202,10 +215,10 @@ def run(mod_dir, times, port, outname=None):
     time.sleep(0.7); frames = []
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+            b = p.chromium.launch(executable_path=chrome_path(), args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
             pg = b.new_page(viewport={'width': OW, 'height': OH})
             logs = []; pg.on('pageerror', lambda e: logs.append(str(e))); pg.on('console', lambda m: logs.append(m.text) if m.type == 'error' else None)
-            pg.goto(f'http://localhost:{port}/{E.page}')
+            pg.goto(f'http://localhost:{port}/{E.page}?w={OW}&h={OH}')
             try: pg.wait_for_function('window.ready === true', timeout=90000)
             except Exception: print('\n'.join(logs)); raise
             o0, _ = E.opts(times[0], E.shot_at(times[0]))
@@ -227,14 +240,16 @@ def run(mod_dir, times, port, outname=None):
     return frames
 
 if __name__ == '__main__':
+    sys.modules['core'] = sys.modules['__main__']   # shots.py 'from core import ...' shares OW/OH/WIDE
     mode, mod_dir = sys.argv[1], os.path.abspath(sys.argv[2])
     if mode == 'stills':
         ts = [float(x) for x in sys.argv[3:]]
-        fr = [cv2.resize(f, (360, 640)) for f in run(mod_dir, ts, 8790)]
-        rows = [np.hstack(fr[i:i+6] + [np.zeros_like(fr[0])]*(6-len(fr[i:i+6]))) for i in range(0, len(fr), 6)]
+        fr = run(mod_dir, ts, 8790); n = 4 if WIDE else 6
+        fr = [cv2.resize(f, (480, 270) if WIDE else (360, 640)) for f in fr]
+        rows = [np.hstack(fr[i:i+n] + [np.zeros_like(fr[0])]*(n-len(fr[i:i+n]))) for i in range(0, len(fr), n)]
         cv2.imwrite(os.path.join(mod_dir, 'stills.jpg'), np.vstack(rows))
     elif mode == 'big':
-        f = run(mod_dir, [float(sys.argv[3])], 8791)[0]; cv2.imwrite(os.path.join(mod_dir, 'big.jpg'), cv2.resize(f, (540, 960)))
+        f = run(mod_dir, [float(sys.argv[3])], 8791)[0]; cv2.imwrite(os.path.join(mod_dir, 'big.jpg'), cv2.resize(f, (960, 540) if WIDE else (540, 960)))
     elif mode == 'part':
         f0, f1, port, out = int(sys.argv[3]), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6]
         run(mod_dir, [i/FPS for i in range(f0, f1)], port, out); print('done', out)

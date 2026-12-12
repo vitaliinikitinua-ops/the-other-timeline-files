@@ -9,20 +9,17 @@ Three.js 3D sets + 2D meme-face characters + word captions, rendered in headless
 | `C_eiffel` | The Man Who Sold the Eiffel Tower (Twice) | 70.2 s |
 
 ## Setup
-```
-npm install                        # three 0.170
-mkdir fonts && cp <Montserrat[wght].ttf> fonts/Montserrat.ttf
-(cd engine && python3 tex_day.py && python3 tex_night.py)   # textures -> engine/tx
-pip install kokoro-onnx faster-whisper playwright opencv-python pycairo numpy soundfile pyloudnorm
-```
-Kokoro model files go in `kmodel/` (or set `KOKORO_DIR`).
+`./setup.sh` (pip packages, three 0.170, Montserrat font, Kokoro model, procedural textures). Needs ffmpeg + Chrome/Chromium.
+
+Formats: vertical Short 1080x1920 (default) or horizontal 1920x1080: put `FORMAT = 'wide'` in `X/shots.py`.
+Full workflow for Claude: `.claude/skills/cartoon-studio/SKILL.md` (say "створи мультик шорц" or "створи мультик на 5 хв").
 
 ## Make a Short (run from this folder)
 ```
 python3 engine/tts.py X                        # vo.wav + segs.json (am_michael, 1.25x)
 python3 engine/align.py X/vo.wav X              # words.json (word timings)
 python3 engine/core.py stills X 1.0 10.0 30.0  # contact sheet X/stills.jpg
-engine/render.sh X END                         # 3 parallel parts -> X/video.mp4
+engine/render.sh X END [PARTS]                 # parallel parts (default 3) -> X/video.mp4
 python3 X/audio.py                             # music + SFX + ducking -> X/master.wav (-14 LUFS)
 ffmpeg -i X/video.mp4 -i X/master.wav -c:v copy -c:a aac -b:a 192k -shortest X/final.mp4
 ```

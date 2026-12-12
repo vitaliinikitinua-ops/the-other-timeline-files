@@ -1,12 +1,12 @@
 # usage: python3 tts.py DIR [voice] [speed] -> DIR/vo.wav, DIR/segs.json
 import soundfile as sf, numpy as np, sys, json, re, os
 from kokoro_onnx import Kokoro
-MD = os.environ.get('KOKORO_DIR', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'kmodel'))
+MD = os.environ.get('KOKORO_DIR', '/tmp/claude-0/s/050211048323/scratchpad/kmodel')
 K = Kokoro(f"{MD}/kokoro-v1.0.int8.onnx", f"{MD}/voices-v1.0.bin")
 D = sys.argv[1]; voice = sys.argv[2] if len(sys.argv) > 2 else "am_michael"; speed = float(sys.argv[3]) if len(sys.argv) > 3 else 1.25
 SAY = {"Es ist Sonntag": "Ess isst Zonn-tahk", "Frau ": "Frow ", "André Poisson": "Ahndray Pwassohn", "Poisson": "Pwassohn",
        "1991": "nineteen ninety-one", "1992": "nineteen ninety-two", "1925": "nineteen twenty-five", "2004": "two thousand four",
-       "Lustig": "Loostig"}
+       "Lustig": "Loostig", "Liudprand": "Lee-ood-prand", "949": "nine forty-nine", "950": "nine fifty", "Odo": "Oh-doh"}
 lines = [l.strip() for l in open(f'{D}/script.txt') if l.strip()]
 out, segs, t, sr = [], [], 0.0, 24000
 for i, l in enumerate(lines):

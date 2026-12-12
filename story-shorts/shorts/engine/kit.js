@@ -5,7 +5,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 export { THREE };
-export const W = 1080, H = 1920;
+const _q = new URLSearchParams(location.search);
+export const W = +(_q.get('w') || 1080), H = +(_q.get('h') || 1920);   // core.py passes ?w=&h= (short 1080x1920, wide 1920x1080)
 export const TX = '../engine/tx/';
 
 export function setup(o = {}) {
