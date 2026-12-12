@@ -37,6 +37,23 @@ OUT = {
     'commuter': dict(body='#6f7480', shirt='suit', tie='#d33a35', hair=('short', '#2b2420')),
     'commuter2': dict(body='#8a6f4a', shirt='tee', hair=('bun', '#2b2420'), lashes=True),
     'official': dict(body='#3a4250', shirt='suit', tie='#2b5aa8', hair=('short', '#2b2420'), glasses=True),
+    'emperor': dict(body='#5b2a86', shirt='imperial', hat='crown', beard='#5a3a22', long='#5b2a86'),
+    'emperor2': dict(body='#b8282e', shirt='imperial', hat='crown', beard='#5a3a22', long='#e8b83a', crown_col='#f4d36a'),
+    'liudprand': dict(body='#2c3e63', shirt='tunic', hat='skullcap', cap_col='#1c1c22', long='#2c3e63', trim='#d8c8a0', belt='#7a5a3a', stubble=True),
+    'eunuch1': dict(body='#f2efe6', shirt='tunic', hair=('short', '#2b2420'), long='#f2efe6', trim='#c9a050'),
+    'eunuch2': dict(body='#f2efe6', shirt='tunic', hat='skullcap', cap_col='#c9a050', long='#f2efe6', trim='#c9a050'),
+    'envoy1': dict(body='#2f7f5f', shirt='tunic', hat='turban', beard='#2b2420', long='#2f7f5f'),
+    'envoy2': dict(body='#8a4a2a', shirt='tunic', hat='fez', mustache='#2b2420', long='#8a4a2a'),
+    'envoy3': dict(body='#3a5a8a', shirt='tunic', hair=('messy', '#d9b35c'), beard='#d9b35c', long='#3a5a8a'),
+    'oldenvoy1': dict(body='#6a4a6a', shirt='tunic', hair=('short', '#d8d4cc'), beard='#e8e4dc', long='#6a4a6a'),
+    'oldenvoy2': dict(body='#4a5a3a', shirt='tunic', hat='skullcap', cap_col='#7a2a2a', beard='#c8c4bc', long='#4a5a3a'),
+    'worker': dict(body='#8a6a4a', shirt='tunic', hair=('messy', '#3a2a1a'), stubble=True, trim='#6a4a2a', belt='#4a3020'),
+    'odo': dict(body='#7a5236', shirt='habit', hair=('tonsure', '#5b3a22'), long='#7a5236'),
+    'abbot': dict(body='#3a2a22', shirt='habit', hair=('tonsure', '#c9c2b8'), beard='#d8d2c8', long='#3a2a22'),
+    'abbot_night': dict(body='#f4f1e6', shirt='nightshirt', hat='nightcap', beard='#d8d2c8', long='#f4f1e6'),
+    'monk1': dict(body='#6a4a32', shirt='habit', hair=('tonsure', '#2b2420'), long='#6a4a32'),
+    'monk2': dict(body='#5a4030', shirt='habit', hair=('tonsure', '#8a6a4a'), beard='#8a6a4a', long='#5a4030'),
+    'monk3': dict(body='#7a5a3e', shirt='habit', hair=('tonsure', '#c9c2b8'), long='#7a5a3e'),
     'lustig': dict(body='#26262e', shirt='suit', tie='#b8282e', hat='top', mustache_thin='#1c1c22', monocle=False),
     'poisson': dict(body='#7a5a3a', shirt='suit', tie='#2f5f3a', hat='bowler', mustache='#5a3a22', cheeks=True),
     'dealer1': dict(body='#4a4a52', shirt='suit', tie='#7a2a6a', hat='bowler', mustache='#2b2420', glasses=True),
@@ -171,6 +188,21 @@ def torso(c, s, o, t):
         c.move_to(0, -100*s); c.line_to(0, 10*s); col(c, INK+(0.5,)); c.set_line_width(3.5*s); c.stroke()
         rrect(c, 16*s, -90*s, 30*s, 26*s, 4*s); col(c, INK+(0.5,)); c.set_line_width(3*s); c.stroke()
         rrect(c, -46*s, -88*s, 26*s, 10*s, 3*s); col(c, hexc('#3aa05a')); c.fill()
+    elif kind == 'imperial':  # loros: jewelled gold band crossing the chest
+        c.move_to(-62*s, -150*s); c.line_to(-30*s, -150*s); c.line_to(62*s, -40*s); c.line_to(62*s, -5*s); c.close_path(); col(c, hexc('#e8b83a')); c.fill()
+        for k in range(5): c.arc((-38+k*22)*s, (-138+k*25)*s, 5*s, 0, 2*math.pi); col(c, hexc(['#c0392b', '#2e86de', '#27ae60', '#c0392b', '#2e86de'][k])); c.fill()
+        c.arc(0, -150*s, 30*s, 0, math.pi); col(c, hexc('#e8b83a')); c.fill()
+    elif kind == 'tunic':
+        c.rectangle(-62*s, -58*s, 124*s, 12*s); col(c, hexc(o.get('belt', '#c9a050'))); c.fill()
+        c.arc(0, -150*s, 24*s, 0, math.pi); col(c, hexc(o.get('trim', '#c9a050'))); c.fill()
+        c.rectangle(-62*s, -150*s, 124*s, 8*s); col(c, hexc(o.get('trim', '#c9a050'))); c.fill()
+    elif kind == 'habit':  # monk habit with rope belt and hood behind the neck
+        c.move_to(-34*s, -150*s); c.curve_to(-30*s, -118*s, 30*s, -118*s, 34*s, -150*s); col(c, INK+(0.35,)); c.set_line_width(5*s); c.stroke()
+        c.move_to(-62*s, -55*s); c.curve_to(-20*s, -48*s, 20*s, -48*s, 62*s, -55*s); col(c, hexc('#d8c8a0')); c.set_line_width(7*s); c.stroke()
+        c.move_to(8*s, -50*s); c.line_to(14*s, 5*s); c.stroke()
+    elif kind == 'nightshirt':
+        c.move_to(-14*s, -150*s); c.line_to(0, -118*s); c.line_to(14*s, -150*s); col(c, INK+(0.5,)); c.set_line_width(4*s); c.stroke()
+        for by in (-108, -84): c.arc(0, by*s, 4.5*s, 0, 2*math.pi); col(c, INK+(0.6,)); c.fill()
     if o.get('buttons') and kind not in ('jacket',):
         for by in (-118, -82, -46): c.arc(10*s, by*s, 6.5*s, 0, 2*math.pi); col(c, hexc(o['buttons'])); c.fill()
     if o.get('badge'):
@@ -193,6 +225,9 @@ def hair(c, hx, hy, r, s, o):
             c.line_to(hx+math.cos(a)*rr, hy+math.sin(a)*rr*1.05)
         c.line_to(hx+r*0.98, hy-r*0.1); c.curve_to(hx+r*0.5, hy-r*0.55, hx-r*0.5, hy-r*0.55, hx-r*0.98, hy-r*0.1); c.close_path()
         fill_stroke(c, hexc(colr), 6*s)
+    elif style == 'tonsure':  # monk ring of hair, bald top
+        c.arc(hx, hy, r*1.0, math.pi*1.0, math.pi*1.25); c.arc_negative(hx, hy, r*0.78, math.pi*1.25, math.pi*1.0); c.close_path(); col(c, hexc(colr)); c.fill()
+        c.arc(hx, hy, r*1.0, math.pi*1.75, math.pi*2.0); c.arc_negative(hx, hy, r*0.78, math.pi*2.0, math.pi*1.75); c.close_path(); col(c, hexc(colr)); c.fill()
     elif style == 'bun':
         c.arc(hx, hy-r*1.05, r*0.38, 0, 2*math.pi); fill_stroke(c, hexc(colr), 6*s)
         c.arc(hx, hy, r*1.0, math.pi*1.05, math.pi*1.95); c.close_path(); col(c, hexc(colr)); c.fill()
@@ -239,6 +274,29 @@ def hat(c, hx, hy, r, s, o, t=0):
     elif h == 'bucket':
         c.move_to(hx-r*0.7, hy-r*1.1); c.line_to(hx+r*0.7, hy-r*1.1); c.line_to(hx+r*1.05, hy-r*0.55); c.line_to(hx-r*1.05, hy-r*0.55); c.close_path()
         fill_stroke(c, hexc('#e8e2c8'), 6*s)
+    elif h == 'crown':  # Byzantine stemma: gold band, jewels, cross, hanging pendants
+        gold = hexc(o.get('crown_col', '#e8b83a'))
+        rrect(c, hx-r*0.78, hy-r*1.28, r*1.56, r*0.52, r*0.1); fill_stroke(c, gold, 6*s)
+        c.arc(hx, hy-r*1.28, r*0.78, math.pi, 2*math.pi); c.close_path(); fill_stroke(c, gold, 6*s)
+        for k, dx in enumerate((-0.5, -0.17, 0.17, 0.5)):
+            c.arc(hx+dx*r, hy-r*1.02, r*0.09, 0, 2*math.pi); fill_stroke(c, hexc(['#c0392b', '#2e86de', '#27ae60', '#c0392b'][k]), 3*s)
+        c.move_to(hx, hy-r*2.2); c.line_to(hx, hy-r*1.95); col(c, INK+(1,)); c.set_line_width(5*s); c.stroke()
+        rrect(c, hx-r*0.06, hy-r*2.25, r*0.12, r*0.32, r*0.03); fill_stroke(c, gold, 4*s)
+        rrect(c, hx-r*0.16, hy-r*2.15, r*0.32, r*0.1, r*0.03); fill_stroke(c, gold, 4*s)
+        for dx in (-0.82, 0.82):
+            c.move_to(hx+dx*r, hy-r*0.8); c.line_to(hx+dx*r*1.02, hy-r*0.1); col(c, INK+(1,)); c.set_line_width(3*s); c.stroke()
+            for k in range(3): c.arc(hx+dx*r*1.02, hy-r*0.6+k*r*0.22, r*0.06, 0, 2*math.pi); fill_stroke(c, hexc('#fbf3e0'), 2.5*s)
+    elif h == 'skullcap':
+        c.arc(hx, hy, r*1.0, math.pi*1.2, math.pi*1.8); c.close_path(); fill_stroke(c, hexc(o.get('cap_col', '#2a2a2a')), 6*s)
+    elif h == 'nightcap':
+        c.move_to(hx-r*0.95, hy-r*0.5); c.curve_to(hx-r*0.7, hy-r*1.5, hx+r*0.6, hy-r*1.4, hx+r*1.5, hy-r*0.6)
+        c.line_to(hx+r*0.95, hy-r*0.5); c.close_path(); fill_stroke(c, hexc('#f4f1e6'), 6*s)
+        c.arc(hx+r*1.55, hy-r*0.5, r*0.18, 0, 2*math.pi); fill_stroke(c, hexc('#f4f1e6'), 4*s)
+    elif h == 'turban':
+        c.save(); c.translate(hx, hy-r*0.85); c.scale(1, 0.62); c.arc(0, 0, r*0.95, 0, 2*math.pi); c.restore(); fill_stroke(c, hexc(o.get('cap_col', '#f0ead8')), 6*s)
+        c.move_to(hx-r*0.7, hy-r*1.1); c.curve_to(hx-r*0.2, hy-r*0.6, hx+r*0.3, hy-r*1.2, hx+r*0.8, hy-r*0.8); col(c, INK+(0.4,)); c.set_line_width(4*s); c.stroke()
+    elif h == 'fez':
+        c.move_to(hx-r*0.55, hy-r*0.82); c.line_to(hx-r*0.42, hy-r*1.55); c.line_to(hx+r*0.42, hy-r*1.55); c.line_to(hx+r*0.55, hy-r*0.82); c.close_path(); fill_stroke(c, hexc('#b8282e'), 6*s)
     elif h == 'rollers':
         for k, (dx, dy) in enumerate([(-0.62, -0.62), (-0.22, -0.92), (0.22, -0.92), (0.62, -0.62)]):
             rrect(c, hx+dx*r-r*0.2, hy+dy*r-r*0.14, r*0.4, r*0.28, r*0.1); fill_stroke(c, hexc(['#ff8fb8', '#7fd0ff', '#ffe07a', '#9fe08a'][k]), 4*s)
@@ -265,6 +323,11 @@ def fig(c, x, y, s, outfit, fc, t, hands=None, feet=None, hip=None, lean=0.0, wa
             kx, ky = (hip[0]+k*22*s+fx)/2 + 12*s, (hip[1]+fy)/2
             c.move_to(hip[0]+k*22*s, hip[1]); c.curve_to(kx, ky, kx, ky, fx, fy); c.stroke()
             c.move_to(fx-12*s, fy); c.line_to(fx+24*s, fy); c.set_line_width(16*s); c.stroke(); c.set_line_width(13*s)
+    if o.get('long') and legs:
+        fy = max(f[1] for f in feet) if feet else y
+        c.move_to(hip[0]-56*s, hip[1]-10*s); c.line_to(hip[0]+56*s, hip[1]-10*s)
+        c.line_to(max(hip[0]+70*s, max(f[0] for f in feet)+20*s), fy-14*s); c.line_to(min(hip[0]-70*s, min(f[0] for f in feet)-20*s), fy-14*s); c.close_path()
+        fill_stroke(c, hexc(o['long'] if isinstance(o['long'], str) else o.get('body', '#6f7480')), 7*s)
     c.save(); c.translate(*hip); c.rotate(lean*0.35); torso(c, s, o, t); c.restore()
     if hands is None:
         sw = math.sin(walk*math.pi*2)*40*s if walk else 0

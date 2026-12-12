@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Constantinople 949: city + palace gate (x=0), the Magnaura throne hall with the rising throne, golden lions,
+// golden tree with birds and a basement screw press (x=600), a night tavern (x=700).
+import { THREE, setup, install } from '../engine/kit.js';
+const K = setup({ exposure: 0.92, fog: [0xf0c9a0, 0.0016], bloom: [0.28, 0.45, 0.88] });
+const { scene, tex, canvasTex, M, Mb, add, box, plane, cyl, sph, sprite, sky, clouds, trees, gable } = K;
+const sunDir = sky('sunset', [0.5, 0.18, -0.85]);
+clouds(14, 5, 0xffd8b8, 0.8, [120, 300], 1100, [-3.1, 0.2]);
+const hemi = new THREE.HemisphereLight(0xffe0c0, 0x7a6a58, 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffcf98, 2.6); sun.position.set(160, 110, -260); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -160, right: 160, top: 160, bottom: -80, near: 10, far: 700 });
+sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.05; scene.add(sun); scene.add(sun.target);
+sprite(null, sunDir.x * 1000, sunDir.y * 1000, sunDir.z * 1000, 240, 0xffc880, 1.0, false);
+let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+// ---------- city ----------
+plane(3000, 3000, M(0xffffff, { map: tex('grass.png', 300, 300), color: 0xcfc08a }), 0, -0.05, 0, 0, -Math.PI / 2);
+const sea = plane(3000, 1400, M(0x2f6f8f, { roughness: 0.12, metalness: 0.2 }), 0, -0.6, -900, 0, -Math.PI / 2);
+plane(14, 400, M(0xffffff, { map: tex('cobble.png', 4, 100) }), 0, 0.02, 190, 0, -Math.PI / 2);
+plane(120, 40, M(0xffffff, { map: tex('cobble.png', 30, 10) }), 0, 0.025, 8, 0, -Math.PI / 2);
+const stone = M(0xe8d8b8), stone2 = M(0xd8c4a0), tile = M(0xb8583a, { roughness: 0.9 }), dome = M(0x9aa8a0, { roughness: 0.6 }), domeGold = M(0xd8a840, { roughness: 0.4, metalness: 0.2 });
+function house(x, z, w, d, h, ry = 0) {
+  const c = [0xe8d8b8, 0xf0e0c4, 0xd8c09a, 0xe8c8a8, 0xf4ead4][Math.floor(r() * 5)];
+  const b = box(w, h, d, M(c), x, h / 2, z); b.rotation.y = ry;
+  const g = gable(w + 0.4, 1.6, d + 0.4, tile, x, h, z, ry);
+  for (let k = 0; k < Math.floor(w / 2.4); k++) { const wx = -w / 2 + 1.2 + k * 2.4; const p = plane(0.8, 1.2, Mb(0x3a2a22), 0, 0, 0); p.position.set(x + Math.cos(ry) * wx + Math.sin(ry) * (d / 2 + 0.02), h * 0.62, z - Math.sin(ry) * wx + Math.cos(ry) * (d / 2 + 0.02)); p.rotation.y = ry; }
+}
+// palace front wall with the bronze gate (Chalke) at z=-10
+box(90, 13, 3, stone, 0, 6.5, -11.5); box(92, 1, 3.6, stone2, 0, 13.2, -11.5);
+for (let x = -44; x <= 44; x += 4) box(1.6, 1.4, 3.2, stone2, x, 14.3, -11.5);
+box(7, 9, 3.2, M(0x3a2a20), 0, 4.5, -10.0);                         // dark gate opening
+add(new THREE.CylinderGeometry(3.5, 3.5, 3.2, 24, 1, false, 0, Math.PI), M(0x3a2a20), 0, 9, -10.0, false).rotation.set(Math.PI / 2, 0, Math.PI / 2);
+for (const x of [-2.9, 2.9]) box(1.1, 8.6, 0.3, M(0xb08040, { roughness: 0.4, metalness: 0.3 }), x, 4.3, -8.3);  // bronze doors open
+for (const x of [-6, 6]) { cyl(0.6, 0.7, 10, M(0xf2ecdc), x, 5, -9.3, 16); box(1.8, 0.5, 1.8, stone2, x, 10.2, -9.3); }
+box(16, 1.2, 2.4, stone2, 0, 11.2, -9.6);
+const banner = canvasTex(64, 256, (g, w, h) => { g.fillStyle = '#6a2a8a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8b83a'; g.fillRect(0, 0, w, 14); g.beginPath(); g.arc(w / 2, 90, 18, 0, 7); g.fill(); g.fillRect(w / 2 - 4, 120, 8, 80); });
+for (const x of [-12, 12]) plane(2.2, 7, M(0xffffff, { map: banner, side: THREE.DoubleSide }), x, 8, -9.9);
+// palace domes behind the wall + the great church
+function domed(x, z, R, h, mat) { const c = cyl(R, R, h, stone, x, h / 2, z, 24); const d = add(new THREE.SphereGeometry(R * 0.92, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat, x, h, z); return d; }
+domed(-14, -32, 7, 18, domeGold); domed(16, -36, 6, 15, dome); domed(0, -46, 9, 22, domeGold);
+box(60, 16, 30, stone, 0, 8, -36);
+domed(-90, -120, 22, 34, dome); box(70, 30, 70, stone2, -90, 15, -120);       // great church
+for (const [dx, dz] of [[-30, 0], [30, 0]]) domed(-90 + dx, -120 + dz, 12, 24, dome);
+for (const [x, z] of [[-128, -90], [-52, -90], [-128, -152], [-52, -152]]) { cyl(1.6, 1.8, 46, stone, x, 23, z, 12); }
+// city blocks around the road
+for (let i = 0; i < 90; i++) { const side = i % 2 ? 1 : -1; const x = side * (12 + r() * 120), z = 20 + r() * 300; if (Math.abs(x) < 14) continue;
+  house(x, z, 6 + r() * 6, 6 + r() * 5, 4 + r() * 5, (r() - 0.5) * 0.3); }
+for (let i = 0; i < 60; i++) { const x = -250 + r() * 500, z = -60 - r() * 160; if (Math.abs(x) < 50 && z > -70) continue; house(x, z, 6 + r() * 7, 6 + r() * 6, 4 + r() * 6, (r() - 0.5) * 0.4); }
+// sea walls + towers
+for (let x = -320; x <= 320; x += 40) { box(40, 9, 4, stone2, x, 4.5, -230); box(6, 14, 6, stone2, x, 7, -230); }
+// cypress + round trees
+const T = []; for (let i = 0; i < 70; i++) { const x = (r() < 0.5 ? -1 : 1) * (9 + r() * 90), z = 10 + r() * 260; T.push([x, z, 6 + r() * 5]); } trees(T, { kind: 'pine', seed: 4, color: 0x2a4a30 });
+trees([[-9, 18, 5], [9, 22, 5.5], [-30, -14, 6], [30, -14, 6]], { seed: 8, color: 0x4f7a3a });
+// ships on the sea
+for (let i = 0; i < 14; i++) { const x = -400 + r() * 800, z = -330 - r() * 500; box(10, 2, 3, M(0x6a4a2a), x, 0, z); cyl(0.2, 0.2, 10, M(0x4a3020), x, 5, z, 6); plane(6, 7, M(0xf4ecd8, { side: THREE.DoubleSide }), x + 0.3, 6, z, Math.PI / 2); }
+
+// ---------- the Magnaura hall at x=600 ----------
+const HX = 600, HW = 16, HL = 38, HH = 11, Z0 = -20;  // nave from z=-20 (apse) to z=18
+const hall = new THREE.Group(); hall.position.set(HX, 0, 0); scene.add(hall);
+const floorT = canvasTex(256, 256, (g, w, h) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? '#e8e0d2' : '#7a2a3a'; g.fillRect(i * 64, j * 64, 64, 64); }
+  g.strokeStyle = '#c9a050'; g.lineWidth = 3; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 64, 0); g.lineTo(i * 64, h); g.moveTo(0, i * 64); g.lineTo(w, i * 64); g.stroke(); } });
+floorT.wrapS = floorT.wrapT = THREE.RepeatWrapping; floorT.repeat.set(4, 9.5);
+box(HW, 0.6, HL, M(0xd8d0c4, { map: floorT, roughness: 0.4 }), 0, -0.3, -1, false, hall);
+const wallT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, w, h); g.fillStyle = '#c9b89a'; for (let y = 0; y < h; y += 32) for (let x = (y / 32) % 2 * 32; x < w; x += 64) g.fillRect(x, y, 62, 30);
+  g.fillStyle = '#e8dcc4'; for (let y = 0; y < h; y += 32) g.fillRect(0, y + 30, w, 2); });
+wallT.wrapS = wallT.wrapT = THREE.RepeatWrapping; wallT.repeat.set(6, 3);
+const goldT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c99a3a'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1600; i++) { const v = 170 + r() * 70; g.fillStyle = `rgb(${v},${v * 0.78},${v * 0.32})`; g.fillRect(Math.floor(r() * 32) * 8, Math.floor(r() * 32) * 8, 7, 7); } });
+goldT.wrapS = goldT.wrapT = THREE.RepeatWrapping; goldT.repeat.set(3, 2);
+const starT = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1f2a5a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8c060'; for (let i = 0; i < 14; i++) { const x = r() * w, y = r() * h; g.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, rr = k % 2 ? 4 : 10; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill(); } });
+starT.wrapS = starT.wrapT = THREE.RepeatWrapping; starT.repeat.set(4, 9);
+const wallM = M(0xffffff, { map: wallT });
+const leftWall = plane(HL, HH, wallM, -HW / 2, HH / 2, -1, Math.PI / 2, 0, hall);
+const rightWall = plane(HL, HH, wallM, HW / 2, HH / 2, -1, -Math.PI / 2, 0, hall);
+plane(HW, HH, M(0xffffff, { map: goldT, emissive: 0x3a2400, emissiveIntensity: 0.4, roughness: 0.4 }), 0, HH / 2, Z0, 0, 0, hall);        // gold mosaic apse wall
+plane(HW, HH, wallM, 0, HH / 2, 18, Math.PI, 0, hall);
+const ceil = plane(HW, HL, M(0xffffff, { map: starT }), 0, HH, -1, 0, Math.PI / 2, hall);
+// mosaic medallion + purple curtains on the apse wall
+plane(4.5, 4.5, Mb(0xffffff, { map: canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1f2a5a'; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.strokeStyle = '#f0d070'; g.lineWidth = 10; g.stroke();
+  g.fillStyle = '#f0d070'; g.fillRect(118, 50, 20, 156); g.fillRect(60, 110, 136, 20); }), transparent: true }), 0, 8.6, Z0 + 0.03, 0, 0, hall);
+for (const x of [-6.6, 6.6]) { box(2.2, 9.5, 0.3, M(0x5b2a86, { roughness: 0.9 }), x, 4.75, Z0 + 0.3, true, hall); box(2.4, 0.4, 0.4, M(0xd8a840), x, 9.6, Z0 + 0.3, false, hall); }
+// columns (porphyry + green marble)
+const colL = [], colR = [];
+for (let z = -15; z <= 14; z += 4.2) for (const x of [-5.6, 5.6]) {
+  const m = M((Math.round((z + 15) / 4.2) % 2) ? 0x7a2a3a : 0x3a6a5a, { roughness: 0.25 });
+  const c1 = cyl(0.42, 0.48, HH - 1.4, m, x, (HH - 1.4) / 2, z, 16, true, hall); const c2 = box(1.2, 0.6, 1.2, M(0xd8a840, { roughness: 0.4 }), x, HH - 1.1, z, false, hall); const c3 = box(1.2, 0.4, 1.2, M(0xe8dcc4), x, 0.2, z, false, hall);
+  (x > 0 ? colR : colL).push(c1, c2, c3);
+}
+// windows with light on the left wall
+for (let z = -13; z <= 13; z += 6.5) { plane(1.6, 3.2, Mb(0xffe8c0), -HW / 2 + 0.05, 7.6, z, Math.PI / 2, 0, hall); sprite(null, HX - HW / 2 + 0.6, 7.6, z, 3.2, 0xffd8a0, 0.35, false); }
+// hanging lamps
+for (const z of [-8, 0, 8]) { const y = 7.2; cyl(0.01, 0.01, HH - y, Mb(0x222222), 0, y + (HH - y) / 2, z, 4, false, hall);
+  add(new THREE.TorusGeometry(0.7, 0.05, 8, 24), M(0xd8a840, { roughness: 0.3, metalness: 0.4 }), 0, y, z, false, hall).rotation.x = Math.PI / 2;
+  for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; sph(0.06, Mb(0xfff0c0), Math.cos(a) * 0.7, y + 0.08, z + Math.sin(a) * 0.7, false, hall); }
+  sprite(null, HX, y + 0.1, z, 2.6, 0xffc070, 0.6, false);
+  const l = new THREE.PointLight(0xffd0a0, 12, 22, 1.4); l.position.set(0, y - 0.3, z); hall.add(l); }
+const keyL = new THREE.SpotLight(0xffe0b0, 80, 40, 0.5, 0.6, 1.2); keyL.position.set(0, 10.5, -4); keyL.castShadow = true; keyL.shadow.mapSize.set(2048, 2048); hall.add(keyL); keyL.target.position.set(0, 1, -14); hall.add(keyL.target);
+const fillL = new THREE.PointLight(0xffe8d0, 10, 30, 1.2); fillL.position.set(0, 4, 10); hall.add(fillL);
+// dais with three steps (top at 0.9)
+const marble = M(0xd8d0c2, { roughness: 0.45 });
+for (let i = 0; i < 3; i++) box(9 - i * 1.6, 0.3, 6.4 - i * 1.0, marble, 0, 0.15 + i * 0.3, -15.2 + i * 0.5, true, hall);
+box(9.2, 0.06, 0.2, M(0xd8a840), 0, 0.3, -12.0, false, hall);
+// the throne (group lifts with o.lift)
+const gold = M(0xdcae48, { roughness: 0.32, metalness: 0.25, emissive: 0x2a1a00, emissiveIntensity: 0.25 });
+const throne = new THREE.Group(); hall.add(throne); throne.position.set(0, 0.9, -14.2);
+box(2.0, 0.55, 1.3, gold, 0, 0.275, 0, true, throne);             // seat base (front at z=+0.65)
+box(1.7, 0.12, 1.1, M(0x5b2a86), 0, 0.6, 0, false, throne);       // purple cushion
+box(2.0, 2.6, 0.25, gold, 0, 1.9, -0.55, true, throne);           // back
+{ const sh = new THREE.Shape(); sh.absarc(0, 0, 1.0, 0, Math.PI, false); sh.lineTo(1.0, 0); const ag = new THREE.ExtrudeGeometry(sh, { depth: 0.25, bevelEnabled: false }); add(ag, gold, 0, 3.2, -0.675, true, throne); }
+box(1.5, 2.0, 0.05, M(0x5b2a86), 0, 1.75, -0.41, false, throne);
+for (const x of [-0.95, 0.95]) { box(0.2, 0.5, 1.2, gold, x, 0.85, 0.0, true, throne); sph(0.16, gold, x, 1.15, 0.55, false, throne); }
+for (let k = 0; k < 5; k++) sph(0.07, Mb([0xc0392b, 0x2e86de, 0x27ae60, 0xc0392b, 0x2e86de][k]), -0.6 + k * 0.3, 2.9, -0.4, false, throne);
+const shaft = cyl(0.35, 0.35, 1, gold, 0, 0, -14.2, 16, false, hall);  // telescoping column under the throne (scaled by lift)
+// golden lions flanking the throne
+function lion(x, z, flip) {
+  const L = new THREE.Group(); L.position.set(x, 0.9, z); hall.add(L);
+  box(0.9, 0.75, 1.7, gold, 0, 0.62, -0.1, true, L);                 // body
+  for (const [lx, lz] of [[-0.3, 0.55], [0.3, 0.55], [-0.3, -0.75], [0.3, -0.75]]) cyl(0.13, 0.15, 0.45, gold, lx, 0.22, lz, 8, false, L);
+  const mane = sph(0.62, M(0xc8923a, { roughness: 0.5, metalness: 0.2, emissive: 0x2a1600, emissiveIntensity: 0.5 }), 0, 1.25, 0.75, true, L); mane.scale.set(1, 1.05, 0.8);
+  const head = new THREE.Group(); head.position.set(0, 1.25, 0.95); L.add(head);
+  sph(0.42, gold, 0, 0, 0.05, true, head);
+  for (const ex of [-0.17, 0.17]) { sph(0.07, Mb(0x1a1a1a), ex, 0.12, 0.38, false, head); }
+  for (const ex of [-0.3, 0.3]) sph(0.12, gold, ex, 0.32, -0.05, false, head);     // ears
+  box(0.36, 0.18, 0.3, gold, 0, -0.04, 0.42, false, head);                            // snout
+  sph(0.07, Mb(0x2a1a10), 0, 0.03, 0.58, false, head);
+  const mouth = box(0.3, 0.02, 0.2, Mb(0x5a0f12), 0, -0.14, 0.42, false, head);
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.15, 0.25); head.add(jaw);
+  box(0.32, 0.1, 0.34, gold, 0, -0.05, 0.17, false, jaw);
+  const tongue = box(0.16, 0.03, 0.22, Mb(0xd04a5a), 0, 0.01, 0.16, false, jaw);
+  const tail = new THREE.Group(); tail.position.set(0, 0.7, -0.95); L.add(tail);
+  cyl(0.05, 0.06, 1.0, gold, 0, 0, -0.5, 6, false, tail).rotation.x = Math.PI / 2; sph(0.13, M(0xc8923a, { roughness: 0.5 }), 0, 0, -1.0, false, tail);
+  return { L, head, jaw, tail };
+}
+const lions = [lion(-2.4, -12.9), lion(2.4, -12.9)];
+// golden tree with birds (left of the aisle)
+const tree = new THREE.Group(); tree.position.set(-3.6, 0, -5.5); hall.add(tree);
+const bronze = M(0xb8863a, { roughness: 0.35, metalness: 0.3, emissive: 0x201000, emissiveIntensity: 0.5 });
+cyl(0.18, 0.28, 3.4, bronze, 0, 1.7, 0, 10, true, tree); cyl(0.9, 1.0, 0.3, gold, 0, 0.15, 0, 20, true, tree);
+const birds = [];
+const BR = [[-1.3, 3.2, 0.2, 0.6], [1.2, 3.6, -0.3, -0.6], [-0.7, 4.1, -0.6, 0.4], [0.8, 4.3, 0.6, -0.3], [-1.6, 3.9, 0.7, 0.9], [1.6, 3.1, 0.5, -0.9], [0.1, 4.6, 0.1, 0.0]];
+for (const [bx, by, bz, a] of BR) {
+  const br = cyl(0.05, 0.08, Math.hypot(bx, by - 2.6, bz) + 0.2, bronze, bx / 2, (by + 2.6) / 2, bz / 2, 6, false, tree);
+  br.lookAt(new THREE.Vector3(HX - 3.6 + bx, by, -5.5 + bz)); br.rotateX(Math.PI / 2);
+  for (let k = 0; k < 5; k++) { const lf = add(new THREE.IcosahedronGeometry(0.22, 0), gold, bx + (r() - 0.5) * 0.7, by + (r() - 0.3) * 0.5, bz + (r() - 0.5) * 0.7, false, tree); lf.scale.set(1, 0.4, 0.7); lf.rotation.set(r() * 3, r() * 3, r() * 3); }
+  const b = new THREE.Group(); b.position.set(bx, by + 0.2, bz); b.rotation.y = a; tree.add(b);
+  sph(0.16, gold, 0, 0, 0, false, b).scale.set(0.8, 0.8, 1.2);
+  const hd = sph(0.1, gold, 0, 0.13, 0.15, false, b);
+  const beak = add(new THREE.ConeGeometry(0.04, 0.12, 6), M(0xe87a2a), 0, 0.13, 0.28, false, b); beak.rotation.x = Math.PI / 2;
+  const tl = box(0.12, 0.03, 0.22, gold, 0, 0.04, -0.22, false, b); tl.rotation.x = -0.5;
+  birds.push({ b, hd, base: by + 0.2 });
+}
+// ---------- basement with the screw press (seen in the cutaway) ----------
+const base = new THREE.Group(); base.position.set(HX, 0, 0); scene.add(base);
+const BY = -6.5;
+box(14, 0.3, 14, M(0x6a5a48), 0, BY - 0.15, -14, false, base);
+plane(14, 6, M(0x8a7a62, { map: tex('cobble.png', 4, 2), color: 0x9a8a72 }), 0, BY + 3, -21, 0, 0, base);
+plane(14, 6, M(0x8a7a62), -7, BY + 3, -14, Math.PI / 2, 0, base);
+const sectT = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#4a3a2a'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a4a38'; for (let i = 0; i < 40; i++) g.fillRect(r() * w, r() * h, 6, 3); });
+sectT.wrapS = sectT.wrapT = THREE.RepeatWrapping; sectT.repeat.set(10, 4);
+const slab = box(16.02, 6.0, 38, M(0xffffff, { map: sectT }), 0, BY / 2 - 0.3 + 0.3, -1, false, base); // solid ground everywhere except the pit
+slab.position.y = (BY + -0.6) / 2; slab.scale.y = (-0.6 - BY) / 6.0; slab.visible = false;
+const screwT = canvasTex(64, 256, (g, w, h) => { g.fillStyle = '#8a5a2a'; g.fillRect(0, 0, w, h); g.strokeStyle = '#4a2a10'; g.lineWidth = 10; for (let y = -64; y < h + 64; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y + 32); g.stroke(); } });
+screwT.wrapS = screwT.wrapT = THREE.RepeatWrapping; screwT.repeat.set(1, 4);
+const screw = cyl(0.5, 0.5, 7.2, M(0xffffff, { map: screwT }), 0, BY + 3.6, -14.2, 16, true, base);
+box(3.2, 0.5, 1.4, M(0x5a3a1a), 0, BY + 5.4, -14.2, true, base);                  // nut beam
+for (const x of [-1.5, 1.5]) box(0.5, 6, 0.5, M(0x5a3a1a), x, BY + 3, -14.2, true, base);
+const capstan = new THREE.Group(); capstan.position.set(0, BY + 1.3, -14.2); base.add(capstan);
+for (let k = 0; k < 2; k++) { const bar = box(5.2, 0.16, 0.16, M(0x6a4a2a), 0, 0, 0, true, capstan); bar.rotation.y = k * Math.PI / 2; }
+cyl(0.55, 0.55, 0.5, M(0x5a3a1a), 0, 0, 0, 12, true, capstan);
+const torch = new THREE.PointLight(0xffa860, 14, 16, 1.3); torch.position.set(-3, BY + 4, -18); base.add(torch);
+sprite(null, HX - 3, BY + 4, -18, 1.6, 0xffa860, 0.8, false);
+const torch2 = new THREE.PointLight(0xffa860, 8, 16, 1.3); torch2.position.set(4, BY + 3, -11); base.add(torch2);
+base.visible = false;
+
+// ---------- tavern at x=700 (night) ----------
+const tav = new THREE.Group(); tav.position.set(700, 0, 0); scene.add(tav);
+const tw = new THREE.Mesh(new THREE.BoxGeometry(9, 4, 8), M(0x8a7458, { side: THREE.BackSide, map: tex('cobble.png', 3, 1.5), color: 0xb09a7a })); tw.position.y = 2; tw.receiveShadow = true; tav.add(tw);
+plane(9, 8, M(0x5a4030), 0, 0.01, 0, 0, -Math.PI / 2, tav);
+for (let k = -4; k <= 4; k += 2) box(0.25, 0.25, 8, M(0x4a3020), k, 3.85, 0, false, tav);
+box(3.0, 0.1, 1.2, M(0x6a4a2a), 0, 0.85, -0.6, true, tav); box(2.8, 0.8, 1.0, M(0x4a3020), 0, 0.42, -0.6, true, tav);
+cyl(0.05, 0.05, 0.22, Mb(0xfff0d0), 0.1, 1.02, -0.6, 8, false, tav); sprite(null, 700.1, 1.2, -0.6, 0.6, 0xffb060, 0.9, false);
+for (const [x, z] of [[-0.7, -0.5], [0.8, -0.7]]) { cyl(0.08, 0.06, 0.18, M(0x8a5a3a), x, 0.99, z, 8, false, tav); }
+for (const x of [-3.6, -3.0, 3.4]) { const a = sph(0.35, M(0xa0582a), x, 0.5, -3.5, false, tav); a.scale.set(1, 1.5, 1); cyl(0.1, 0.16, 0.3, M(0xa0582a), x, 1.1, -3.5, 8, false, tav); }
+plane(1.2, 1.0, Mb(0x1d2b63), 2.0, 2.4, -3.98, 0, 0, tav); sprite(null, 702, 2.6, -3.9, 0.5, 0xdfe6ff, 0.8, false);
+const cand = new THREE.PointLight(0xffa860, 9, 10, 1.4); cand.position.set(0.1, 1.4, -0.4); tav.add(cand);
+const tf = new THREE.PointLight(0x8090c0, 3, 12, 1.4); tf.position.set(0, 2.5, 3); tav.add(tf);
+
+install(K, (t, o) => {
+  const lift = o.lift || 0;
+  throne.position.y = 0.9 + lift;
+  shaft.visible = lift > 0.02; shaft.scale.y = Math.max(0.01, lift); shaft.position.y = 0.9 + lift / 2;
+  const roar = o.roar || 0, tailv = o.tail || 0;
+  lions.forEach((l, i) => { l.jaw.rotation.x = 0.75 * roar; l.head.rotation.x = -0.25 * roar; l.head.position.y = 1.25 + 0.05 * roar;
+    l.tail.rotation.x = 0.2 + 0.9 * Math.abs(Math.sin(t * 9 + i)) * tailv; });
+  birds.forEach((b, i) => { const k = o.sing || 0; b.b.position.y = b.base + Math.abs(Math.sin(t * 14 + i * 1.7)) * 0.08 * k; b.hd.rotation.x = Math.sin(t * 20 + i) * 0.5 * k; b.b.rotation.z = Math.sin(t * 7 + i) * 0.2 * k; });
+  const cut = !!o.cut;
+  base.visible = cut; rightWall.visible = !cut; colR.forEach(c => c.visible = !cut);
+  screw.rotation.y = lift * 3.0; capstan.rotation.y = lift * 3.0; screw.position.y = BY + 3.6 + lift * 0.4;
+  sea.visible = !cut;
+});
+</script></body></html>

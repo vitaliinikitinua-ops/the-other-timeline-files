@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html><head><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Year 950: a mountain monastery at night (x=0), a cutaway house with Odo's cell up-left, the stairs and the abbot's
+// room down-right (x=600), the chapel (x=700). Rain, bell swing, bucket alarm and flood are driven by options.
+import { THREE, setup, install } from '../engine/kit.js';
+const K = setup({ exposure: 1.3, fog: [0x1d2b55, 0.0035], bloom: [0.45, 0.5, 0.8] });
+const { scene, tex, canvasTex, M, Mb, add, box, plane, cyl, sph, sprite, sky, clouds, trees, gable } = K;
+sky('night', [0.3, 0.4, -1]);
+const hemi = new THREE.HemisphereLight(0x8fa6ff, 0x3a3a4a, 1.35); scene.add(hemi);
+const moon = new THREE.DirectionalLight(0xb8c8ff, 2.0); moon.position.set(-120, 160, -200); moon.castShadow = true;
+moon.shadow.mapSize.set(4096, 4096); Object.assign(moon.shadow.camera, { left: -80, right: 80, top: 80, bottom: -40, near: 10, far: 600 }); moon.shadow.bias = -0.0005; moon.shadow.normalBias = 0.05;
+scene.add(moon); scene.add(moon.target);
+const moonS = sprite(null, -300, 420, -700, 90, 0xeef2ff, 1.0, false); sprite(null, -300, 420, -700, 260, 0x8fa6ff, 0.35, false);
+let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const stars = []; for (let i = 0; i < 160; i++) { const a = r() * Math.PI * 2, e = 0.15 + r() * 1.2; stars.push(sprite(null, Math.cos(a) * Math.cos(e) * 1300, Math.sin(e) * 1300, Math.sin(a) * Math.cos(e) * 1300, 5 + r() * 6, 0xffffff, 0.8, false)); }
+const cl = clouds(12, 3, 0x3a4470, 0.75, [140, 300], 1000, [-3.1, 3.1]);
+
+// ---------- mountains + plateau ----------
+const rock = M(0x5a5f70, { flatShading: true, roughness: 1 }), snow = M(0xe8eef8, { flatShading: true });
+plane(3000, 3000, M(0x3a4a3a, { roughness: 1 }), 0, -0.05, 0, 0, -Math.PI / 2);
+plane(120, 120, M(0xffffff, { map: tex('grass.png', 30, 30), color: 0x6a7a6a }), 0, 0.0, 0, 0, -Math.PI / 2);
+for (let i = 0; i < 26; i++) { const a = r() * Math.PI * 2, d = 160 + r() * 420, h = 80 + r() * 220, R = h * (0.6 + r() * 0.3);
+  const x = Math.cos(a) * d, z = Math.sin(a) * d; if (z > 60 && Math.abs(x) < 120) continue;
+  const m = add(new THREE.ConeGeometry(R, h, 7), rock, x, h / 2 - 2, z); m.rotation.y = r() * 3;
+  const c = add(new THREE.ConeGeometry(R * 0.32, h * 0.32, 7), snow, x, h - h * 0.16 - 1.5, z); c.rotation.y = m.rotation.y; }
+for (let i = 0; i < 18; i++) { const x = -60 + r() * 120, z = -50 - r() * 30; const h = 15 + r() * 30; add(new THREE.ConeGeometry(h * 0.9, h, 6), rock, x, h / 2 - 1, z).rotation.y = r() * 3; }
+// cliff edge in front
+for (let i = 0; i < 12; i++) { const x = -60 + i * 11, h = 6 + r() * 4; add(new THREE.ConeGeometry(6, h, 5), rock, x, -h / 2 + 1, 64 + r() * 6).rotation.set(Math.PI, r() * 3, 0); }
+const T = []; for (let i = 0; i < 60; i++) { const x = -90 + r() * 180, z = -40 + r() * 100; if (Math.abs(x) < 34 && z > -30 && z < 30) continue; T.push([x, z, 6 + r() * 6]); } trees(T, { kind: 'pine', seed: 6, color: 0x1f3328 });
+
+// ---------- the monastery (x=0) ----------
+const wallStone = M(0xffffff, { map: tex('cobble.png', 4, 2), color: 0xb0a890 });
+const roofM = M(0x5a4038, { roughness: 0.9 });
+// church + bell tower
+box(10, 9, 22, wallStone, -6, 4.5, -8); gable(22.4, 4, 10.6, roofM, -6, 9, -8, Math.PI / 2);
+box(6, 22, 6, wallStone, 3, 11, -16);
+box(6.6, 0.6, 6.6, M(0x8a8070), 3, 22.3, -16);
+for (const [dx, dz] of [[-2.7, -2.7], [2.7, -2.7], [-2.7, 2.7], [2.7, 2.7]]) box(0.6, 4, 0.6, wallStone, 3 + dx, 24.6, -16 + dz);
+add(new THREE.ConeGeometry(4.6, 5, 4), roofM, 3, 29.1, -16).rotation.y = Math.PI / 4;
+const bell = new THREE.Group(); bell.position.set(3, 26.2, -16); scene.add(bell);
+{ const pts = []; for (let i = 0; i <= 10; i++) { const u = i / 10; pts.push(new THREE.Vector2(0.35 + 1.0 * u * u, -u * 1.6)); } pts.push(new THREE.Vector2(0, -1.6));
+  const g = new THREE.LatheGeometry(pts, 20); const b = new THREE.Mesh(g, M(0xb08a3a, { roughness: 0.35, metalness: 0.3 })); b.castShadow = true; bell.add(b);
+  sph(0.18, M(0x6a5a3a), 0, -1.55, 0, false, bell); box(3.2, 0.3, 0.3, M(0x4a3020), 0, 0.1, 0, false, bell); }
+const bl = new THREE.PointLight(0xffb070, 8, 14, 1.4); bl.position.set(3, 24.5, -12.5); scene.add(bl); sprite(null, 3, 24.5, -12.6, 1.2, 0xffb070, 0.7, false);
+const towerWin = []; for (const y of [8, 14]) { towerWin.push(plane(1.2, 2, Mb(0x1a1a24), 3, y, -12.98)); }
+// cloister + dormitory with windows (light up when the monastery wakes)
+const dormWins = [];
+box(28, 7, 8, wallStone, 14, 3.5, 4); gable(28.4, 3, 8.6, roofM, 14, 7, 4);
+box(8, 7, 20, wallStone, -18, 3.5, 6); gable(20.4, 3, 8.6, roofM, -18, 7, 6, Math.PI / 2);
+for (let k = 0; k < 8; k++) dormWins.push(plane(1.0, 1.5, Mb(0x141820), 2.5 + k * 3.3, 4.6, 8.02));
+for (let k = 0; k < 5; k++) dormWins.push(plane(1.0, 1.5, Mb(0x141820), -13.98, 4.6, -1 + k * 3.6, Math.PI / 2));
+for (let k = 0; k < 9; k++) { box(0.5, 3, 0.5, M(0xc8c0a8), -10 + k * 2.6, 1.5, 16); } box(24, 0.6, 2.5, roofM, 0.4, 3.2, 16.6);
+box(60, 3, 1.2, wallStone, 0, 1.5, 34); box(1.2, 3, 60, wallStone, -34, 1.5, 4); box(1.2, 3, 60, wallStone, 34, 1.5, 4);
+plane(3, 40, M(0xffffff, { map: tex('cobble.png', 1, 12), color: 0x9a9080 }), -1, 0.02, 24, 0, -Math.PI / 2);
+plane(24, 3, M(0xffffff, { map: tex('cobble.png', 8, 1), color: 0x9a9080 }), 0, 0.02, 12, 0, -Math.PI / 2);
+const lanterns = [[-9, 2.6, 15.2], [9, 2.6, 15.2], [-4.8, 3.4, 3.2], [3, 3.2, -12.6], [-3, 2.6, 12.0], [6, 2.6, 12.0]].map(([x, y, z]) => { const l = new THREE.PointLight(0xffb070, 6, 12, 1.4); l.position.set(x, y, z); scene.add(l); sprite(null, x, y, z, 1.4, 0xffb070, 0.8, false); return l; });
+// church door glow
+plane(2.4, 3.6, Mb(0x2a1c14), -6, 1.8, 3.02);
+
+// ---------- cutaway house at x=600 ----------
+const H = new THREE.Group(); H.position.set(600, 0, 0); scene.add(H);
+const stoneT = tex('cobble.png', 3, 2); const inWall = M(0xffffff, { map: stoneT, color: 0xa89c86 });
+const UP = 3.4;   // Odo's floor height
+// back wall + floors + side walls (front open)
+plane(20, 8, inWall, 2, 4, -2.5, 0, 0, H);
+box(6.6, 0.4, 5, M(0x7a6a58), -3, UP - 0.2, 0, true, H);         // Odo's floor slab (x -6.3..0.3)
+box(7.6, 0.3, 5, M(0x6a5a48), 8, -0.15, 0, true, H);            // abbot floor (x 4.2..11.8)
+box(6.6, UP, 5, M(0x4a4038), -3, UP / 2 - 0.2, 0.0, false, H);  // solid under Odo's cell
+plane(5, UP + 3.2, inWall, -6.3, (UP + 3.2) / 2, 0, Math.PI / 2, 0, H);
+plane(5, 3.4, inWall, 11.8, 1.7, 0, -Math.PI / 2, 0, H);
+box(14.2, 0.35, 5, M(0x4a3a30), 2.8, UP + 3.2, 0, true, H);      // ceiling of the cell / roof line
+gable(14.8, 2.4, 5.6, roofM, 2.8, UP + 3.38, 0, Math.PI / 2, H);
+// cut faces (dark section strips) on the front edge
+const sect = Mb(0x2a2420);
+box(6.6, 0.42, 0.1, sect, -3, UP - 0.2, 2.52, false, H); box(14.2, 0.37, 0.1, sect, 2.8, UP + 3.2, 2.52, false, H);
+// stairs from x=0.3 (UP) down to x=4.2 (0)
+const N = 10; for (let i = 0; i < N; i++) { const h = UP * (1 - (i + 1) / N); box(3.9 / N + 0.01, h + 0.2, 4.6, M(0x8a7a66), 0.3 + (i + 0.5) * 3.9 / N, h / 2 - 0.1, 0, true, H); }
+// window in Odo's cell (back wall) with night outside
+plane(1.2, 1.4, Mb(0x1a2550), -4.8, UP + 1.9, -2.48, 0, 0, H); box(1.5, 0.15, 0.5, M(0x8a7a66), -4.8, UP + 1.15, -2.25, false, H);
+for (const dx of [-0.66, 0.66]) box(0.12, 1.6, 0.3, M(0x6a5a48), -4.8 + dx, UP + 1.9, -2.4, false, H);
+// Odo's bed
+box(2.4, 0.45, 1.2, M(0x6a4a2a), -1.6, UP + 0.22, -1.2, true, H); box(2.3, 0.15, 1.1, M(0xd8c8a0), -1.6, UP + 0.52, -1.2, false, H);
+box(0.5, 0.2, 0.8, M(0xf0e8d8), -2.55, UP + 0.65, -1.2, false, H);
+// the contraption: shelf + bucket A (top), hanging bucket B, pulley, rope to the little bell over the bed
+const wood = M(0x7a5a3a);
+box(1.2, 0.1, 0.7, wood, -4.85, UP + 1.95, -1.95, true, H);
+function bucket(r1, r2, h, col) { const g = new THREE.Group(); const b = cyl(r1, r2, h, M(col, { side: THREE.DoubleSide }), 0, h / 2, 0, 16, true, g); b.geometry = new THREE.CylinderGeometry(r1, r2, h, 16, 1, true);
+  cyl(r2, r2, 0.02, M(col), 0, 0.01, 0, 16, false, g); for (const yy of [0.15, h - 0.12]) add(new THREE.TorusGeometry((r1 + r2) / 2 + 0.01, 0.015, 6, 20), M(0x3a3a3a), 0, yy, 0, false, g).rotation.x = Math.PI / 2;
+  const w = cyl(r1 * 0.95, r2 * 0.95, 0.02, M(0x4a78c8, { roughness: 0.1, emissive: 0x0a1a3a }), 0, 0.02, 0, 16, false, g); return { g, w, h }; }
+const bA = bucket(0.28, 0.22, 0.45, 0x8a6a42); bA.g.position.set(-4.85, UP + 2.0, -1.95); H.add(bA.g); bA.w.position.y = 0.36;
+const bB = bucket(0.3, 0.24, 0.5, 0x7a5a38); H.add(bB.g);
+const pulley = cyl(0.14, 0.14, 0.08, M(0x5a4a3a), -4.3, UP + 2.95, -1.9, 16, false, H); pulley.rotation.x = Math.PI / 2;
+const ropeM = M(0xcfb88a);
+const rope1 = cyl(0.02, 0.02, 1, ropeM, 0, 0, 0, 6, false, H), rope2 = cyl(0.02, 0.02, 1, ropeM, 0, 0, 0, 6, false, H), rope3 = cyl(0.02, 0.02, 1, ropeM, 0, 0, 0, 6, false, H);
+const ropeEnd = cyl(0.02, 0.02, 1, ropeM, 0, 0, 0, 6, false, H);
+function seg(m, a, b) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b); const d = B.clone().sub(A); m.position.copy(A).add(B).multiplyScalar(0.5); m.scale.set(1, Math.max(0.001, d.length()), 1); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); }
+const lbell = new THREE.Group(); H.add(lbell); lbell.position.set(-1.6, UP + 2.3, -1.6);
+{ const pts = []; for (let i = 0; i <= 8; i++) { const u = i / 8; pts.push(new THREE.Vector2(0.06 + 0.12 * u * u, -u * 0.22)); } pts.push(new THREE.Vector2(0, -0.22));
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 14), M(0xd8a840, { roughness: 0.3 })); lbell.add(m); sph(0.03, M(0x6a5a3a), 0, -0.22, 0, false, lbell); }
+box(0.8, 0.06, 0.06, wood, -1.6, UP + 2.42, -1.6, false, H);
+// drips (A -> B)
+const drips = [0, 1, 2].map(() => sph(0.03, Mb(0x8fb8ff), 0, 0, 0, false, H));
+// abbot's room: bed, desk, door, little window
+box(2.6, 0.5, 1.3, M(0x5a3a22), 8.6, 0.25, -1.3, true, H); box(2.5, 0.15, 1.2, M(0xc8b8e0), 8.6, 0.58, -1.3, false, H); box(0.5, 0.2, 0.9, M(0xf0e8d8), 9.6, 0.72, -1.3, false, H);
+box(1.2, 0.8, 0.6, M(0x5a3a22), 6.0, 0.4, -2.0, true, H); cyl(0.04, 0.04, 0.2, Mb(0xfff0d0), 6.1, 0.9, -2.0, 8, false, H);
+plane(1.0, 2.2, M(0x4a3020), 11.78, 1.1, 0.8, -Math.PI / 2, 0, H);
+plane(0.8, 0.9, Mb(0x1a2550), 10.4, 2.3, -2.48, 0, 0, H);
+const cell1 = new THREE.PointLight(0xffb070, 5, 9, 1.4); cell1.position.set(-2.5, UP + 2.4, 1.0); H.add(cell1);
+const cell2 = new THREE.PointLight(0xffb070, 5, 9, 1.4); cell2.position.set(7.5, 2.2, 1.0); H.add(cell2);
+const cellMoon = new THREE.PointLight(0x8fa6ff, 4, 14, 1.2); cellMoon.position.set(2.5, 4, 5); H.add(cellMoon);
+sprite(null, 606.1, 1.1, -2.0, 0.5, 0xffb070, 0.9, false);
+// flood water
+const waterM = M(0x4a7ac8, { roughness: 0.08, metalness: 0.1, emissive: 0x0a1a3a, transparent: true, opacity: 0.85 });
+const wOdo = box(1, 0.06, 4.6, waterM, 0, UP + 0.03, 0, false, H);
+const wStair = box(1, 0.08, 4.4, waterM, 0, 0, 0, false, H);
+const wAbbot = box(1, 0.12, 4.6, waterM, 0, 0.06, 0, false, H);
+const fallSheet = box(0.08, 1, 0.5, waterM, 0, 0, 0, false, H);
+
+// ---------- chapel at x=700 ----------
+const C = new THREE.Group(); C.position.set(700, 0, 0); scene.add(C);
+const cw = new THREE.Mesh(new THREE.BoxGeometry(12, 8, 22), M(0xffffff, { side: THREE.BackSide, map: tex('cobble.png', 4, 3), color: 0x9a8e78 })); cw.position.y = 4; cw.receiveShadow = true; C.add(cw);
+plane(12, 22, M(0x6a5a48), 0, 0.01, 0, 0, -Math.PI / 2, C);
+box(3, 1.0, 1.2, M(0xd8ccb0), 0, 0.5, -9, true, C); box(3.2, 0.06, 1.3, M(0xf0e8d8), 0, 1.03, -9, false, C);
+plane(0.25, 1.2, M(0xd8a840), 0, 2.4, -10.95, 0, 0, C); plane(0.9, 0.22, M(0xd8a840), 0, 2.6, -10.94, 0, 0, C);
+const candles = [];
+for (const x of [-1.2, -0.6, 0.6, 1.2]) { cyl(0.05, 0.05, 0.4, Mb(0xfff0d0), x, 1.25, -9, 8, false, C); candles.push(sprite(null, 700 + x, 1.5, -9, 0.45, 0xffb060, 0.95, false)); }
+for (const z of [-4, 2]) for (const x of [-5.6, 5.6]) { cyl(0.04, 0.04, 0.3, Mb(0xfff0d0), x, 2.0, z, 8, false, C); candles.push(sprite(null, 700 + x, 2.2, z, 0.5, 0xffb060, 0.9, false)); }
+const altarL = new THREE.PointLight(0xffa860, 10, 16, 1.4); altarL.position.set(0, 2.2, -8); C.add(altarL);
+const sideL = new THREE.PointLight(0xffa860, 5, 14, 1.4); sideL.position.set(0, 3, 2); C.add(sideL);
+const chMoon = new THREE.PointLight(0x8fa6ff, 3, 20, 1.2); chMoon.position.set(0, 5, 8); C.add(chMoon);
+for (const z of [-6, -1, 4]) for (const x of [-5.95, 5.95]) plane(0.8, 2.4, Mb(0x1a2550), x, 4.5, z, x < 0 ? Math.PI / 2 : -Math.PI / 2, 0, C);
+const bellRope = cyl(0.03, 0.03, 6.5, ropeM, 4.2, 4.6, -6, 6, false, C);
+plane(2.2, 3.6, M(0x3a2618), 0, 1.8, 10.98, Math.PI, 0, C);
+
+// ---------- rain ----------
+const RN = 5000; const rg = new THREE.BufferGeometry(); const rp = new Float32Array(RN * 6); const rbase = new Float32Array(RN * 3);
+for (let i = 0; i < RN; i++) { rbase[i * 3] = (r() - 0.5) * 60; rbase[i * 3 + 1] = r() * 30; rbase[i * 3 + 2] = (r() - 0.5) * 60; }
+rg.setAttribute('position', new THREE.BufferAttribute(rp, 3));
+const rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0xaac0ff, transparent: true, opacity: 0.55 })); rain.frustumCulled = false; scene.add(rain);
+
+install(K, (t, o) => {
+  // rain volume follows the camera
+  rain.visible = !!o.rain;
+  if (o.rain) { const c = K.cam.position; for (let i = 0; i < RN; i++) { const y = ((rbase[i * 3 + 1] - t * 22) % 30 + 30) % 30;
+      const x = c.x + rbase[i * 3] * (o.rain_near ? 0.4 : 1), z = c.z + rbase[i * 3 + 2] * (o.rain_near ? 0.4 : 1) - (o.rain_near ? 0 : 8), yy = (o.rain_y0 ?? (c.y - 8)) + y * (o.rain_near ? 0.6 : 1);
+      rp[i * 6] = x; rp[i * 6 + 1] = yy; rp[i * 6 + 2] = z; rp[i * 6 + 3] = x - 0.05; rp[i * 6 + 4] = yy - 0.55; rp[i * 6 + 5] = z; }
+    rg.attributes.position.needsUpdate = true; }
+  const flash = o.flash || 0; hemi.intensity = 1.35 + 3 * flash; moon.intensity = 2.0 + 4 * flash;
+  cl.forEach(g => g.children.forEach(sp => sp.material.color.setHex(o.rain ? 0x2a3050 : 0x3a4470)));
+  bell.rotation.z = (o.bell || 0) * Math.sin(t * 5.5) * 0.6;
+  dormWins.forEach((w, i) => w.material.color.setHex((o.wake || 0) > (i % 7) / 7 ? 0xffc070 : 0x141820));
+  // contraption
+  const big = o.big ? 1.6 : 1.0; bB.g.scale.set(big, big, big);
+  const drop = o.drop || 0, snap = o.snap || 0, tip = o.tip || 0;
+  const topY = UP + 0.85 - drop * 0.75 * (1 - snap) - snap * 0.85;
+  bB.g.position.set(-4.3 + snap * 0.25, Math.max(UP + 0.0, topY), -1.9); bB.g.rotation.z = tip * 1.8;
+  bB.w.position.y = 0.02 + (o.level || 0) * 0.42; bB.w.visible = tip < 0.3;
+  bA.w.position.y = 0.36 + (o.overflow || 0) * 0.08;
+  const by = bB.g.position.y + 0.5 * big;
+  seg(rope1, [-4.3, by, -1.9], [-4.3, UP + 2.95, -1.9]);
+  rope1.visible = snap < 0.5;
+  const pull = drop * 0.12 * (1 - snap);
+  seg(rope2, [-4.3, UP + 3.05, -1.9], [-1.6, UP + 2.42 + 0.02, -1.6]);
+  seg(rope3, [-1.6, UP + 2.42, -1.6], [-1.6, UP + 2.25 - pull, -1.6]);
+  ropeEnd.visible = snap >= 0.5; seg(ropeEnd, [-4.3, UP + 2.95, -1.9], [-4.35, UP + 2.2, -1.85]);
+  lbell.rotation.z = (o.ring || 0) * Math.sin(t * 28) * 0.5;
+  const dk = o.drip || 0; drips.forEach((d, i) => { const ph = ((t * 1.6 + i / 3) % 1); d.visible = dk > 0 && tip < 0.3; d.position.set(-4.8 + ph * 0.9 * 0 + 0.9 * 0, 0, 0);
+    const top = bB.g.position.y + 0.45 * big; d.position.set(-4.5, UP + 2.0 - ph * (UP + 2.0 - top), -1.93); });
+  // flood: 0..1 => cell floor, 1..2 => stairs, 2..3 => abbot room
+  const f = o.flood || 0;
+  const a1 = Math.min(1, f); wOdo.visible = a1 > 0; wOdo.scale.x = 0.01 + 4.2 * a1; wOdo.position.x = -3.9 + 2.1 * a1;
+  const a2 = Math.min(1, Math.max(0, f - 1)); wStair.visible = a2 > 0; const sl = Math.hypot(3.9, UP); wStair.scale.x = 0.01 + sl * a2;
+  wStair.position.set(0.3 + 3.9 * a2 / 2, UP - UP * a2 / 2 + 0.06, 0); wStair.rotation.z = -Math.atan2(UP, 3.9);
+  const a3 = Math.min(1, Math.max(0, f - 2)); wAbbot.visible = a3 > 0; wAbbot.scale.x = 0.01 + 7.4 * a3; wAbbot.position.x = 4.2 + 3.7 * a3; wAbbot.scale.y = 1 + 1.0 * a3;
+  fallSheet.visible = tip > 0.5 && f < 1.2; seg(fallSheet, [-3.8, UP + 0.6, -1.9], [-3.4, UP + 0.05, -1.9]);
+  candles.forEach((c, i) => c.material.opacity = 0.8 + 0.2 * Math.sin(t * 13 + i * 2));
+  bellRope.position.y = 4.6 - (o.pullrope || 0) * Math.abs(Math.sin(t * 4)) * 0.8;
+});
+</script></body></html>
