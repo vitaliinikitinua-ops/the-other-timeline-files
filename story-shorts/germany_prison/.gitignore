@@ -1,0 +1,8 @@
+node_modules/
+*.png
+*.mp4
+*.jpg
+mix.wav
+m_*.wav
+list.txt
+chk/
